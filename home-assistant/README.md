@@ -1,5 +1,9 @@
 # Home Assistant
 
+> ### 💬 In plain words
+> **Home Assistant** is a small computer (Raspberry Pi) that connects all our smart switches, plugs, the aircon, TV and the solar inverter in one app. It also **watches the electricity** and sends phone alerts like *"Brownout"*, *"Battery full — run heavy loads now"*, or *"Water pump running too long"*.
+> This page lists what is connected and which alerts exist.
+
 ## Platform
 
 | Item | Value |

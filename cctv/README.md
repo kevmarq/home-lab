@@ -1,5 +1,10 @@
 # CCTV / NVR
 
+> ### 💬 In plain words
+> This page explains **our CCTV**: the recorder, all 14 camera slots, how video is recorded, and **why some videos had missing parts** (gaps) and how we're fixing it.
+>
+> **Short version:** gaps came from (1) a hard drive that's too slow, (2) brownouts turning off the camera equipment, and (3) a crowded Wi-Fi channel. Number 3 is fixed; 1 and 2 need a new hard drive and a UPS.
+
 ## NVR
 
 | Item | Value |

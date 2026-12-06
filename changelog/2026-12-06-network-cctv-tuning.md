@@ -1,5 +1,42 @@
 # 2026-12-06 — Network & CCTV dropout investigation and fixes
 
+## 💬 What happened, in plain words
+
+**The problem:** CCTV videos had missing parts, on both the Wi-Fi cameras and the cameras with cables.
+
+**What we found (4 main causes):**
+
+| | Cause | Simple explanation | Fixed? |
+|---|---|---|---|
+| 1 | 📶 Crowded Wi-Fi | The main router and the inverter's setup hotspot were sharing the same busy Wi-Fi "lane" with about 25 gadgets. Wi-Fi cameras kept losing their turn. | ✅ Moved the router to an empty lane (channel 6) and turned off the inverter hotspot |
+| 2 | 🏠 Two gadgets, one house number | The router gave the laundry-area smart switch the **same address** as the Room 3 Wi-Fi box. Both fought over it; the switch kept disconnecting every 20 seconds. | ✅ Router now hands out addresses only from a range that doesn't overlap fixed devices |
+| 3 | ⚡ Brownouts | Short power dips turned off the camera equipment for a few seconds, so several cameras lost video at the same time. | ⏳ Needs a **UPS** (backup battery box) |
+| 4 | 💽 Slow hard drive | The CCTV recorder uses a **laptop** hard drive, which can't keep up with 11 cameras recording all day. | ⏳ Needs a **CCTV hard drive** (WD Purple or Seagate SkyHawk) |
+
+**The Wi-Fi "lanes" before and after:**
+
+```mermaid
+flowchart LR
+    subgraph BEFORE["❌ Before"]
+        direction TB
+        B1["Lane 1: Main router<br/>+ inverter hotspot<br/>+ ~25 gadgets"]
+        B13["Lane 13 (wide, overlapping):<br/>Room 3 Wi-Fi box"]
+    end
+    subgraph AFTER["✅ After"]
+        direction TB
+        A1["Lane 1: Room 3 Wi-Fi box"]
+        A6["Lane 6: Main router"]
+        A11["Lane 11: Room 1 Wi-Fi box<br/>(when turned back on)"]
+    end
+    BEFORE --> AFTER
+```
+
+**Result so far:** no camera has lost video since 7:53 AM on Dec 6, and the laundry smart switch works again in the app.
+
+---
+
+# Technical details
+
 ## Problem
 
 Frequent gaps in NVR playback on both Wi-Fi and wired cameras.

@@ -1,5 +1,12 @@
 # Network
 
+> ### 💬 In plain words
+> This page explains **how the internet and Wi-Fi are set up** in our house: the main router, the two Wi-Fi boxes upstairs, and which "lane" (channel) each one uses so they don't interfere.
+>
+> **Who needs this?** Kevin, or anyone fixing the network. Everyone else: see the [Household Guide](../HOUSEHOLD-GUIDE.md).
+>
+> **New word?** Check the [glossary](../GLOSSARY.md).
+
 ## Topology
 
 ```mermaid

@@ -20,6 +20,10 @@ Documentation for the home network, CCTV/NVR system, solar inverter, and Home As
 
 Start with **[HOUSEHOLD-GUIDE.md](HOUSEHOLD-GUIDE.md)** — pictures of how power, Wi-Fi and CCTV work, and what to do when something stops working.
 
+## 📖 New to this?
+
+See the [word list (glossary)](GLOSSARY.md) for simple meanings of technical words.
+
 ## Contents
 
 - [network/](network/README.md) — topology, IP plan, Wi-Fi channel plan, OpenWrt settings

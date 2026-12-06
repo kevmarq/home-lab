@@ -1,129 +1,233 @@
-# Household Guide — How Our Home Systems Work
+# 🏠 Household Guide
 
-This page is for everyone at home. No technical knowledge needed.
+### A simple guide to the electricity, Wi-Fi, CCTV and smart switches in our house
+
+**Who is this for?** Everyone living in the house. You do **not** need to know anything about computers.
+
+**What will you learn?**
+
+1. What the boxes and gadgets around the house do
+2. Where our electricity comes from (and how to save money)
+3. How the Wi-Fi works
+4. How the CCTV works
+5. What to do, step by step, when something stops working
+6. What you should never touch
+
+> 💬 **Tip:** If a word is new to you, look it up in the [word list (glossary)](GLOSSARY.md).
+
+> 📍 Some steps say **"Where is it?"**. If it says *(ask Kevin)*, the exact spot hasn't been written in yet.
 
 ---
 
-## 1. Where our electricity comes from
+## Part 1 — Meet the devices
+
+Our house has a few "behind the scenes" machines. You don't need to operate them, but it helps to know what they are, so you know what is broken when something stops working.
+
+| | Device | What it does, in plain words | If it turns off… |
+|---|---|---|---|
+| 🔲 | **Inverter** | The "heart" of the house's electricity. It takes power from the solar panels, the battery, or PALECO and sends it to every outlet and light. | **The whole house loses power.** |
+| 🔋 | **Battery** | Stores extra solar power so we can use it at night. | The house uses PALECO power instead (we pay for it). |
+| 🌐 | **Internet modem** | The box from the internet company. It brings the internet into the house. | No internet anywhere — but Wi-Fi may still show as "connected". |
+| 📶 | **Main router** | Takes the internet from the modem and shares it to everyone through Wi-Fi and cables. It also connects the CCTV. | No internet **and** the Wi-Fi cameras stop recording. |
+| 📶 | **Access points** (2 boxes upstairs, in **Room 1** and **Room 3**) | "Wi-Fi boosters". They give out the same Wi-Fi so it reaches the 2nd floor. | Weak or no Wi-Fi in that part of the house only. |
+| 📼 | **CCTV recorder** (also called **NVR**) | A box with a hard drive inside that records all cameras, 24 hours a day. | **Cameras stop recording.** Nothing is saved. |
+| 🔌 | **Camera switch** (also called **PoE switch**) | A box with many cable sockets. It gives **power and internet** to the wired cameras, one cable each. | The wired cameras go black. |
+| 📷 | **Cameras** | 6 with cables (very reliable) and 5 small Tapo cameras on Wi-Fi. | That camera shows "No video". |
+| 🏡 | **Home Assistant** (a small computer called a Raspberry Pi) | The "brain" for smart devices. It lets us control switches from the phone and sends alerts (for example: "Battery full", "Brownout"). | Smart switches still work by hand, but phone control and alerts stop. |
+| 💡 | **Smart switches and plugs** (Sonoff) | Normal switches and outlets that can also be controlled from the phone, and that measure how much power an appliance uses. | Use them by hand like a normal switch. |
+
+---
+
+## Part 2 — Where our electricity comes from
 
 ```mermaid
 flowchart LR
-    SUN["☀️ Solar panels<br/>on the roof"] --> INV["🔲 Inverter<br/>(the big box that<br/>runs the house)"]
-    BAT["🔋 Battery"] <--> INV
-    GRID["⚡ PALECO<br/>(electric company)"] -. backup only .-> INV
-    INV --> HOUSE["🏠 Everything in the house<br/>lights, outlets, aircon,<br/>water pump, ref"]
+    SUN["☀️ Solar panels<br/>on the roof<br/><br/>Make electricity<br/>from sunlight"] --> INV["🔲 Inverter<br/><br/>Decides where the<br/>power comes from<br/>and sends it to<br/>the house"]
+    BAT["🔋 Battery<br/><br/>Stores extra<br/>solar power<br/>for the night"] <--> INV
+    GRID["⚡ PALECO<br/><br/>Electric company<br/>(we pay for this)"] -. "only when needed" .-> INV
+    INV --> HOUSE["🏠 Every light, outlet,<br/>aircon, ref and<br/>water pump in the house"]
 ```
 
-**In simple words:**
-- During the day, the **solar panels** power the house and charge the **battery**.
-- At night, the **battery** powers the house.
-- **PALECO** power is only used when the battery runs low, or briefly when big appliances start (water pump, aircon).
-- We **do not sell** electricity back to PALECO. Extra solar is wasted, so **run heavy appliances (washing machine, ironing, aircon) when the battery is full and the sun is out.** Home Assistant sends a notification when that's a good time.
+### What happens during the day and at night
+
+```mermaid
+flowchart LR
+    subgraph DAY["☀️ Daytime (sunny)"]
+        D1["Solar panels power the house"] --> D2["Extra power charges the battery"]
+        D2 --> D3["When the battery is full,<br/>extra solar is WASTED"]
+    end
+    subgraph NIGHT["🌙 Night-time"]
+        N1["Battery powers the house"] --> N2["When the battery gets low,<br/>PALECO takes over"]
+    end
+    DAY --> NIGHT
+```
+
+**Why does this matter to you?**
+
+- Our inverter is set to **never send extra solar power back to PALECO**. So when the battery is full on a sunny day, the extra solar power is simply **thrown away**.
+- That means the **cheapest time** to use heavy appliances is **sunny late morning to early afternoon, when the battery is full**.
+- Using heavy appliances **at night** drains the battery faster, and then we start paying PALECO.
+
+### 💰 Money-saving habits
+
+| ✅ Do this | ❌ Avoid this |
+|---|---|
+| Run the **washing machine, flat iron, water pump** around midday on sunny days | Running several heavy appliances at the same time at night |
+| Turn on the aircon in the afternoon while there's still sun | Leaving the aircon on high all night when the battery is already low |
+| Watch for the phone alert **"Battery full — run heavy loads now"** | Ignoring the alert **"Grid used while battery is healthy"** — tell Kevin |
+
+> 🔔 **Phone alerts you may see** (from Home Assistant): *Grid outage* (brownout started), *Grid restored* (brownout ended), *Battery low*, *Battery full — run heavy loads now*, *Inverter overheating*, *Washing machine finished*, *Water pump running too long*.
 
 ---
 
-## 2. How the internet and Wi-Fi reach each room
+## Part 3 — How the Wi-Fi works
 
 ```mermaid
 flowchart TB
-    ISP["🌐 Internet modem"] --> R["📶 Main router<br/>Wi-Fi: emilyn"]
-    R --> AP1["📶 Access point<br/>2F Room 1<br/>Wi-Fi: emilyn"]
-    R --> AP3["📶 Access point<br/>2F Room 3<br/>Wi-Fi: emilyn"]
-    R --> NVR["📼 CCTV recorder"]
-    R --> HA["🏡 Home Assistant<br/>(small computer that<br/>controls smart devices)"]
-    R -. Wi-Fi .-> PHONES["📱 Phones, TVs, tablets"]
-    R -. Wi-Fi .-> SMART["💡 Smart switches & plugs"]
+    NET["🌐 Internet modem<br/>(from the internet company)"] --> R["📶 Main router"]
+    R -- cable --> A1["📶 Access point<br/>2nd floor, Room 1"]
+    R -- cable --> A3["📶 Access point<br/>2nd floor, Room 3"]
+    R -. "Wi-Fi" .-> P1["📱 Phones and tablets<br/>near the main router"]
+    A1 -. "Wi-Fi" .-> P2["📱 Phones and laptops<br/>near Room 1"]
+    A3 -. "Wi-Fi" .-> P3["📺 TVs and devices<br/>near Room 3"]
 ```
 
-**In simple words:**
-- There is **one Wi-Fi name: `emilyn`** — the same password works everywhere.
-- Your phone automatically connects to whichever box is closest. You don't need to choose.
-- The boxes upstairs are connected to the main router by cable.
+**The important things to know:**
+
+- There is only **one Wi-Fi name: `emilyn`**. The password is the same everywhere.
+- The three boxes (main router + 2 access points) all give out the **same Wi-Fi**. Your phone automatically uses the **closest** one as you walk around the house. You don't have to pick.
+- If you see other Wi-Fi names (like *PLDTHOMEFIBR…*, *Converge…*, *Amed*, *BAYANI2025*), those are **neighbours**. Don't connect to them.
+- If you ever see a Wi-Fi named **`AP_1144508569`**, that's the **solar inverter's setup network**. It only appears if the inverter lost its connection. Don't connect to it — tell Kevin.
 
 ---
 
-## 3. How the CCTV works
+## Part 4 — How the CCTV works
 
 ```mermaid
 flowchart LR
-    subgraph CABLE["Cameras with cables (very reliable)"]
-        C1["📷 6 wired cameras"]
+    subgraph WIRED["📷 Cameras with a cable (6)"]
+        W["Very reliable.<br/>Power and video<br/>come through<br/>one cable."]
     end
-    subgraph WIFI["Cameras on Wi-Fi"]
-        C2["📷 5 Tapo cameras"]
+    subgraph WIFI["📷 Tapo cameras on Wi-Fi (5)"]
+        T["Plugged into a<br/>power outlet.<br/>Video goes through<br/>Wi-Fi."]
     end
-    CABLE --> SW["🔌 PoE switch<br/>(powers the cameras)"]
-    SW --> NVR["📼 CCTV recorder<br/>(stores the video<br/>on a hard drive)"]
-    WIFI -. Wi-Fi .-> NVR
-    NVR --> VIEW["📱 View on phone / TV"]
+    WIRED --> SW["🔌 Camera switch"]
+    SW --> NVR["📼 CCTV recorder<br/><br/>Records all cameras<br/>24 hours a day"]
+    WIFI -. "Wi-Fi" .-> R["📶 Main router"] --> NVR
+    NVR --> VIEW["📱 Watch live or<br/>replay on phone / TV"]
 ```
 
-**In simple words:**
-- All cameras send video to the **CCTV recorder**, which records **24 hours a day**.
-- When the hard drive is full, the **oldest video is erased automatically** to make room.
-- Cameras on **cable** are the most reliable. **Wi-Fi** cameras can drop out if the signal is weak.
+**Things to know:**
+
+- The recorder records **all the time**, not only when there's movement.
+- When its storage is full, it **automatically erases the oldest videos** to make room. So if something happened and you need the video, **tell Kevin right away** — after some days it will be gone.
+- **During a brownout**, if the recorder or the camera switch loses power, **nothing is recorded** until power comes back.
+- Tapo (Wi-Fi) cameras can drop out if the Wi-Fi signal is weak. The cameras with cables almost never do.
 
 ---
 
-## 4. What to do when something stops working
+## Part 5 — What to do when something stops working
 
-### "There's no Wi-Fi / no internet"
+**General rule:** Most problems fix themselves after a brownout. **Wait 5 minutes first.** Then try the steps below. If the steps don't help, **stop and call Kevin** — don't keep unplugging things.
 
-```mermaid
-flowchart TD
-    A["No internet on my phone"] --> B{"Other people<br/>also have no internet?"}
-    B -- "No, just me" --> C["Turn your phone's Wi-Fi<br/>off and on again"]
-    B -- "Yes, everyone" --> D{"Is there a brownout<br/>or power outage?"}
-    D -- Yes --> E["Wait for power to return.<br/>Everything restarts by itself<br/>within 3–5 minutes."]
-    D -- No --> F["Unplug the main router,<br/>wait 10 seconds,<br/>plug it back in.<br/>Wait 3 minutes."]
-    F --> G{"Working now?"}
-    G -- No --> H["Call Kevin 📞"]
-    G -- Yes --> I["✅ Done"]
-```
-
-### "A camera shows black or 'no video'"
+### 🔴 Problem A: "There's no internet"
 
 ```mermaid
 flowchart TD
-    A["Camera shows no video"] --> B{"Did the power just<br/>go out and come back?"}
-    B -- Yes --> C["Wait 5 minutes.<br/>Cameras restart by themselves."]
-    B -- No --> D{"Is it a Wi-Fi<br/>(Tapo) camera?"}
-    D -- Yes --> E["Unplug the camera's power,<br/>wait 10 seconds, plug it back in."]
-    D -- No --> F["Check that the camera's<br/>cable is firmly plugged in."]
-    E --> G{"Working after 5 minutes?"}
+    A["📱 No internet on my phone"] --> B{"Ask someone else:<br/>do they have internet?"}
+    B -- "They have internet,<br/>only I don't" --> C["Problem is only your phone.<br/>Turn your phone's Wi-Fi OFF,<br/>wait 5 seconds, turn it ON."]
+    B -- "Nobody has internet" --> D{"Was there a brownout<br/>in the last 5 minutes?"}
+    D -- Yes --> E["⏳ Wait 5 minutes.<br/>Everything restarts by itself."]
+    D -- No --> F["Restart the main router<br/>(steps below)"]
+    E --> G{"Working now?"}
     F --> G
-    G -- No --> H["Call Kevin 📞"]
-    G -- Yes --> I["✅ Done"]
+    C --> G
+    G -- Yes --> H["✅ Done"]
+    G -- No --> I["📞 Call Kevin"]
 ```
 
-### "A smart switch or light shows 'Unavailable' in the app"
+**How to restart the main router (only if nobody has internet and there was no brownout):**
+
+1. Find the **main router**. 📍 *Where is it?* (ask Kevin)
+2. Pull out its **power plug** — not the other cables.
+3. **Count to 10.**
+4. Plug it back in.
+5. **Wait 3 minutes.** The lights on the front will blink while it starts — that's normal.
+6. Check your phone. If there's still no internet, **call Kevin**.
+
+> ⚠️ Restarting the router also briefly stops the Wi-Fi cameras. They come back on their own after a few minutes.
+
+---
+
+### 🔴 Problem B: "A camera shows black / No video"
 
 ```mermaid
 flowchart TD
-    A["Switch shows Unavailable"] --> B["Turn it off and on using<br/>the physical wall switch<br/>or breaker"]
-    B --> C["Wait 1–2 minutes"]
-    C --> D{"Working now?"}
-    D -- Yes --> E["✅ Done"]
-    D -- No --> F["Call Kevin 📞"]
+    A["📷 One camera shows<br/>'No video' or black"] --> B{"Was there a brownout<br/>in the last 5 minutes?"}
+    B -- Yes --> C["⏳ Wait 5 minutes"]
+    B -- No --> D{"Is it a small Tapo camera<br/>plugged into an outlet?"}
+    D -- "Yes (Tapo)" --> E["Unplug the camera,<br/>count to 10,<br/>plug it back in.<br/>Wait 3 minutes."]
+    D -- "No (camera with a cable)" --> F["Do NOT open anything.<br/>📞 Call Kevin"]
+    C --> G{"Working now?"}
+    E --> G
+    G -- Yes --> H["✅ Done"]
+    G -- No --> F
 ```
 
----
-
-## 5. Please don't touch 🚫
-
-| Device | Where | Why |
-|---|---|---|
-| 🔲 Inverter and its small black stick | Inverter area | Runs all house power. The stick sends data to Home Assistant. |
-| 📶 Main router | Beside the internet modem | Unplugging it stops internet **and** cameras. |
-| 📼 CCTV recorder and the switch beside it | — | Unplugging stops all recording. |
-| 🏡 Home Assistant (small Raspberry Pi box) | — | Controls smart switches and energy alerts. |
-
-**Never press reset buttons** (small holes you poke with a pin) on any of these — it erases their settings.
+**If ALL cameras show "No video" at the same time:** the recorder or the camera switch has no power. Wait 5 minutes after any brownout. If they're still all black, **call Kevin**.
 
 ---
 
-## 6. Good habits that save money 💡
+### 🔴 Problem C: "A smart switch or light says *Unavailable* in the app"
 
-- ☀️ **Sunny midday + battery full** → best time for washing machine, ironing, water pump, aircon.
-- 🌙 **At night** → avoid running several heavy appliances at the same time; the battery drains faster and PALECO power kicks in.
-- 📲 Watch for Home Assistant notifications: *"Battery full — run heavy loads now"* and *"Grid used while battery is healthy"*.
+This means the switch lost its Wi-Fi connection. **The light can still be used by hand.**
+
+1. Press the switch **by hand** to check that it still works normally.
+2. If it's a plug, **unplug it, count to 10, and plug it back in.**
+3. If it's a wall switch, ask Kevin before turning off any breaker.
+4. **Wait 2 minutes** and check the app again.
+5. Still *Unavailable*? Tell Kevin — it's not urgent.
+
+---
+
+### 🔴 Problem D: "Brownout!" ⚡
+
+```mermaid
+flowchart LR
+    B["⚡ PALECO power goes out"] --> INV["🔲 Inverter switches<br/>to battery by itself"]
+    INV --> OK["🏠 Lights and outlets<br/>keep working"]
+    B --> PH["📱 You get the alert<br/>'Grid outage'"]
+```
+
+**What to do during a brownout:**
+
+1. **Nothing urgent** — the house runs on the battery automatically.
+2. **Save battery:** turn off the aircon and avoid the water pump, flat iron and washing machine until power returns.
+3. When PALECO power returns, you get the alert **"Grid restored"**. You can use appliances normally again.
+4. If the battery gets very low, you'll get **"Battery low"** — turn off anything you don't need.
+
+---
+
+## Part 6 — Please don't touch 🚫
+
+These keep the whole house running. **Never unplug, move, or press buttons on them** unless Kevin asks you to.
+
+| Device | Why it's important |
+|---|---|
+| 🔲 **Inverter** and the **small black stick** plugged into it | Runs all the electricity in the house. The stick sends power readings to the phone app. |
+| 🔋 **Battery** | Stores power for the night. |
+| 📼 **CCTV recorder** and the **camera switch** | Unplugging stops all recording. |
+| 🏡 **Home Assistant** (small Raspberry Pi box) | Controls the smart switches and sends the alerts. |
+| 📶 **Access points** in Room 1 and Room 3 | They give Wi-Fi to the 2nd floor. |
+
+> 🚫 **Never press a RESET button or a tiny pinhole button** on any of these. Reset erases all settings, and it can take hours to set up again.
+
+---
+
+## 📞 Who to call
+
+| Problem | What to do |
+|---|---|
+| Anything in this guide that the steps didn't fix | **Call Kevin** |
+| Burning smell, smoke, sparks, or a very hot inverter or battery | **Get everyone away from it, then call Kevin right away.** Only switch off the main breaker if you can reach it safely. |
+| Internet company outage (modem lights red or off for over 30 minutes) | Call the internet company hotline (ask Kevin for the number) |

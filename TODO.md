@@ -1,5 +1,8 @@
 # TODO
 
+> ### 💬 In plain words
+> Things still to buy or do, most important first. The two purchases that fix the CCTV gaps are a **proper CCTV hard drive** and a **UPS** (backup battery box for the camera equipment).
+
 ## Recommended purchases (in order)
 
 - [ ] **Surveillance HDD** for the NVR — 3.5" CMR, WD Purple or Seagate SkyHawk, 2–4 TB (NVR1016H supports up to 10 TB). Fixes recording gaps on all channels.

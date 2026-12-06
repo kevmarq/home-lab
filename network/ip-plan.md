@@ -1,5 +1,10 @@
 # IP Plan — Static DHCP Reservations
 
+> ### 💬 In plain words
+> Every gadget on our network has a fixed **"house number" (IP address)** so the router always knows where it is. This page is the address book.
+>
+> **Why it matters:** if two gadgets get the same number, both stop working properly — that happened on 2026-12-06 with a smart switch and an upstairs Wi-Fi box.
+
 Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-06.
 
 | IP | MAC | Name | Notes |

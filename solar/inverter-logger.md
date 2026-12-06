@@ -1,5 +1,10 @@
 # Solar — SRNE Inverter & Solarman LSW-5 Logger
 
+> ### 💬 In plain words
+> The **inverter** runs all the house's electricity. A **small black stick** plugged into it (the "logger") sends its readings to Home Assistant so we can see solar, battery and PALECO use on the phone.
+>
+> **Most important rule:** don't change settings on the inverter or the stick, and never press the stick's reset button, unless Kevin says so.
+
 ## How the data flows
 
 ```mermaid
