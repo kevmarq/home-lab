@@ -15,7 +15,7 @@
 
 > 💬 **Tip:** If a word is new to you, look it up in the [word list (glossary)](GLOSSARY.md).
 
-> 📍 Some steps say **"Where is it?"**. If it says *(ask Kevin)*, the exact spot hasn't been written in yet.
+> 📍 **Where are the main machines?** The main router, CCTV recorder, camera switch, inverter, battery and Home Assistant box are all on the **ground floor**. The two Wi-Fi boxes (access points) are **upstairs**, in 2nd floor Room 1 and Room 3.
 
 ---
 
@@ -23,18 +23,18 @@
 
 Our house has a few "behind the scenes" machines. You don't need to operate them, but it helps to know what they are, so you know what is broken when something stops working.
 
-| | Device | What it does, in plain words | If it turns off… |
-|---|---|---|---|
-| 🔲 | **Inverter** | The "heart" of the house's electricity. It takes power from the solar panels, the battery, or PALECO and sends it to every outlet and light. | **The whole house loses power.** |
-| 🔋 | **Battery** | Stores extra solar power so we can use it at night. | The house uses PALECO power instead (we pay for it). |
-| 🌐 | **Internet modem** | The box from the internet company. It brings the internet into the house. | No internet anywhere — but Wi-Fi may still show as "connected". |
-| 📶 | **Main router** | Takes the internet from the modem and shares it to everyone through Wi-Fi and cables. It also connects the CCTV. | No internet **and** the Wi-Fi cameras stop recording. |
-| 📶 | **Access points** (2 boxes upstairs, in **Room 1** and **Room 3**) | "Wi-Fi boosters". They give out the same Wi-Fi so it reaches the 2nd floor. | Weak or no Wi-Fi in that part of the house only. |
-| 📼 | **CCTV recorder** (also called **NVR**) | A box with a hard drive inside that records all cameras, 24 hours a day. | **Cameras stop recording.** Nothing is saved. |
-| 🔌 | **Camera switch** (also called **PoE switch**) | A box with many cable sockets. It gives **power and internet** to the wired cameras, one cable each. | The wired cameras go black. |
-| 📷 | **Cameras** | 6 with cables (very reliable) and 5 small Tapo cameras on Wi-Fi. | That camera shows "No video". |
-| 🏡 | **Home Assistant** (a small computer called a Raspberry Pi) | The "brain" for smart devices. It lets us control switches from the phone and sends alerts (for example: "Battery full", "Brownout"). | Smart switches still work by hand, but phone control and alerts stop. |
-| 💡 | **Smart switches and plugs** (Sonoff) | Normal switches and outlets that can also be controlled from the phone, and that measure how much power an appliance uses. | Use them by hand like a normal switch. |
+| | Device | Where | What it does, in plain words | If it turns off… |
+|---|---|---|---|---|
+| 🔲 | **Inverter** | Ground floor | The "heart" of the house's electricity. It takes power from the solar panels, the battery, or PALECO and sends it to every outlet and light. | **The whole house loses power.** |
+| 🔋 | **Battery** | Ground floor | Stores extra solar power so we can use it at night. | The house uses PALECO power instead (we pay for it). |
+| 🌐 | **Internet modem** | Ground floor | The box from the internet company. It brings the internet into the house. | No internet anywhere — but Wi-Fi may still show as "connected". |
+| 📶 | **Main router** | Ground floor | Takes the internet from the modem and shares it to everyone through Wi-Fi and cables. It also connects the CCTV. | No internet **and** the Wi-Fi cameras stop recording. |
+| 📶 | **Access points** (2 boxes) | 2nd floor, Rooms 1 & 3 | "Wi-Fi boosters". They give out the same Wi-Fi so it reaches the 2nd floor. | Weak or no Wi-Fi in that part of the house only. |
+| 📼 | **CCTV recorder** (also called **NVR**) | Ground floor | A box with a hard drive inside that records all cameras, 24 hours a day. | **Cameras stop recording.** Nothing is saved. |
+| 🔌 | **Camera switch** (also called **PoE switch**) | Ground floor | A box with many cable sockets. It gives **power and internet** to the wired cameras, one cable each. | The wired cameras go black. |
+| 📷 | **Cameras** | Around the house | 6 with cables (very reliable) and 5 small Tapo cameras on Wi-Fi. | That camera shows "No video". |
+| 🏡 | **Home Assistant** (a small computer called a Raspberry Pi) | Ground floor | The "brain" for smart devices. It lets us control switches from the phone and sends alerts (for example: "Battery full", "Brownout"). | Smart switches still work by hand, but phone control and alerts stop. |
+| 💡 | **Smart switches and plugs** (Sonoff) | Around the house | Normal switches and outlets that can also be controlled from the phone, and that measure how much power an appliance uses. | Use them by hand like a normal switch. |
 
 ---
 
@@ -148,7 +148,7 @@ flowchart TD
 
 **How to restart the main router (only if nobody has internet and there was no brownout):**
 
-1. Find the **main router**. 📍 *Where is it?* (ask Kevin)
+1. Go to the **main router** on the **ground floor**.
 2. Pull out its **power plug** — not the other cables.
 3. **Count to 10.**
 4. Plug it back in.
