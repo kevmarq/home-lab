@@ -1,0 +1,80 @@
+# Home Assistant
+
+## Platform
+
+| Item | Value |
+|---|---|
+| Hardware | Raspberry Pi 3B+ (`raspberrypi3-64`, aarch64) — limited RAM, keep additions lightweight |
+| OS | Home Assistant OS 18.5 |
+| Core / Supervisor | 2026.12.0 / 2026.12.0 |
+| Address | `http://192.168.88.245:8123` (reservation name `hass-old`) |
+| Storage | 116.5 GB, ~27.6 GB used |
+| Time zone / currency | Asia/Manila / PHP |
+| Add-ons | Terminal & SSH, Tailscale (remote access) |
+| Entities | ~230 |
+
+## Integrations
+
+| Integration | What it covers |
+|---|---|
+| **Solarman** (davidrapan) | SRNE HESP 12 kW inverter via LSW-5 logger, local, profile ASF, ~5 s polling |
+| **Sonoff** (eWeLink / LAN) | Switches, plugs with power metering, POWCT house meter, SPM submeter, ZBBridge + Zigbee temp/humidity sensor |
+| **Tuya** | Smart IR remote, TV (IR), 4-channel smart switch, SmartLi lights |
+| **Midea AC LAN** | Bedroom air conditioner |
+| **Samsung TV** | Samsung AU7000 55" |
+| **Google Cast** | Nest Mini, speaker group, Chromecast |
+| **Mobile App** | iPhone (notifications, presence) |
+| **Utility Meter** | `house meter` |
+| **Integration (Riemann sum)** | Energy (kWh) from power for: Refrigerator, Chest Freezer, Washing Machine, Internet Outlet, Garage Lights/CCTV, Living Room Outlet |
+| **Template** | Battery Energy Charged Total, Battery Energy Discharged Total, Solar Surplus Power, Self Sufficiency Today, Grid Status |
+| System Monitor, RPi Power Supply Checker, Bluetooth, Met (weather), Sun, go2rtc, Backup | System |
+
+## Devices (Sonoff)
+
+| Device | Model |
+|---|---|
+| house meter | POWCT (CT clamp on the main breaker wire of the house panel) |
+| Submeter Controller / submeter-Relay-1 | SPM-Main / GD32-SM4 |
+| Refrigerator, refrigerator chest, internet outlet, water pump, Garage lights/CCTV/bodega/hallway, Stand fan | S31 (US) power-metering plugs |
+| electric fan 2 | S31 Lite |
+| washing machine automatic, living room outlet | S40 |
+| Laundry Rear house, exhaust fan, switch-aircon, Parking area light | BASIC R3 |
+| Outside Light, Living room light, front house | TX3C wall switches |
+| led light | L2 |
+| ZBBridge + Temperature/Humidity Sensor | Zigbee |
+
+## Energy dashboard
+
+| Source | Entity |
+|---|---|
+| Grid import | `sensor.srne_hesp_12kw_inverter_total_energy_import` |
+| Grid price | `input_number.paleco_residential_rate` (PHP/kWh, updated monthly from paleco.net) |
+| Solar production | `sensor.srne_hesp_12kw_inverter_total_production` (rate: `..._pv_power`) |
+| Battery out / in | `sensor.battery_energy_discharged_total` / `sensor.battery_energy_charged_total` |
+
+Individual devices: total load consumption (inverter), refrigerator, chest freezer, washing machine, internet outlet, garage lights/CCTV, living room outlet, and one more Sonoff energy sensor (`sensor.sonoff_10021628b4_energy`).
+
+Dashboards: **Overview** (`lovelace`), **Device Energy** (`device-energy`).
+
+## Automations (all enabled)
+
+| Automation | Purpose |
+|---|---|
+| Energy: Grid outage alert | Notify when grid input is lost |
+| Energy: Grid restored | Notify when grid comes back |
+| Energy: Battery low warning | Low SOC alert |
+| Energy: Battery full — solar being curtailed, run heavy loads now | Use surplus instead of wasting it (zero-export) |
+| Energy: Inverter overheating | Temperature alert |
+| Energy: Inverter data logger offline | Logger/integration down |
+| Energy: Grid used while battery is healthy | Flags unexpected grid draw |
+| Energy: Update PALECO rate reminder | Monthly reminder to update the rate helper |
+| Energy: Daily summary | Daily energy report |
+| Appliance: Washing machine finished | Power-drop detection |
+| Appliance: Refrigerator not running | Compressor/power check |
+| Appliance: Water pump running too long | Leak / stuck-pump guard |
+
+## Notes
+
+- Laundry Rear house (Sonoff BASIC R3) showed **Unavailable** until 2026-12-06 — cause was an IP clash with the room-3 AP on .252 (see changelog).
+- Planned: ATS/bypass alert for the "Paleco Input" breaker, after the physical wiring check is finished.
+- Inverter "Cloud" entity is unavailable by design (logger doesn't reach Solarman cloud).

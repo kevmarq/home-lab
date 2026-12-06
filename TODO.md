@@ -1,0 +1,26 @@
+# TODO
+
+## Recommended purchases (in order)
+
+- [ ] **Surveillance HDD** for the NVR — 3.5" CMR, WD Purple or Seagate SkyHawk, 2–4 TB (NVR1016H supports up to 10 TB). Fixes recording gaps on all channels.
+- [ ] **UPS** for PoE switch + NVR + router (~600 VA). Fixes simultaneous wired-camera drops during brownouts.
+- [ ] Later: wire the Tapo cameras or add an AP near them (cam5 is at −74 dBm).
+
+## Network
+
+- [ ] When `ap-rm1-2f` (.251) is back online: 2.4 GHz → **ch 11, 20 MHz**; 5 GHz → **149**; SSID/password same as others.
+- [ ] Update OpenWrt to the latest 24.10.x (MT7915 Wi-Fi hang fix).
+- [ ] Check what is on **lan1** (100 Mbps link with RX drops) and its cable.
+- [ ] Optional: increase router log size (`log_size=1024`).
+- [ ] Optional: firewall rule blocking the inverter logger from the internet.
+
+## CCTV
+
+- [ ] Re-check NVR Event Information after one week for new Video loss / Record Exception.
+- [ ] Check cam13 (Ch5) cable / PoE port.
+
+## Solar / HA
+
+- [ ] Read inverter firmware (CPU1/CPU2/LCD) and exact model (U200-H vs S200-H) from the LCD/label; ask SRNE only if there is a specific fault.
+- [ ] Change the logger web UI password from the default.
+- [ ] ATS/bypass alert for "Paleco Input" after the wiring check.

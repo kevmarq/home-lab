@@ -1,0 +1,57 @@
+# IP Plan — Static DHCP Reservations
+
+Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-06.
+
+| IP | MAC | Name | Notes |
+|---|---|---|---|
+| 192.168.88.1 | — | gateway | OpenWrt router |
+| 192.168.88.6 | 60:83:E7:DB:DC:D0 | nvr | VIGI NVR1016H |
+| 192.168.88.31 | 60:A4:B7:F0:ED:C2 | cam1-c100 | Tapo C100 (NVR ch13, not connected) |
+| 192.168.88.32 | 60:A4:B7:F0:E5:75 | cam2-c100 | Tapo C100 (NVR ch10, not connected) |
+| 192.168.88.33 | 60:A4:B7:F0:EE:E2 | cam3-c100 | Tapo C100 (NVR ch12, not connected) |
+| 192.168.88.34 | 60:A4:B7:F0:EF:34 | cam4-c100 | Tapo C100, Wi-Fi (NVR ch14) |
+| 192.168.88.35 | F0:09:0D:7C:5C:BF | cam5-c110 | Tapo C110, Wi-Fi (NVR ch7) — weak signal −74 dBm |
+| 192.168.88.36 | F0:09:0D:7C:5C:0C | cam6-c110 | Tapo C110, Wi-Fi (NVR ch8) |
+| 192.168.88.37 | F0:A7:31:6B:E6:50 | cam7-c210 | Tapo C210, Wi-Fi (NVR ch11) |
+| 192.168.88.38 | F0:A7:31:6B:F8:6B | cam8-c210 | Tapo C210, Wi-Fi (NVR ch9) |
+| 192.168.88.39 | 5C:62:8B:E3:32:44 | cam9-VIGIC340-W1.0 | VIGI C340-W (NVR ch1) |
+| 192.168.88.40 | 3C:64:CF:74:D5:C9 | cam10-VIGIC320I1.20 | VIGI C320I PoE (NVR ch2) |
+| 192.168.88.41 | 3C:64:CF:9B:CB:C8 | cam11-VIGIC220I1.20 | VIGI C220I PoE (NVR ch3) |
+| 192.168.88.42 | 78:20:51:AD:E8:A4 | cam12-EasyCamC320 | EasyCam C320 PoE (NVR ch4) |
+| 192.168.88.43 | 78:20:51:AD:E5:62 | cam13-EasyCamC320 | EasyCam C320 PoE (NVR ch5) — check cable |
+| 192.168.88.44 | 78:20:51:AD:E9:B4 | cam14-EasyCamC320 | EasyCam C320 PoE (NVR ch6) |
+| 192.168.88.60 | B0:E4:D5:B3:0D:41 | Chromecast | |
+| 192.168.88.61 | 9C:9C:1F:89:45:C1 | ESP8945C1 | IoT |
+| 192.168.88.62 | 24:D7:EB:0C:19:B8 | espressif | IoT |
+| 192.168.88.63 | 08:F9:E0:74:2B:E9 | ESP742BE9 | IoT |
+| 192.168.88.64 | 08:F9:E0:74:19:42 | ESP741942 | IoT |
+| 192.168.88.65 | 7C:B9:4C:B7:9F:41 | BouffalolabBL602-b79f41 | IoT |
+| 192.168.88.66 | E8:DB:84:9F:39:3A | ESP9F393A | IoT |
+| 192.168.88.67 | 08:F9:E0:76:B3:22 | ESP76B322 | IoT |
+| 192.168.88.68 | 08:F9:E0:73:80:B7 | ESP7380B7 | IoT |
+| 192.168.88.245 | B8:27:EB:EF:3E:6E | hass-old | Raspberry Pi 3B+ running Home Assistant (port 8123) |
+| 192.168.88.246 | F8:2A:53:83:34:12 | airconmasterbedroom | Midea AC |
+| 192.168.88.247 | F4:28:9D:7D:21:6B | home-miniPC | |
+| 192.168.88.250 | 74:E9:D8:E0:AE:80 | solar-inverter | Solarman LSW-5 logger (local port 8899) |
+| 192.168.88.251 | FC:3F:FC:78:0D:37 | ap-rm1-2f | Access point, 2F room 1 |
+| 192.168.88.252 | 6C:A4:D1:DE:EE:80 | ap-rm3-2f | PLDT Fiberhome HG6245D as AP, 2F room 3 |
+| 192.168.88.253 | 00:15:5D:38:01:01 | homeassistant | MAC prefix 00:15:5D = Hyper-V virtual machine |
+| 192.168.88.254 | B8:27:EB:53:D2:F7 | pi2b | Raspberry Pi — primary DNS handed out by DHCP |
+
+## Notable dynamic clients
+
+| IP (dynamic) | MAC | Name | Notes |
+|---|---|---|---|
+| .100–.200 | 3C:61:05:81:69:8B | ESP_81698B | Sonoff BASIC R3 "Laundry Rear house" — was clashing with .252 |
+| .100–.200 | 08:F9:E0:76:AE:18 | ESP_76AE18 | moved into new pool at next renewal |
+
+## Adding a reservation (SSH)
+
+```sh
+uci add dhcp host
+uci set dhcp.@host[-1].name='<name>'
+uci set dhcp.@host[-1].mac='<AA:BB:CC:DD:EE:FF>'
+uci set dhcp.@host[-1].ip='192.168.88.<n>'
+uci changes dhcp          # preview
+uci commit dhcp && service dnsmasq restart
+```
