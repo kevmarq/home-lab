@@ -79,6 +79,7 @@ Dashboards: **Overview** (`lovelace`), **Device Energy** (`device-energy`).
 
 ## Notes
 
+- **Known issue:** the Pi freezes and restarts when it runs out of memory — see [2026-12-21 diagnosis](../changelog/2026-12-21-home-assistant-restarts.md).
 - Laundry Rear house (Sonoff BASIC R3) showed **Unavailable** until 2026-12-06 — cause was an IP clash with the room-3 AP on .252 (see changelog).
 - Planned: ATS/bypass alert for the "Paleco Input" breaker, after the physical wiring check is finished.
 - Inverter "Cloud" entity is unavailable by design (logger doesn't reach Solarman cloud).

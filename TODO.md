@@ -24,6 +24,7 @@
 
 ## Solar / HA
 
+- [ ] **Fix Home Assistant restarts (out of memory)** — see [diagnosis](changelog/2026-12-21-home-assistant-restarts.md). Move to a machine with 4 GB+ memory; until then, store less history in the recorder.
 - [ ] Read inverter firmware (CPU1/CPU2/LCD) and exact model (U200-H vs S200-H) from the LCD/label; ask SRNE only if there is a specific fault.
 - [ ] Change the logger web UI password from the default.
 - [ ] ATS/bypass alert for "Paleco Input" after the wiring check.
