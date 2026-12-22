@@ -24,8 +24,6 @@ flowchart LR
 
 The LAN and internet links stayed up during the change.
 
-> **Open issue:** after the log was resized, the router log page stayed empty, although the log service (`logd -S 1024`) is running. Likely cause (not confirmed): the Wi-Fi and DHCP services are still attached to the old log. A router reboot should reconnect them. Internet, Wi-Fi and the other settings are not affected.
-
 ## Findings
 
 - **OpenWrt 24.10.4 is out of support** (24.10 ended September 2026). Supported series: 25.12. Archer AX23 v1 support for 25.12 still has to be confirmed in the firmware selector.
