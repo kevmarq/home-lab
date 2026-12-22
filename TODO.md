@@ -15,6 +15,7 @@
 - [ ] **Upgrade OpenWrt to 25.12** (24.10 no longer gets security fixes). Daytime job: confirm Archer AX23 v1 support, save a settings backup, then upgrade.
 - [ ] Check what is on **lan1** (100 Mbps link with RX drops) and its cable.
 - [x] Increase router log size (`log_size=1024`) — done 2026-12-22.
+- [ ] Reboot the router and check that the system log fills again (empty since the 2026-12-22 resize).
 - [ ] Optional: firewall rule blocking the inverter logger from the internet.
 
 ## CCTV
