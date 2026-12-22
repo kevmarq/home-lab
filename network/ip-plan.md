@@ -34,6 +34,8 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-06.
 | 192.168.88.66 | E8:DB:84:9F:39:3A | ESP9F393A | IoT |
 | 192.168.88.67 | 08:F9:E0:76:B3:22 | ESP76B322 | IoT |
 | 192.168.88.68 | 08:F9:E0:73:80:B7 | ESP7380B7 | IoT |
+| 192.168.88.101 | D8:1F:12:DE:BE:0A | tuya-garage-lights | Tuya 4-channel light switch, used by Tuya Local (reserved 2026-12-22, inside the dynamic pool) |
+| 192.168.88.115 | 54:3A:D6:ED:9B:60 | Samsung | Samsung TV (inside the dynamic pool) |
 | 192.168.88.245 | B8:27:EB:EF:3E:6E | hass-old | Raspberry Pi 3B+ running Home Assistant (port 8123) |
 | 192.168.88.246 | F8:2A:53:83:34:12 | airconmasterbedroom | Midea AC |
 | 192.168.88.247 | F4:28:9D:7D:21:6B | home-miniPC | |

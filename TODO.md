@@ -24,6 +24,10 @@
 
 ## Solar / HA
 
+- [ ] Keep a second copy of Home Assistant backups off the Pi (NAS or Google Drive).
+- [ ] Turn on two-step login for the Home Assistant owner account.
+- [ ] Stop false alerts when the inverter logger reconnects ("Grid restored", "Grid used while battery is healthy", "Battery low").
+- [ ] Test the garage and hallway lights with the internet unplugged.
 - [ ] **Fix Home Assistant restarts (out of memory)** — see [diagnosis](changelog/2026-12-21-home-assistant-restarts.md). Move to a machine with 4 GB+ memory; until then, store less history in the recorder.
 - [ ] Read inverter firmware (CPU1/CPU2/LCD) and exact model (U200-H vs S200-H) from the LCD/label; ask SRNE only if there is a specific fault.
 - [ ] Change the logger web UI password from the default.
