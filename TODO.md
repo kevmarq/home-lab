@@ -12,9 +12,9 @@
 ## Network
 
 - [ ] When `ap-rm1-2f` (.251) is back online: 2.4 GHz → **ch 11, 20 MHz**; 5 GHz → **149**; SSID/password same as others.
-- [ ] Update OpenWrt to the latest 24.10.x (MT7915 Wi-Fi hang fix).
+- [ ] **Upgrade OpenWrt to 25.12** (24.10 no longer gets security fixes). Daytime job: confirm Archer AX23 v1 support, save a settings backup, then upgrade.
 - [ ] Check what is on **lan1** (100 Mbps link with RX drops) and its cable.
-- [ ] Optional: increase router log size (`log_size=1024`).
+- [x] Increase router log size (`log_size=1024`) — done 2026-12-22.
 - [ ] Optional: firewall rule blocking the inverter logger from the internet.
 
 ## CCTV

@@ -9,7 +9,7 @@ Documentation for the home network, CCTV/NVR system, solar inverter, and Home As
 | Area | Key facts |
 |---|---|
 | Router | TP-Link Archer AX23 v1 running **OpenWrt 24.10.4** (`gateway`, 192.168.88.1) |
-| LAN | 192.168.88.0/24 · DHCP pool **.100–.200** · DNS handed out: `.254` (pi2b) then `.1` |
+| LAN | 192.168.88.0/24 · DHCP pool **.100–.200** · DNS handed out: `.254` (pi2b) and AdGuard `94.140.14.15` |
 | Wi-Fi | SSID `emilyn` on router + 2 access points (2nd floor, rooms 1 and 3) |
 | CCTV | TP-Link **VIGI NVR1016H** (192.168.88.6) · 11 active cameras (6 PoE wired, 5 Tapo Wi-Fi) |
 | Solar | **SRNE HESP 12 kW** hybrid inverter · **Solarman LSW-5** Wi-Fi logger (192.168.88.250), zero-export |

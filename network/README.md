@@ -33,13 +33,13 @@ flowchart TB
 | Setting | Value |
 |---|---|
 | Model | TP-Link Archer AX23 v1 (MediaTek MT7621, MT7915 Wi-Fi, 128 MB RAM) |
-| Firmware | OpenWrt 24.10.4 (r28959) |
+| Firmware | OpenWrt 24.10.4 (r28959) — **out of support**, upgrade to 25.12 planned |
 | Hostname | `gateway` |
 | LAN | 192.168.88.1/24 on `br-lan` |
 | WAN | DHCP from ISP modem |
 | DHCP pool | start `100`, limit `101` → **.100–.200** |
 | Lease time | 6h |
-| DHCP option 6 (DNS) | `192.168.88.254, 192.168.88.1` |
+| DHCP option 6 (DNS) | `192.168.88.254, 94.140.14.15` (AdGuard family filter as second) |
 | Static reservations | see [ip-plan.md](ip-plan.md) |
 
 ### Address ranges (convention)
@@ -129,4 +129,4 @@ cat /tmp/dhcp.leases
 
 - **MT7915 Wi-Fi firmware hang** seen once (~2026-11-28): "Message timeout" → "Hardware restart was requested". All Wi-Fi clients drop briefly. Fix: update OpenWrt to the latest 24.10.x.
 - **lan1** links at 100 Mbps with RX drops — check that cable/device.
-- Router log buffer is small; a chatty device can push history out in ~25 min. Optional: `uci set system.@system[0].log_size='1024'`.
+- Router log buffer raised to 1024 KB on [2026-12-22](../changelog/2026-12-22-router-review.md).
