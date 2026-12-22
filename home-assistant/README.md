@@ -10,7 +10,7 @@
 |---|---|
 | Hardware | Raspberry Pi 3B+ (`raspberrypi3-64`, aarch64) — limited RAM, keep additions lightweight |
 | OS | Home Assistant OS 18.5 |
-| Core / Supervisor | 2026.12.0 / 2026.12.0 |
+| Core / Supervisor | 2026.12.3 / 2026.12.0 |
 | Address | `http://192.168.88.245:8123` (reservation name `hass-old`) |
 | Storage | 116.5 GB, ~27.6 GB used |
 | Time zone / currency | Asia/Manila / PHP |
@@ -24,7 +24,7 @@
 | **Solarman** (davidrapan) | SRNE HESP 12 kW inverter via LSW-5 logger, local, profile ASF, ~5 s polling |
 | **Sonoff** (eWeLink / LAN) | Switches, plugs with power metering, POWCT house meter, SPM submeter, ZBBridge + Zigbee temp/humidity sensor |
 | **Tuya** | Smart IR remote, TV (IR), 4-channel smart switch, SmartLi lights |
-| **Midea AC LAN** | Bedroom air conditioner |
+| **Midea AC LAN** | Bedroom air conditioner: control, temperatures, power and energy |
 | **Samsung TV** | Samsung AU7000 55" |
 | **Google Cast** | Nest Mini, speaker group, Chromecast |
 | **Mobile App** | iPhone (notifications, presence) |
@@ -56,7 +56,7 @@
 | Solar production | `sensor.srne_hesp_12kw_inverter_total_production` (rate: `..._pv_power`) |
 | Battery out / in | `sensor.battery_energy_discharged_total` / `sensor.battery_energy_charged_total` |
 
-Individual devices: total load consumption (inverter), refrigerator, chest freezer, washing machine, internet outlet, garage lights/CCTV, living room outlet, and one more Sonoff energy sensor (`sensor.sonoff_10021628b4_energy`).
+Individual devices: total load consumption (inverter), refrigerator, chest freezer, washing machine, internet outlet, garage lights/CCTV, living room outlet, water pump (`sensor.sonoff_10021628b4_energy`), and bedroom aircon (`sensor.bedroom_air_conditioner_total_energy_consumption`, added [2026-12-22](../changelog/2026-12-22-aircon-energy.md)).
 
 Dashboards: **Overview** (`lovelace`), **Device Energy** (`device-energy`).
 

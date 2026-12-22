@@ -13,7 +13,7 @@ Documentation for the home network, CCTV/NVR system, solar inverter, and Home As
 | Wi-Fi | SSID `emilyn` on router + 2 access points (2nd floor, rooms 1 and 3) |
 | CCTV | TP-Link **VIGI NVR1016H** (192.168.88.6) · 11 active cameras (6 PoE wired, 5 Tapo Wi-Fi) |
 | Solar | **SRNE HESP 12 kW** hybrid inverter · **Solarman LSW-5** Wi-Fi logger (192.168.88.250), zero-export |
-| Home Assistant | HA OS 18.5 / Core 2026.12.0 on **Raspberry Pi 3B+** (192.168.88.245:8123) |
+| Home Assistant | HA OS 18.5 / Core 2026.12.3 on **Raspberry Pi 3B+** (192.168.88.245:8123) |
 | Utility | PALECO (dynamic monthly rate, tracked in `input_number.paleco_residential_rate`) |
 
 ## 👪 For everyone at home
