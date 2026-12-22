@@ -24,6 +24,7 @@
 
 ## Solar / HA
 
+- [ ] After one full night of Home Assistant light schedules, turn off the matching Tuya and eWeLink app schedules.
 - [ ] Keep a second copy of Home Assistant backups off the Pi (NAS or Google Drive).
 - [ ] Turn on two-step login for the Home Assistant owner account.
 - [ ] Stop false alerts when the inverter logger reconnects ("Grid restored", "Grid used while battery is healthy", "Battery low").

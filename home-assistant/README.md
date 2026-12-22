@@ -77,6 +77,9 @@ Dashboards: **Overview** (`lovelace`), **Device Energy** (`device-energy`).
 | Appliance: Washing machine finished | Power-drop detection |
 | Appliance: Refrigerator not running | Compressor/power check |
 | Appliance: Water pump running too long | Leak / stuck-pump guard |
+| Lights: evening on | Front garage, back garage, GF hallway on at 18:00 |
+| Lights: GF hallway off | GF hallway off at 05:00 |
+| Lights: garage off | Front and back garage off at 05:30 |
 
 ## Notes
 
