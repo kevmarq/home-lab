@@ -59,7 +59,7 @@
 
 Individual devices: total load consumption (inverter), refrigerator, chest freezer, washing machine, internet outlet, garage lights/CCTV, living room outlet, water pump (`sensor.sonoff_10021628b4_energy`), and bedroom aircon (`sensor.bedroom_air_conditioner_total_energy_consumption`, added [2026-12-22](../changelog/2026-12-22-aircon-energy.md)).
 
-Dashboards: **Overview** (`lovelace`), **Device Energy** (`device-energy`).
+Dashboards: **Overview** (`lovelace`) with an [Automations tab](../changelog/2026-12-22-automations-tab.md), **Device Energy** (`device-energy`).
 
 ## Automations (all enabled)
 
@@ -80,6 +80,7 @@ Dashboards: **Overview** (`lovelace`), **Device Energy** (`device-energy`).
 | Lights: evening on | Front garage, back garage, GF hallway on at 18:00 |
 | Lights: GF hallway off | GF hallway off at 05:00 |
 | Lights: garage off | Front and back garage off at 05:30 |
+| System: notify when an automation runs | Phone message when a Lights, TV or other non-Energy/Appliance automation runs |
 
 ## Notes
 
