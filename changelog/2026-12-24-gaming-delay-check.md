@@ -16,7 +16,7 @@ flowchart LR
 | Wi-Fi | 5 GHz, -50 dBm | 5 GHz, -56 dBm (checked just before the match) |
 | Router to phone | mostly 3-5 ms | 2-3 ms |
 | Router to game server | 29-30 ms | Match server ignores pings; another server the game was using: 41 ms |
-| Shown in the game | 35 ms | not recorded |
+| Shown in the game | 35 ms | 37-42 ms |
 
 - **Cause not proven.** The restart is the likeliest fix. Changes to the iPhone's settings were also suggested, but it is not known which were made.
 - An idle iPhone answers slowly (up to 109 ms) to save power. Only test it during a match.
