@@ -77,6 +77,7 @@ Dashboards: **Overview** (`lovelace`) with an [Automations tab](../changelog/202
 | Appliance: Washing machine finished | Power-drop detection |
 | Appliance: Refrigerator not running | Compressor/power check |
 | Appliance: Water pump running too long | Leak / stuck-pump guard |
+| Appliance: important plug offline | Water pump, refrigerator or chest freezer plug unavailable for 10 minutes |
 | Lights: evening on | Front garage, back garage, GF hallway on at 18:00 |
 | Lights: GF hallway off | GF hallway off at 05:00 |
 | Lights: garage off | Front and back garage off at 05:30 |

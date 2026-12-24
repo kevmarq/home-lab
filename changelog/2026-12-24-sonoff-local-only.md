@@ -33,3 +33,17 @@ Home Assistant froze twice this morning (restarts at 06:22 and 08:13), most like
 ## How to undo
 
 Set Mode back to `auto`. The author of the add-on recommends `auto`, because local connections can drop.
+
+## Offline alert added
+
+**In plain words:** Kevin's phone gets a message if the **water pump, refrigerator or chest freezer plug** disappears from Home Assistant for 10 minutes.
+
+| Item | Value |
+|---|---|
+| Automation | "Appliance: important plug offline" (created 24 Dec, 08:57) |
+| Watches | `switch.sonoff_10021628b4`, `switch.sonoff_100147d854`, `switch.sonoff_1002162836` |
+| Triggers when | `unavailable` for 10 minutes |
+
+- It does not warn when a plug is switched **off**, only when it cannot be seen.
+- It cannot warn while the Pi itself is down.
+- Not tested with a real unplugged device yet.

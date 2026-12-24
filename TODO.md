@@ -25,7 +25,7 @@
 ## Solar / HA
 
 - [ ] Put the water pump plug back, turn it on, and check that it stays on the main router's Wi-Fi.
-- [ ] Alert when the water pump or a freezer plug becomes unavailable in Home Assistant.
+- [x] Alert when the water pump, refrigerator or chest freezer plug becomes unavailable — added 2026-12-24.
 - [ ] After one full night of Home Assistant light schedules, turn off the matching Tuya and eWeLink app schedules.
 - [ ] Keep a second copy of Home Assistant backups off the Pi (NAS or Google Drive).
 - [ ] Turn on two-step login for the Home Assistant owner account.
