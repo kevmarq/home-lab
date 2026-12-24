@@ -22,7 +22,7 @@
 | Integration | What it covers |
 |---|---|
 | **Solarman** (davidrapan) | SRNE HESP 12 kW inverter via LSW-5 logger, local, profile ASF, ~5 s polling |
-| **Sonoff** (eWeLink / LAN) | Switches, plugs with power metering, POWCT house meter, SPM submeter, ZBBridge + Zigbee temp/humidity sensor |
+| **Sonoff** (eWeLink / LAN) | Switches, plugs with power metering, POWCT house meter, SPM submeter, ZBBridge + Zigbee temp/humidity sensor. **Local-only** since [2026-12-24](../changelog/2026-12-24-sonoff-local-only.md) |
 | **Tuya Local** | 4-channel light switch: garage Front, Mid, Back and 2F hallway. Local control since [2026-12-22](../changelog/2026-12-22-local-lights-and-cleanup.md) |
 | **Tuya** (cloud) | **Disabled** 2026-12-22, kept as a fallback for the lights |
 | **Midea AC LAN** | Bedroom air conditioner: control, temperatures, power and energy |
