@@ -19,10 +19,11 @@
 
 ## Laptop server
 
-- [ ] Close the lid for a few minutes and check that <https://192.168.88.249:8006> still opens.
+- [x] Lid-closed test — passed 2026-12-28 (21 minutes).
 - [ ] After the next full power-off, check the BIOS date. If it says 2019, replace the CMOS battery.
 - [ ] Set the update source to **No-Subscription** (unless a subscription is bought), then install updates.
-- [ ] **Web page refuses connections** since about 15:47 on 2026-12-28, although the laptop answers ping. Check `pveproxy` and `pve-cluster` — see [changelog](changelog/2026-12-28-proxmox-laptop.md).
+- [ ] **Replace the laptop's network cable** (link drops when the lid moves), then close the lid again and check it stays at 1 Gbps.
+- [ ] Find out why the Windows mini PC (.247) is refused by .249 while the Mac is not — see [changelog](changelog/2026-12-28-proxmox-laptop.md).
 - [x] Reserve .249 for `pve` on the router — done 2026-12-28.
 
 ## CCTV

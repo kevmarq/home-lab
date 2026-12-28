@@ -3,7 +3,7 @@
 > ### 💬 In plain words
 > An Acer laptop is now a small home server. At first the installer could not see its storage. That was one hidden setting. We then set it to **stay on with the lid closed** and fixed its internet names and its clock.
 
-**Status: set up, but the web page stopped opening the same afternoon. Cause not known yet.** The laptop still answers on the network.
+**Status: working, and it stays on with the lid closed. Two things left: the network cable drops when the lid moves, and one Windows PC cannot open the web page.**
 
 ```mermaid
 flowchart LR
@@ -32,11 +32,21 @@ flowchart LR
 - **Wrong DNS** made name lookups hang, so the clock could not sync. It is also the likely cause of the failed "Update package database" task.
 - After the fix, `download.proxmox.com` was found in 0.03 seconds.
 
-## Open problem: web page refused
+## Lid test: passed
 
-- From about 15:47, `https://192.168.88.249:8006` gives "connection refused". It opened normally before that.
-- The laptop answers ping, and the router shows the right hardware address for .249, so it is not an address clash.
-- Next: read the `pveproxy` and `pve-cluster` logs on the laptop.
+| Time | What happened |
+|---|---|
+| 15:46:50 | Lid closed. Network cable link dropped in the same second |
+| 15:47:04 | Link back, but at 100 Mbps instead of 1 Gbps |
+| 16:07:37 | Lid opened after about 21 minutes. No sleep recorded |
+| 16:08:59 | Restarted by hand. Home Assistant (VM 100) started by itself |
+| 16:13:19 | Link dropped again as the lid was opened |
+| 16:24:32 | Link back at 1 Gbps |
+
+## Open problems
+
+- **Cable or socket is loose.** The link drops when the lid moves, and it came back slower twice. Swap the cable, then try another router port.
+- **Windows mini PC (.247) gets "connection refused"** on the web page and SSH, while the Mac opens both. Proxmox was running normally, its firewall is off, and the PC got "refused" even while the laptop's cable link was down. So the refusal comes from the PC or something between, not from Proxmox.
 
 ## Commands used
 

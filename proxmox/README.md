@@ -10,7 +10,7 @@
 ```mermaid
 flowchart LR
     R["📶 Main router<br/>192.168.88.1"] -- "cable" --> L["💻 Acer laptop<br/>lid closed, always on<br/>192.168.88.249"]
-    L --> V["📦 Room for virtual machines<br/>(none yet)"]
+    L --> V["🏡 Home Assistant (new)<br/>virtual machine 100<br/>192.168.88.186"]
     K["🧑‍💻 Kevin's computer"] -. "web page, port 8006" .-> L
 ```
 
@@ -28,6 +28,7 @@ flowchart LR
 | Web page | <https://192.168.88.249:8006> (login `root@pam`; password in the password manager) |
 | DNS | `192.168.88.1`, then `1.1.1.1` |
 | Time zone | Asia/Manila |
+| Virtual machines | 100 `homeassistant`, 4 GB memory, 32 GB disk, 192.168.88.186 |
 
 ## Settings that matter
 
@@ -55,6 +56,7 @@ flowchart TD
 | Installer or BIOS cannot use the SSD | SATA Mode is AHCI |
 | Updates fail, names do not resolve | `cat /etc/resolv.conf` should list `192.168.88.1` |
 | Updates fail with error 401 | Disable the enterprise repositories and add **No-Subscription** (pve → Updates → Repositories) |
+| Page drops when the lid or laptop is moved | Network cable or socket. `journalctl -k \| grep "Link is"` shows each drop |
 | Clock is wrong | `timedatectl`, then `chronyc -n sources` |
 | Date returns to 2019 after a full power-off | Replace the CMOS battery |
 
