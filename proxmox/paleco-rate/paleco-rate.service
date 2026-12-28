@@ -1,0 +1,12 @@
+[Unit]
+Description=Read the PALECO rate picture and send it to Home Assistant
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=paleco
+StateDirectory=paleco-rate
+EnvironmentFile=/etc/paleco-rate.env
+ExecStart=/usr/bin/python3 /usr/local/bin/paleco_rate.py
+TimeoutStartSec=300

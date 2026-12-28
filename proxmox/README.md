@@ -77,5 +77,6 @@ Small separate systems for single jobs. All start by themselves with the laptop.
 | 103 | isponsorblocktv | Skips sponsor parts and mutes ads in YouTube on the Samsung TV | 192.168.88.194 | 1 GB |
 | 104 | airconnect | Lets Apple devices play sound to Chromecast / UPnP speakers | 192.168.88.196 | 512 MB |
 | 105 | changedetection | Watches web pages and reports changes | 192.168.88.198 | 4 GB |
+| 106 | paleco-rate | [Reads the monthly PALECO price](paleco-rate/README.md) and updates Home Assistant | 192.168.88.199 | 256 MB |
 
 History: [2026-12-28 setup](../changelog/2026-12-28-proxmox-laptop.md)

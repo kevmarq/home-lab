@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new PALECO rate twice a day
+
+[Timer]
+OnCalendar=*-*-* 08,18:10:00
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

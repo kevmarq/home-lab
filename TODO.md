@@ -33,6 +33,10 @@
 - [ ] Turn on automatic backups to a place outside the laptop.
 - [ ] After a week without problems, remove the old Pi from the .245 reservation and reuse it.
 
+## PALECO price
+
+- [ ] When December 2026 is posted, compare the alert with the picture. If correct, turn off "Energy: Update PALECO rate reminder".
+
 ## CCTV
 
 - [ ] Re-check NVR Event Information after one week for new Video loss / Record Exception.

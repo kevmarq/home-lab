@@ -53,7 +53,7 @@
 | Source | Entity |
 |---|---|
 | Grid import | `sensor.srne_hesp_12kw_inverter_total_energy_import` |
-| Grid price | `input_number.paleco_residential_rate` (PHP/kWh, updated monthly from paleco.net) |
+| Grid price | `input_number.paleco_residential_rate` (PHP/kWh, updated by [paleco-rate](../proxmox/paleco-rate/README.md)) |
 | Solar production | `sensor.srne_hesp_12kw_inverter_total_production` (rate: `..._pv_power`) |
 | Battery out / in | `sensor.battery_energy_discharged_total` / `sensor.battery_energy_charged_total` |
 
@@ -72,6 +72,7 @@ Dashboards: **Overview** (`lovelace`) with an [Automations tab](../changelog/202
 | Energy: Inverter overheating | Temperature alert |
 | Energy: Inverter data logger offline | Logger/integration down |
 | Energy: Grid used while battery is healthy | Flags unexpected grid draw |
+| Energy: Auto-update PALECO rate | Receives the new monthly price, checks it, updates the helper and alerts Kevin |
 | Energy: Update PALECO rate reminder | Monthly reminder to update the rate helper |
 | Energy: Daily summary | Daily energy report |
 | Appliance: Washing machine finished | Power-drop detection |

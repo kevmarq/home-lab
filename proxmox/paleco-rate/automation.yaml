@@ -1,0 +1,28 @@
+# Home Assistant automation: automation.energy_auto_update_paleco_rate
+# The real webhook_id is private: it is only in Home Assistant and in container 106 (/etc/paleco-rate.env).
+alias: "Energy: Auto-update PALECO rate"
+triggers:
+  - trigger: webhook
+    webhook_id: "PRIVATE-NOT-IN-THIS-REPO"
+    allowed_methods: [POST]
+    local_only: true
+actions:
+  - variables:
+      old: "{{ states('input_number.paleco_residential_rate') | float(0) }}"
+      new: "{{ trigger.json.rate | default(0) | float(0) }}"
+      month: "{{ trigger.json.month | default('') }}"
+      ok: "{{ trigger.json.status | default('') == 'ok' and 5 <= new <= 25 and (old == 0 or (new / old - 1) | abs <= 0.25) }}"
+  - if:
+      - condition: template
+        value_template: "{{ ok }}"
+    then:
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.paleco_residential_rate
+        data:
+          value: "{{ new }}"
+      - action: notify.mobile_app_kev_gold   # old and new rate, with % change
+    else:
+      - action: notify.mobile_app_kev_gold   # "needs a check", with a link; nothing is changed
+mode: queued
+max: 5
