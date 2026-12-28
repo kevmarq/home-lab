@@ -40,6 +40,18 @@ pct exec 106 -- systemctl start paleco-rate                       # check now
 pct exec 106 -- journalctl -u paleco-rate -n 20 --no-pager -o cat # what it did
 ```
 
+## Rebuilding it (new laptop or lost container)
+
+Add the [automation](automation.yaml) to Home Assistant first if it is missing. Then, on a computer with SSH to the laptop server:
+
+```sh
+scp -r proxmox/paleco-rate root@192.168.88.249:/root/
+ssh -t root@192.168.88.249 'cd /root/paleco-rate && bash install.sh'           # preview
+ssh -t root@192.168.88.249 'cd /root/paleco-rate && bash install.sh --apply'   # build
+```
+
+It stops without changing anything if number 106 is already used.
+
 ## Updating the program
 
 ```sh
