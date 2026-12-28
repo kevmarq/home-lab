@@ -23,13 +23,16 @@ Simple meanings of the words used in these pages, in alphabetical order.
 | **OpenWrt** | The software running on our main router (like Android on a phone). |
 | **PALECO** | Palawan Electric Cooperative, our electricity provider. |
 | **PoE switch** | "Power over Ethernet" — the camera switch that sends power and internet to wired cameras through one cable. |
+| **Proxmox** | The software on our laptop server. It lets one computer act as several separate ones. |
 | **Reboot / Restart** | Turning a device off and on again. |
 | **Reset** | Erasing all settings back to factory. **Don't do this.** |
 | **Router** | The main box that shares internet to everything in the house. |
+| **Server** | A computer that stays on all the time to do jobs for the house. Ours is a laptop with its lid closed. |
 | **Smart switch / smart plug** | A switch or outlet you can also control from your phone (ours are Sonoff). |
 | **Solar panels (PV)** | Panels on the roof that turn sunlight into electricity. |
 | **SSID** | The Wi-Fi name. Ours is `emilyn`. |
 | **Tapo** | The brand of our small Wi-Fi cameras. |
 | **UPS** | A backup battery box that keeps equipment on during short power cuts. |
+| **Virtual machine (VM)** | A "computer inside a computer". The laptop server can run several. |
 | **Wi-Fi 2.4 GHz / 5 GHz** | Two kinds of Wi-Fi. 2.4 GHz reaches farther (used by cameras and smart switches). 5 GHz is faster but shorter range (used by phones and TVs). |
 | **Zero-export** | Our inverter's setting that never sends extra solar power back to PALECO. |

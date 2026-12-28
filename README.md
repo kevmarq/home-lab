@@ -14,6 +14,7 @@ Documentation for the home network, CCTV/NVR system, solar inverter, and Home As
 | CCTV | TP-Link **VIGI NVR1016H** (192.168.88.6) · 11 active cameras (6 PoE wired, 5 Tapo Wi-Fi) |
 | Solar | **SRNE HESP 12 kW** hybrid inverter · **Solarman LSW-5** Wi-Fi logger (192.168.88.250), zero-export |
 | Home Assistant | HA OS 18.5 / Core 2026.12.3 on **Raspberry Pi 3B+** (192.168.88.245:8123) |
+| Laptop server | Acer TravelMate P214-52 running **Proxmox VE 9.3.1** (192.168.88.249:8006), lid closed |
 | Utility | PALECO (dynamic monthly rate, tracked in `input_number.paleco_residential_rate`) |
 
 ## 👪 For everyone at home
@@ -32,5 +33,6 @@ See the [word list (glossary)](GLOSSARY.md) for simple meanings of technical wor
 - [cctv/](cctv/README.md) — NVR, cameras, recording settings, known issues
 - [solar/](solar/inverter-logger.md) — SRNE inverter + Solarman LSW-5 logger settings
 - [home-assistant/](home-assistant/README.md) — platform, integrations, devices, energy dashboard, automations
+- [proxmox/](proxmox/README.md) — laptop server: settings, care, troubleshooting
 - [changelog/](changelog/) — dated records of changes made
 - [TODO.md](TODO.md) — open items and recommended upgrades

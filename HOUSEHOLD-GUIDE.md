@@ -34,6 +34,7 @@ Our house has a few "behind the scenes" machines. You don't need to operate them
 | 🔌 | **Camera switch** (also called **PoE switch**) | Ground floor | A box with many cable sockets. It gives **power and internet** to the wired cameras, one cable each. | The wired cameras go black. |
 | 📷 | **Cameras** | Around the house | 6 with cables (very reliable) and 5 small Tapo cameras on Wi-Fi. | That camera shows "No video". |
 | 🏡 | **Home Assistant** (a small computer called a Raspberry Pi) | Ground floor | The "brain" for smart devices. It lets us control switches from the phone and sends alerts (for example: "Battery full", "Brownout"). | Smart switches still work by hand, but phone control and alerts stop. |
+| 💻 | **Laptop server** (Acer laptop, lid closed) | Ask Kevin | A computer that stays on all day for house projects. **It is working even with the lid closed.** | Nothing in the house stops for now. Tell Kevin. |
 | 💡 | **Smart switches and plugs** (Sonoff) | Around the house | Normal switches and outlets that can also be controlled from the phone, and that measure how much power an appliance uses. | Use them by hand like a normal switch. |
 
 ---
@@ -218,6 +219,7 @@ These keep the whole house running. **Never unplug, move, or press buttons on th
 | 🔋 **Battery** | Stores power for the night. |
 | 📼 **CCTV recorder** and the **camera switch** | Unplugging stops all recording. |
 | 🏡 **Home Assistant** (small Raspberry Pi box) | Controls the smart switches and sends the alerts. |
+| 💻 **Laptop server** (lid closed) | It is on even though it looks off. Don't unplug it or put things on top of it. |
 | 📶 **Access points** in Room 1 and Room 3 | They give Wi-Fi to the 2nd floor. |
 
 > 🚫 **Never press a RESET button or a tiny pinhole button** on any of these. Reset erases all settings, and it can take hours to set up again.

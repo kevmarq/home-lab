@@ -17,6 +17,13 @@
 - [x] Increase router log size (`log_size=1024`) — done 2026-12-22.
 - [ ] Optional: firewall rule blocking the inverter logger from the internet.
 
+## Laptop server
+
+- [ ] Close the lid for a few minutes and check that <https://192.168.88.249:8006> still opens.
+- [ ] After the next full power-off, check the BIOS date. If it says 2019, replace the CMOS battery.
+- [ ] Set the update source to **No-Subscription** (unless a subscription is bought), then install updates.
+- [ ] Reserve .249 for `pve` on the router (see [ip-plan](network/ip-plan.md)).
+
 ## CCTV
 
 - [ ] Re-check NVR Event Information after one week for new Video loss / Record Exception.

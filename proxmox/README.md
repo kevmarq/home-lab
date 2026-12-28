@@ -1,0 +1,67 @@
+# Laptop Server (Proxmox)
+
+> ### 💬 In plain words
+> We turned an Acer laptop into a **small server**: a computer that stays on all day and can run several "computers inside a computer" for the house.
+>
+> **The lid is closed on purpose.** It is still working. Please don't unplug it, hold its power button, or put anything on top of it.
+>
+> **New word?** Check the [glossary](../GLOSSARY.md).
+
+```mermaid
+flowchart LR
+    R["📶 Main router<br/>192.168.88.1"] -- "cable" --> L["💻 Acer laptop<br/>lid closed, always on<br/>192.168.88.249"]
+    L --> V["📦 Room for virtual machines<br/>(none yet)"]
+    K["🧑‍💻 Kevin's computer"] -. "web page, port 8006" .-> L
+```
+
+## Key facts
+
+| Item | Value |
+|---|---|
+| Laptop | Acer TravelMate P214-52 |
+| Processor / memory | Intel Core i5-10210U (4 cores, 8 threads) / 16 GB |
+| Storage | Kingston SNVS1000G, 1 TB NVMe SSD |
+| BIOS | InsydeH2O V1.33 |
+| Software | Proxmox VE 9.3.1, kernel 7.0.14-30-pve |
+| Host name | `pve` (not the office server `pve-oda`) |
+| Address | 192.168.88.249 on `vmbr0`, wired; set on the laptop itself |
+| Web page | <https://192.168.88.249:8006> (login `root@pam`; password in the password manager) |
+| DNS | `192.168.88.1`, then `1.1.1.1` |
+| Time zone | Asia/Manila |
+
+## Settings that matter
+
+| Setting | Value | Why |
+|---|---|---|
+| BIOS → SATA Mode | **AHCI** | In "Optane without RAID" mode the installer said *no harddisks found* |
+| `/etc/systemd/logind.conf.d/lid.conf` | lid switch = `ignore` | Closing the lid does not put it to sleep |
+| sleep, suspend, hibernate, hybrid-sleep targets | masked | Nothing else can put it to sleep |
+
+> ⚠️ Loading BIOS defaults may switch SATA Mode back and hide the SSD. The option is hidden: on the BIOS **Main** tab press **Ctrl + S** to show it.
+
+## If something goes wrong
+
+```mermaid
+flowchart TD
+    A["Web page does not open"] --> B{"Is the laptop<br/>plugged in, light on?"}
+    B -- No --> C["Plug it in and<br/>turn it on"]
+    B -- Yes --> D{"Network cable<br/>connected?"}
+    D -- No --> E["Reconnect it"]
+    D -- Yes --> F["Open the lid and read<br/>the screen, then tell Kevin"]
+```
+
+| Problem | Check |
+|---|---|
+| Installer or BIOS cannot use the SSD | SATA Mode is AHCI |
+| Updates fail, names do not resolve | `cat /etc/resolv.conf` should list `192.168.88.1` |
+| Updates fail with error 401 | Disable the enterprise repositories and add **No-Subscription** (pve → Updates → Repositories) |
+| Clock is wrong | `timedatectl`, then `chronyc -n sources` |
+| Date returns to 2019 after a full power-off | Replace the CMOS battery |
+
+## Care
+
+- Keep air flowing around it. Some laptops vent near the keyboard or hinge.
+- Look at the battery now and then. **If the case bulges, stop using it and tell Kevin.**
+- Use the network cable. The default VM bridge does not work properly over Wi-Fi.
+
+History: [2026-12-28 setup](../changelog/2026-12-28-proxmox-laptop.md)
