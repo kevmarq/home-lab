@@ -28,9 +28,10 @@
 
 ## Home Assistant move
 
-- [ ] Log in at <http://192.168.88.186:8123> and check devices, energy dashboard and automations.
-- [ ] Stop Home Assistant on the Raspberry Pi (.245) — see [changelog](changelog/2026-12-28-home-assistant-move.md).
-- [ ] Reserve a fixed address for the new Home Assistant.
+- [x] Old Raspberry Pi off, new Home Assistant on 192.168.88.245 — done 2026-12-28.
+- [ ] Check the app on each phone, and Tailscale access from outside the house.
+- [ ] Turn on automatic backups to a place outside the laptop.
+- [ ] After a week without problems, remove the old Pi from the .245 reservation and reuse it.
 
 ## CCTV
 

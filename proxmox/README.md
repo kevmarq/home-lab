@@ -10,7 +10,7 @@
 ```mermaid
 flowchart LR
     R["📶 Main router<br/>192.168.88.1"] -- "cable" --> L["💻 Acer laptop<br/>lid closed, always on<br/>192.168.88.249"]
-    L --> V["🏡 Home Assistant (new)<br/>virtual machine 100<br/>192.168.88.186"]
+    L --> V["🏡 Home Assistant<br/>virtual machine 100<br/>192.168.88.245"]
     K["🧑‍💻 Kevin's computer"] -. "web page, port 8006" .-> L
 ```
 
@@ -28,7 +28,7 @@ flowchart LR
 | Web page | <https://192.168.88.249:8006> (login `root@pam`; password in the password manager) |
 | DNS | `192.168.88.1`, then `1.1.1.1` |
 | Time zone | Asia/Manila |
-| Virtual machines | 100 `homeassistant`, 4 GB memory, 32 GB disk, 192.168.88.186 |
+| Virtual machines | 100 `homeassistant`, 4 GB memory, 32 GB disk, 192.168.88.245 |
 
 ## Settings that matter
 

@@ -1,14 +1,14 @@
 # Home Assistant
 
 > ### 💬 In plain words
-> **Home Assistant** is a small computer (Raspberry Pi) that connects all our smart switches, plugs, the aircon, TV and the solar inverter in one app. It also **watches the electricity** and sends phone alerts like *"Brownout"*, *"Battery full — run heavy loads now"*, or *"Water pump running too long"*.
+> **Home Assistant** is a program on the laptop server that connects all our smart switches, plugs, the aircon, TV and the solar inverter in one app. It also **watches the electricity** and sends phone alerts like *"Brownout"*, *"Battery full — run heavy loads now"*, or *"Water pump running too long"*.
 > This page lists what is connected and which alerts exist.
 
 ## Platform
 
 | Item | Value |
 |---|---|
-| Hardware | Raspberry Pi 3B+ (`raspberrypi3-64`, aarch64) — limited RAM, keep additions lightweight |
+| Hardware | Virtual machine 100 on the [laptop server](../proxmox/README.md): 2 cores, 4 GB memory, 32 GB disk (Raspberry Pi 3B+ until 2026-12-28, kept as a spare) |
 | OS | Home Assistant OS 18.5 |
 | Core / Supervisor | 2026.12.3 / 2026.12.0 |
 | Address | `http://192.168.88.245:8123` (reservation name `hass-old`) |
