@@ -20,12 +20,14 @@ flowchart LR
 | | |
 |---|---|
 | Rooms | Loft 1, Loft 2, Loft 3 (same layout) |
-| Price | ₱800 a night for 2 guests |
+| Promo rate | ₱800 a night for 2 guests. No electric stove or butane gas |
+| Regular rate | ₱999 a night for 2 guests. Adds the electric stove, drinking water and coffee |
 | Extra guest | ₱300 each per night, up to 5 guests in a room. Under 6 stay free |
-| To reserve | 50% deposit by GCash or bank transfer, the rest on arrival |
+| To reserve | 50% deposit by GCash or bank transfer, the rest at check-in (cash is fine) |
+| Cancellation | Confirmed bookings are non-refundable. Date changes need our approval |
 | Times | Check-in 2:00 PM to 11:00 PM, check-out 12:00 noon |
 
-A backup from before this change is in container 107: `/root/backup-20261228-231105`.
+A backup from before this change is in container 107: `/root/backup-20261228-231105`. The one from before the two rates: `/root/backup-20261228-232732`.
 
 ## Checked
 | Check | Result |
@@ -37,4 +39,4 @@ A backup from before this change is in container 107: `/root/backup-20261228-231
 
 The router was not changed. The back office login is kept only inside the container (`/root/qloapps-login.txt`).
 
-Still to do before real guests: GCash and bank details, cancellation rules, email sending, backups outside the laptop, a secure web address, and the Booking.com calendars.
+Still to do before real guests: GCash and bank details, email sending, backups outside the laptop, a secure web address, and the Booking.com calendars.
