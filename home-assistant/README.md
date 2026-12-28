@@ -72,7 +72,7 @@ Dashboards: **Overview** (`lovelace`) with an [Automations tab](../changelog/202
 | Energy: Inverter overheating | Temperature alert |
 | Energy: Inverter data logger offline | Logger/integration down |
 | Energy: Grid used while battery is healthy | Flags unexpected grid draw |
-| Energy: Auto-update PALECO rate | Receives the new monthly price, checks it, updates the helper and alerts Kevin |
+| Energy: Auto-update PALECO rate | Receives the new monthly price, checks it, updates the helper and alerts Kevin and Emilyn (problems go to Kevin only) |
 | Energy: Update PALECO rate reminder | Monthly reminder to update the rate helper |
 | Energy: Daily summary | Daily energy report |
 | Appliance: Washing machine finished | Power-drop detection |

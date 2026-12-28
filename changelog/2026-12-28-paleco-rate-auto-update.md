@@ -8,7 +8,7 @@
 ## What was added
 
 - Container 106 `paleco-rate` on the laptop server (256 MB memory, 3 GB disk).
-- Home Assistant automation "Energy: Auto-update PALECO rate". Alerts go to Kevin's phone.
+- Home Assistant automation "Energy: Auto-update PALECO rate". New rates are sent to Kevin's and Emilyn's phones. "Needs a check" goes to Kevin only.
 - Details: [PALECO rate reader](../proxmox/paleco-rate/README.md).
 
 ## Test results
@@ -20,6 +20,8 @@
 | Full run with November | ₱12.9578 accepted by Home Assistant |
 | Second run | Nothing new, nothing sent |
 | Wrong price of ₱99 sent on purpose | Refused, nothing changed |
+| Alerts on Kevin's phone | Both received at 8:32 PM |
+| Test alert to Emilyn's phone | Sent; waiting for her to confirm |
 
 ## Notes
 

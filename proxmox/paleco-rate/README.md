@@ -1,7 +1,7 @@
 # PALECO rate reader (container 106)
 
 > ### 💬 In plain words
-> PALECO posts its new price every month **as a picture**. This small program looks for a new picture twice a day, reads the residential price from it, updates Home Assistant, and sends an alert to Kevin's phone. If it is not sure about the number, it **changes nothing** and asks Kevin to check.
+> PALECO posts its new price every month **as a picture**. This small program looks for a new picture twice a day, reads the residential price from it, updates Home Assistant, and sends an alert to Kevin's and Emilyn's phones. If it is not sure about the number, it **changes nothing** and asks Kevin to check.
 
 ```mermaid
 flowchart TD

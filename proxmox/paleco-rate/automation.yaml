@@ -22,6 +22,9 @@ actions:
         data:
           value: "{{ new }}"
       - action: notify.mobile_app_kev_gold   # old and new rate, with % change
+        continue_on_error: true
+      - action: notify.mobile_app_techno_emilyn   # same message
+        continue_on_error: true
     else:
       - action: notify.mobile_app_kev_gold   # "needs a check", with a link; nothing is changed
 mode: queued
