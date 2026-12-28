@@ -1,7 +1,7 @@
 # 2026-12-28 — Booking website for the transient (first setup)
 
 > ### 💬 In plain words
-> We are building our own booking website for K&E Transient Loft. It now runs on the laptop server, but **only people on our home Wi-Fi can open it**. It still shows a sample hotel, not our rooms.
+> We are building our own booking website for K&E Transient Loft. It now runs on the laptop server, but **only people on our home Wi-Fi can open it**. It shows our 3 lofts, with our photos and prices.
 >
 > Please keep using Booking.com and Facebook for real guests.
 
@@ -16,6 +16,17 @@ flowchart LR
 - Our own add-on, Room iCal Sync, which will block nights booked on Booking.com. No Booking.com calendar is connected yet.
 - Code and setup steps: private repo `kevmarq/transient-booking`.
 
+## Rooms and prices
+| | |
+|---|---|
+| Rooms | Loft 1, Loft 2, Loft 3 (same layout) |
+| Price | ₱800 a night for 2 guests |
+| Extra guest | ₱300 each per night, up to 5 guests in a room. Under 6 stay free |
+| To reserve | 50% deposit by GCash or bank transfer, the rest on arrival |
+| Times | Check-in 2:00 PM to 11:00 PM, check-out 12:00 noon |
+
+A backup from before this change is in container 107: `/root/backup-20261228-231105`.
+
 ## Checked
 | Check | Result |
 |---|---|
@@ -25,3 +36,5 @@ flowchart LR
 | Database reachable from other devices | No, as intended |
 
 The router was not changed. The back office login is kept only inside the container (`/root/qloapps-login.txt`).
+
+Still to do before real guests: GCash and bank details, cancellation rules, email sending, backups outside the laptop, a secure web address, and the Booking.com calendars.
