@@ -26,6 +26,12 @@
 - [ ] Find out why the Windows mini PC (.247) is refused by .249 while the Mac is not — see [changelog](changelog/2026-12-28-proxmox-laptop.md).
 - [x] Reserve .249 for `pve` on the router — done 2026-12-28.
 
+## Home Assistant move
+
+- [ ] Log in at <http://192.168.88.186:8123> and check devices, energy dashboard and automations.
+- [ ] Stop Home Assistant on the Raspberry Pi (.245) — see [changelog](changelog/2026-12-28-home-assistant-move.md).
+- [ ] Reserve a fixed address for the new Home Assistant.
+
 ## CCTV
 
 - [ ] Re-check NVR Event Information after one week for new Video loss / Record Exception.
