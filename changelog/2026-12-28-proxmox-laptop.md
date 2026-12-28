@@ -42,10 +42,12 @@ flowchart LR
 | 16:08:59 | Restarted by hand. Home Assistant (VM 100) started by itself |
 | 16:13:19 | Link dropped again as the lid was opened |
 | 16:24:32 | Link back at 1 Gbps |
+| 16:44:00 | Second test: link dropped while the lid was being closed, 2 seconds before "Lid closed" |
+| 16:44:06 | Link back at 1 Gbps with the lid closed. Router ping: 0% loss |
 
 ## Open problems
 
-- **Cable or socket is loose.** The link drops when the lid moves, and it came back slower twice. Swap the cable, then try another router port.
+- **Cable or socket is loose.** The link drops when the lid moves, and it came back slower twice. The laptop is on router port **lan1**, which already had a slow link and dropped packets on 2026-12-06. Try port lan2, then another cable.
 - **Windows mini PC (.247) gets "connection refused"** on the web page and SSH, while the Mac opens both. Proxmox was running normally, its firewall is off, and the PC got "refused" even while the laptop's cable link was down. So the refusal comes from the PC or something between, not from Proxmox.
 
 ## Commands used

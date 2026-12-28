@@ -22,7 +22,7 @@
 - [x] Lid-closed test — passed 2026-12-28 (21 minutes).
 - [ ] After the next full power-off, check the BIOS date. If it says 2019, replace the CMOS battery.
 - [ ] Set the update source to **No-Subscription** (unless a subscription is bought), then install updates.
-- [ ] **Replace the laptop's network cable** (link drops when the lid moves), then close the lid again and check it stays at 1 Gbps.
+- [ ] **Fix the laptop's network link** (drops when the lid moves): move it from router port lan1 to lan2, then try another cable. Retest by closing the lid.
 - [ ] Find out why the Windows mini PC (.247) is refused by .249 while the Mac is not — see [changelog](changelog/2026-12-28-proxmox-laptop.md).
 - [x] Reserve .249 for `pve` on the router — done 2026-12-28.
 

@@ -24,7 +24,7 @@ flowchart LR
 | BIOS | InsydeH2O V1.33 |
 | Software | Proxmox VE 9.3.1, kernel 7.0.14-30-pve |
 | Host name | `pve` (not the office server `pve-oda`) |
-| Address | 192.168.88.249 on `vmbr0`, wired; set on the laptop itself |
+| Address | 192.168.88.249 on `vmbr0`, wired to router port lan1; set on the laptop itself |
 | Web page | <https://192.168.88.249:8006> (login `root@pam`; password in the password manager) |
 | DNS | `192.168.88.1`, then `1.1.1.1` |
 | Time zone | Asia/Manila |
