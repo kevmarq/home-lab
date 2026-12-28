@@ -1,0 +1,105 @@
+{
+  "type": "sections",
+  "title": "Raspberry Pi Monitor",
+  "path": "raspberry-pi-monitor",
+  "sections": [
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "gauge",
+          "entity": "sensor.system_monitor_processor_use",
+          "needle": false,
+          "name": {
+            "type": "entity"
+          },
+          "grid_options": {
+            "rows": 2,
+            "columns": 12
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.system_monitor_processor_temperature",
+          "name": {
+            "type": "entity"
+          },
+          "vertical": false,
+          "features": [
+            {
+              "type": "trend-graph"
+            }
+          ],
+          "features_position": "bottom"
+        },
+        {
+          "type": "tile",
+          "grid_options": {
+            "rows": 2,
+            "columns": 6
+          },
+          "entity": "sensor.system_monitor_memory_usage",
+          "name": {
+            "type": "entity"
+          },
+          "vertical": false,
+          "features": [
+            {
+              "type": "bar-gauge"
+            }
+          ],
+          "features_position": "bottom"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.system_monitor_memory_free",
+          "name": {
+            "type": "entity"
+          },
+          "vertical": false,
+          "features_position": "bottom"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.system_monitor_uptime",
+          "name": {
+            "type": "entity"
+          },
+          "vertical": false,
+          "features_position": "bottom"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.system_monitor_memory_use",
+          "name": {
+            "type": "entity"
+          },
+          "vertical": false,
+          "features_position": "bottom"
+        },
+        {
+          "type": "statistics-graph",
+          "entities": [
+            "sensor.system_monitor_memory_use"
+          ],
+          "days_to_show": 30,
+          "period": "day",
+          "chart_type": "line",
+          "stat_types": [
+            "mean",
+            "min",
+            "max"
+          ]
+        }
+      ],
+      "column_span": 4
+    }
+  ],
+  "header": {
+    "layout": "center",
+    "badges_position": "bottom",
+    "badges_wrap": "wrap"
+  },
+  "icon": "mdi:raspberry-pi",
+  "cards": []
+}

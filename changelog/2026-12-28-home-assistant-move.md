@@ -23,6 +23,19 @@ flowchart LR
 - Tailscale was copied too, so both may use the same Tailscale identity.
 - Reserve a fixed address. 192.168.88.186 is from the automatic pool and can change.
 
+## Monitor page changed to VM Monitor
+
+- Page renamed from "Raspberry Pi Monitor" to **VM Monitor** (`/lovelace/vm-monitor`), with a server icon.
+- Device renamed from `raspi3b` to **Home Assistant VM**.
+- Processor temperature removed (a virtual machine cannot read it). Disk usage and processor load added.
+- The memory graph before 2026-12-28 is from the Raspberry Pi.
+- Old page saved in [dashboards/raspberry-pi-monitor.backup.json](../home-assistant/dashboards/raspberry-pi-monitor.backup.json).
+
+## Readiness check (16:56)
+
+- All 20 automations are on, and two ran on the new system. Inverter: 63 of 64 readings working.
+- Unavailable: six Sonoff devices already known to be offline, two cast speakers, and Raspberry Pi leftovers (Bluetooth, power checker).
+
 ## How to undo
 
 Keep using the Raspberry Pi (<http://192.168.88.245:8123>) and shut down the new one: `qm shutdown 100` on the laptop server.
