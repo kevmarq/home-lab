@@ -66,4 +66,16 @@ flowchart TD
 - Look at the battery now and then. **If the case bulges, stop using it and tell Kevin.**
 - Use the network cable. The default VM bridge does not work properly over Wi-Fi.
 
+## Containers
+
+Small separate systems for single jobs. All start by themselves with the laptop. Their addresses come from the automatic pool and may change.
+
+| No. | Name | What it does | Address (2026-12-28) | Memory limit |
+|---|---|---|---|---|
+| 101 | downtify | Music downloader | 192.168.88.191 | 1 GB |
+| 102 | homebridge | Shows other smart devices in Apple Home | 192.168.88.193 | 1 GB |
+| 103 | isponsorblocktv | Skips sponsor parts and mutes ads in YouTube on the Samsung TV | 192.168.88.194 | 1 GB |
+| 104 | airconnect | Lets Apple devices play sound to Chromecast / UPnP speakers | 192.168.88.196 | 512 MB |
+| 105 | changedetection | Watches web pages and reports changes | 192.168.88.198 | 4 GB |
+
 History: [2026-12-28 setup](../changelog/2026-12-28-proxmox-laptop.md)
