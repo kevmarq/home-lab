@@ -30,7 +30,7 @@
 
 - [x] Old Raspberry Pi off, new Home Assistant on 192.168.88.245 — done 2026-12-28.
 - [ ] Check the app on each phone, and Tailscale access from outside the house.
-- [ ] Turn on automatic backups to a place outside the laptop.
+- [ ] Turn on automatic backups to a place outside the laptop. **Needed before the booking site takes real guests.**
 - [ ] After a week without problems, remove the old Pi from the .245 reservation and reuse it.
 
 ## PALECO price

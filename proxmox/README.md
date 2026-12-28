@@ -11,6 +11,7 @@
 flowchart LR
     R["📶 Main router<br/>192.168.88.1"] -- "cable" --> L["💻 Acer laptop<br/>lid closed, always on<br/>192.168.88.249"]
     L --> V["🏡 Home Assistant<br/>virtual machine 100<br/>192.168.88.245"]
+    L --> T["🛏️ Transient booking site<br/>container 107<br/>192.168.88.240"]
     K["🧑‍💻 Kevin's computer"] -. "web page, port 8006" .-> L
 ```
 
@@ -68,15 +69,16 @@ flowchart TD
 
 ## Containers
 
-Small separate systems for single jobs. All start by themselves with the laptop. Their addresses come from the automatic pool and may change.
+Small separate systems for single jobs. All start by themselves with the laptop. Except for number 107, their addresses come from the automatic pool and may change.
 
 | No. | Name | What it does | Address (2026-12-28) | Memory limit |
 |---|---|---|---|---|
 | 101 | downtify | Music downloader | 192.168.88.191 | 1 GB |
-| 102 | homebridge | Shows other smart devices in Apple Home | 192.168.88.193 | 1 GB |
 | 103 | isponsorblocktv | Skips sponsor parts and mutes ads in YouTube on the Samsung TV | 192.168.88.194 | 1 GB |
 | 104 | airconnect | Lets Apple devices play sound to Chromecast / UPnP speakers | 192.168.88.196 | 512 MB |
-| 105 | changedetection | Watches web pages and reports changes | 192.168.88.198 | 4 GB |
 | 106 | paleco-rate | [Reads the monthly PALECO price](paleco-rate/README.md) and updates Home Assistant | 192.168.88.199 | 256 MB |
+| 107 | transient-web | [Booking website for K&E Transient Loft](https://github.com/kevmarq/transient-booking) (being set up, home network only) | 192.168.88.240 (fixed) | 2 GB |
 
-History: [2026-12-28 setup](../changelog/2026-12-28-proxmox-laptop.md)
+Numbers 102 (homebridge) and 105 (changedetection) are no longer on the laptop (checked 2026-12-28).
+
+History: [2026-12-28 setup](../changelog/2026-12-28-proxmox-laptop.md), [2026-12-28 booking site](../changelog/2026-12-28-transient-booking-site.md)

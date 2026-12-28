@@ -36,6 +36,7 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-06.
 | 192.168.88.68 | 08:F9:E0:73:80:B7 | ESP7380B7 | IoT |
 | 192.168.88.101 | D8:1F:12:DE:BE:0A | tuya-garage-lights | Tuya 4-channel light switch, used by Tuya Local (reserved 2026-12-22, inside the dynamic pool) |
 | 192.168.88.115 | 54:3A:D6:ED:9B:60 | Samsung | Samsung TV (inside the dynamic pool) |
+| 192.168.88.240 | BC:24:11:12:A8:8E | transient-web | Booking site, container 107 on the laptop server. Address set in the container, not on the router. **Don't give .240 to anything else** |
 | 192.168.88.245 | 02:3F:72:7B:91:8B (VM)<br/>B8:27:EB:EF:3E:6E (old Pi) | hass-old | Home Assistant (port 8123), virtual machine on the laptop server. The old Pi shares this entry as a spare: **never run both at once** |
 | 192.168.88.246 | F8:2A:53:83:34:12 | airconmasterbedroom | Midea AC |
 | 192.168.88.247 | F4:28:9D:7D:21:6B | home-miniPC | |
