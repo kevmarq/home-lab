@@ -16,7 +16,8 @@
 - [ ] Watch the Wi-Fi for a day after the upgrade (until 2026-12-30 evening).
 - [ ] Copy the router backups from the laptop to a second safe place (they contain the Wi-Fi password: never this repo).
 - [ ] Check that the smart devices moved to their new fixed addresses (`.70`–`.77`).
-- [ ] Check that Home Assistant controls the garage lights at `.76`, and still finds the Samsung TV at `.77`.
+- [x] Home Assistant controls the garage lights at `.76` — 2026-12-29.
+- [ ] Next time the Samsung TV is on: check it in Home Assistant, and that iSponsorBlockTV still skips.
 - [ ] Find out what the two unnamed Tuya devices are (`.73`, `.74`).
 - [ ] cam6 (.36) did not answer on 2026-12-29: check its power.
 - [ ] Check what is on **lan1** (100 Mbps link with RX drops) and its cable.

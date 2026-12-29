@@ -27,10 +27,14 @@ flowchart LR
 - 18 new reservations (the pump plug and 17 others). The garage lights and Samsung TV moved out of the phone range (`.100`–`.200`).
 - Smart devices use `.69`–`.86`, containers `.231`–`.234`. Full list: [IP plan](../network/ip-plan.md).
 - Containers 101, 103, 104 and 106 were restarted and have their new addresses. **Downtify is now at `.231`.**
-- The garage light switch has `.76`.
+- The garage light switch has `.76`, and Home Assistant (Tuya Local) uses that address. All four lights respond.
 - Other smart devices change number when they next renew it, within about 6 hours.
 
-**Still to check:** the garage lights and Samsung TV in Home Assistant. See [TODO](../TODO.md).
+At 17:57 the Samsung TV had also moved (`.77`). The house meter, second S40 plug, laundry switch, two Tuya devices and Nest Mini had not moved yet.
+
+**Still to check:** the Samsung TV and iSponsorBlockTV, the next time the TV is on. See [TODO](../TODO.md).
+
+Latest backup: `backup-25.12.7-final-20261229-175726.tar.gz`. The temporary key used for this work was removed from the router and the laptop.
 
 ## How to undo
 
