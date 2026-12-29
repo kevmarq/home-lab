@@ -18,7 +18,8 @@
 - [ ] Check that the smart devices moved to their new fixed addresses (`.70`–`.77`).
 - [x] Home Assistant controls the garage lights at `.76` — 2026-12-29.
 - [ ] Next time the Samsung TV is on: check it in Home Assistant, and that iSponsorBlockTV still skips.
-- [ ] Find out what the two unnamed Tuya devices are (`.73`, `.74`).
+- [x] The two unnamed Tuya devices (`.73`, `.74`) are the solar batteries, "SmartLi 2" and "SmartLi" — 2026-12-29.
+- [ ] Optional: try adding the solar batteries to Home Assistant with Tuya Local, for readings only.
 - [ ] cam6 (.36) did not answer on 2026-12-29: check its power.
 - [ ] Check what is on **lan1** (100 Mbps link with RX drops) and its cable.
 - [x] Increase router log size (`log_size=1024`) — done 2026-12-22.

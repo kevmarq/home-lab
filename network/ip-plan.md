@@ -40,8 +40,8 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
 | 192.168.88.70 | AC:15:18:E9:06:B4 | house-meter | Sonoff POW CT |
 | 192.168.88.71 | 24:94:94:92:84:59 | sonoff-s40-b | Sonoff S40: washing machine or living room outlet (.65 is the other one) |
 | 192.168.88.72 | 3C:61:05:81:69:8B | laundry-rear | Sonoff BASIC R3, Laundry Rear house |
-| 192.168.88.73 | 20:F1:B2:50:6F:DC | lwip0 | Tuya device, not identified yet |
-| 192.168.88.74 | 30:48:7D:7E:86:96 | tuya-unnamed | Tuya device, not identified yet |
+| 192.168.88.73 | 20:F1:B2:50:6F:DC | lwip0 | Solar battery "SmartLi 2" (320 Ah, Tuya Wi-Fi) |
+| 192.168.88.74 | 30:48:7D:7E:86:96 | tuya-unnamed | Solar battery "SmartLi" (320 Ah, Tuya Wi-Fi) |
 | 192.168.88.75 | CC:F4:11:C1:07:81 | nest-mini | Google Nest Mini |
 | 192.168.88.76 | D8:1F:12:DE:BE:0A | tuya-garage-lights | Tuya 4-channel light switch. **Tuya Local in Home Assistant stores this address**: change it there too if it ever moves |
 | 192.168.88.77 | 54:3A:D6:ED:9B:60 | Samsung | Samsung TV |

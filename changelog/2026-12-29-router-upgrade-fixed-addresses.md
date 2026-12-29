@@ -27,6 +27,7 @@ flowchart LR
 - 18 new reservations (the pump plug and 17 others). The garage lights and Samsung TV moved out of the phone range (`.100`–`.200`).
 - Smart devices use `.69`–`.86`, containers `.231`–`.234`. Full list: [IP plan](../network/ip-plan.md).
 - Containers 101, 103, 104 and 106 were restarted and have their new addresses. **Downtify is now at `.231`.**
+- The two unnamed Tuya devices are the **solar batteries**: `.73` is "SmartLi 2" and `.74` is "SmartLi". Matched by the last characters of their Tuya device IDs in Home Assistant.
 - The garage light switch has `.76`, and Home Assistant (Tuya Local) uses that address. All four lights respond.
 - Other smart devices change number when they next renew it, within about 6 hours.
 
