@@ -6,6 +6,7 @@
 **Status: running since 18:36.**
 
 - The router sends its internet counters to Home Assistant once a minute.
+- Later the same evening this was changed to **every 15 seconds**, so the page feels more live.
 - New sensors: download speed, upload speed, total, today, this month.
 - New page on Overview: Internet.
 - Home Assistant was restarted once. The water pump plug, garage lights and inverter were working afterwards.

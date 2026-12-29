@@ -38,7 +38,7 @@ flowchart TB
 | LAN | 192.168.88.1/24 on `br-lan` |
 | WAN | DHCP from ISP modem |
 | DHCP pool | start `100`, limit `101` → **.100–.200** |
-| Internet use | sent to Home Assistant every minute, see [bandwidth](bandwidth/README.md) |
+| Internet use | sent to Home Assistant every 15 seconds, see [bandwidth](bandwidth/README.md) |
 | Lease time | 6h |
 | DHCP option 6 (DNS) | `192.168.88.254, 94.140.14.15` (AdGuard family filter as second) |
 | Static reservations | see [ip-plan.md](ip-plan.md) |

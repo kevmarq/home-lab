@@ -6,7 +6,7 @@
 ```mermaid
 flowchart LR
     G["🌐 Globe internet"] <--> R["📶 Main router<br/>counts all internet traffic"]
-    R -- "once a minute" --> H["🏡 Home Assistant<br/>speed · today · this month"]
+    R -- "every 15 seconds" --> H["🏡 Home Assistant<br/>speed · today · this month"]
     H --> P["📱 Internet page"]
 ```
 
@@ -14,7 +14,7 @@ flowchart LR
 
 | Reading | Meaning |
 |---|---|
-| Download / Upload | Average speed over the last minute, for the whole house. Short bursts look smaller than on a speed test |
+| Download / Upload | Average speed over the last 15 seconds, for the whole house. Short bursts look smaller than on a speed test |
 | Today / This month | Download plus upload, in GB. Counting started 2026-12-29 at 18:36 |
 | GB per day | Bar for each day. Fills in over time |
 
@@ -25,7 +25,7 @@ flowchart LR
 | What | Where |
 |---|---|
 | Program | router, `/usr/bin/ha-bandwidth` ([copy](ha-bandwidth)) |
-| Schedule | router, `/etc/crontabs/root`, every minute |
+| Schedule | router, `/etc/crontabs/root`, every 15 seconds (LuCI → System → Scheduled Tasks) |
 | Private Home Assistant address | router, `/etc/ha-bandwidth.conf`, and `secrets.yaml` in Home Assistant. **Never put it in this repo** |
 | Sensors | `configuration.yaml` in Home Assistant ([copy](homeassistant.yaml); the first part goes under `utility_meter:`) |
 
@@ -42,6 +42,18 @@ ha-bandwidth          # send now
 crontab -l            # show the schedule
 ```
 
+## Change how often it updates
+
+On the router page, **System → Scheduled Tasks**, use one of these lines and press **Save**:
+
+```
+* * * * * for i in 0 15 15 15; do sleep $i; /usr/bin/ha-bandwidth; done   # every 15 seconds (now)
+* * * * * for i in 0 30; do sleep $i; /usr/bin/ha-bandwidth; done         # every 30 seconds
+* * * * * /usr/bin/ha-bandwidth                                           # every minute
+```
+
+Leave out the `#` note. Do not go below 10 seconds: under 5, the speed shows as 0.
+
 ## Install again (after a router reset)
 
 ```sh
@@ -51,7 +63,7 @@ ssh root@192.168.88.1
 # then, on the router (take <private id> from secrets.yaml in Home Assistant):
 umask 077; echo 'URL=http://192.168.88.245:8123/api/webhook/<private id>' > /etc/ha-bandwidth.conf
 printf '%s\n' /usr/bin/ha-bandwidth /etc/ha-bandwidth.conf >> /etc/sysupgrade.conf
-echo '* * * * * /usr/bin/ha-bandwidth' >> /etc/crontabs/root
+echo '* * * * * for i in 0 15 15 15; do sleep $i; /usr/bin/ha-bandwidth; done' >> /etc/crontabs/root
 uci set system.@system[0].cronloglevel=9; uci commit system
 /etc/init.d/cron enable; /etc/init.d/cron restart
 ```
