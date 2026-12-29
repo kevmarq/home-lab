@@ -5,7 +5,9 @@
 >
 > **Why it matters:** if two gadgets get the same number, both stop working properly — that happened on 2026-12-06 with a smart switch and an upstairs Wi-Fi box.
 
-Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-06.
+Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
+
+**Rule:** phones and guests get `.100`–`.200` automatically. Every smart device, camera, server and container gets a fixed address **outside** that range, so a router restart cannot give its number to someone else.
 
 | IP | MAC | Name | Notes |
 |---|---|---|---|
@@ -34,8 +36,26 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-06.
 | 192.168.88.66 | E8:DB:84:9F:39:3A | ESP9F393A | IoT |
 | 192.168.88.67 | 08:F9:E0:76:B3:22 | ESP76B322 | IoT |
 | 192.168.88.68 | 08:F9:E0:73:80:B7 | ESP7380B7 | IoT |
-| 192.168.88.101 | D8:1F:12:DE:BE:0A | tuya-garage-lights | Tuya 4-channel light switch, used by Tuya Local (reserved 2026-12-22, inside the dynamic pool) |
-| 192.168.88.115 | 54:3A:D6:ED:9B:60 | Samsung | Samsung TV (inside the dynamic pool) |
+| 192.168.88.69 | 08:F9:E0:76:AE:18 | water-pump-plug | Sonoff S31 |
+| 192.168.88.70 | AC:15:18:E9:06:B4 | house-meter | Sonoff POW CT |
+| 192.168.88.71 | 24:94:94:92:84:59 | sonoff-s40-b | Sonoff S40: washing machine or living room outlet (.65 is the other one) |
+| 192.168.88.72 | 3C:61:05:81:69:8B | laundry-rear | Sonoff BASIC R3, Laundry Rear house |
+| 192.168.88.73 | 20:F1:B2:50:6F:DC | lwip0 | Tuya device, not identified yet |
+| 192.168.88.74 | 30:48:7D:7E:86:96 | tuya-unnamed | Tuya device, not identified yet |
+| 192.168.88.75 | CC:F4:11:C1:07:81 | nest-mini | Google Nest Mini |
+| 192.168.88.76 | D8:1F:12:DE:BE:0A | tuya-garage-lights | Tuya 4-channel light switch. **Tuya Local in Home Assistant stores this address**: change it there too if it ever moves |
+| 192.168.88.77 | 54:3A:D6:ED:9B:60 | Samsung | Samsung TV |
+| 192.168.88.80 | E8:DB:84:9D:FA:3F | zbbridge | Sonoff Zigbee bridge (offline 2026-12-29) |
+| 192.168.88.81 | 3C:61:05:81:69:1A | exhaust-fan | Offline 2026-12-29 |
+| 192.168.88.82 | 70:03:9F:76:2D:C9 | switch-aircon | Offline 2026-12-29 |
+| 192.168.88.83 | 8C:AA:B5:66:7C:6E | electric-fan-2 | Offline 2026-12-29 |
+| 192.168.88.84 | 3C:61:05:81:6E:F3 | parking-light | Offline 2026-12-29 |
+| 192.168.88.85 | 9C:9C:1F:89:43:50 | outside-light | Offline 2026-12-29 |
+| 192.168.88.86 | 9C:9C:1F:89:45:30 | living-room-light | Offline 2026-12-29 |
+| 192.168.88.231 | BC:24:11:C4:28:9E | downtify | Container 101 |
+| 192.168.88.232 | BC:24:11:1F:FC:70 | isponsorblocktv | Container 103 |
+| 192.168.88.233 | BC:24:11:A6:41:5C | airconnect | Container 104 |
+| 192.168.88.234 | BC:24:11:C9:27:76 | paleco-rate | Container 106 |
 | 192.168.88.240 | BC:24:11:12:A8:8E | transient-web | Booking site, container 107 on the laptop server. Address set in the container, not on the router. **Don't give .240 to anything else** |
 | 192.168.88.245 | 02:3F:72:7B:91:8B (VM)<br/>B8:27:EB:EF:3E:6E (old Pi) | hass-old | Home Assistant (port 8123), virtual machine on the laptop server. The old Pi shares this entry as a spare: **never run both at once** |
 | 192.168.88.246 | F8:2A:53:83:34:12 | airconmasterbedroom | Midea AC |
@@ -46,13 +66,6 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-06.
 | 192.168.88.252 | 6C:A4:D1:DE:EE:80 | ap-rm3-2f | PLDT Fiberhome HG6245D as AP, 2F room 3 |
 | 192.168.88.253 | 00:15:5D:38:01:01 | homeassistant | MAC prefix 00:15:5D = Hyper-V virtual machine |
 | 192.168.88.254 | B8:27:EB:53:D2:F7 | pi2b | Raspberry Pi — primary DNS handed out by DHCP |
-
-## Notable dynamic clients
-
-| IP (dynamic) | MAC | Name | Notes |
-|---|---|---|---|
-| .100–.200 | 3C:61:05:81:69:8B | ESP_81698B | Sonoff BASIC R3 "Laundry Rear house" — was clashing with .252 |
-| .100–.200 | 08:F9:E0:76:AE:18 | ESP_76AE18 | moved into new pool at next renewal |
 
 ## Adding a reservation (SSH)
 

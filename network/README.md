@@ -12,7 +12,7 @@
 ```mermaid
 flowchart TB
     ISP["🌐 ISP modem<br/>WAN 192.168.254.x"] --> GW
-    subgraph GW["gateway · TP-Link Archer AX23 · OpenWrt 24.10.4 · 192.168.88.1"]
+    subgraph GW["gateway · TP-Link Archer AX23 · OpenWrt 25.12.7 · 192.168.88.1"]
         direction LR
         R24["2.4 GHz · ch 6 · 20 MHz"]
         R5["5 GHz · ch 36 · 80 MHz"]
@@ -33,7 +33,7 @@ flowchart TB
 | Setting | Value |
 |---|---|
 | Model | TP-Link Archer AX23 v1 (MediaTek MT7621, MT7915 Wi-Fi, 128 MB RAM) |
-| Firmware | OpenWrt 24.10.4 (r28959) — **out of support**, upgrade to 25.12 planned |
+| Firmware | OpenWrt 25.12.7 — upgraded 2026-12-29 |
 | Hostname | `gateway` |
 | LAN | 192.168.88.1/24 on `br-lan` |
 | WAN | DHCP from ISP modem |

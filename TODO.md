@@ -12,7 +12,13 @@
 ## Network
 
 - [ ] When `ap-rm1-2f` (.251) is back online: 2.4 GHz → **ch 11, 20 MHz**; 5 GHz → **149**; SSID/password same as others.
-- [ ] **Upgrade OpenWrt to 25.12** (24.10 no longer gets security fixes). 25.12.6 supports the Archer AX23 v1. Follow the [upgrade guide](network/openwrt-upgrade-guide.md).
+- [x] Upgrade OpenWrt — done 2026-12-29, now 25.12.7. See [changelog](changelog/2026-12-29-router-upgrade-fixed-addresses.md).
+- [ ] Watch the Wi-Fi for a day after the upgrade (until 2026-12-30 evening).
+- [ ] Copy the router backups from the laptop to a second safe place (they contain the Wi-Fi password: never this repo).
+- [ ] Check that the smart devices moved to their new fixed addresses (`.70`–`.77`).
+- [ ] Check that Home Assistant controls the garage lights at `.76`, and still finds the Samsung TV at `.77`.
+- [ ] Find out what the two unnamed Tuya devices are (`.73`, `.74`).
+- [ ] cam6 (.36) did not answer on 2026-12-29: check its power.
 - [ ] Check what is on **lan1** (100 Mbps link with RX drops) and its cable.
 - [x] Increase router log size (`log_size=1024`) — done 2026-12-22.
 - [ ] Optional: firewall rule blocking the inverter logger from the internet.
@@ -48,7 +54,7 @@
 
 ## Solar / HA
 
-- [ ] Put the water pump plug back, turn it on, and check that it stays on the main router's Wi-Fi.
+- [x] Water pump plug is on the main router's Wi-Fi with its own fixed address, `.69` — 2026-12-29.
 - [x] Alert when the water pump, refrigerator or chest freezer plug becomes unavailable — added 2026-12-24.
 - [ ] After one full night of Home Assistant light schedules, turn off the matching Tuya and eWeLink app schedules.
 - [ ] Keep a second copy of Home Assistant backups off the Pi (NAS or Google Drive).

@@ -69,14 +69,14 @@ flowchart TD
 
 ## Containers
 
-Small separate systems for single jobs. All start by themselves with the laptop. Except for number 107, their addresses come from the automatic pool and may change.
+Small separate systems for single jobs. All start by themselves with the laptop. Their addresses are fixed: 107 in its own settings, the others reserved on the router.
 
-| No. | Name | What it does | Address (2026-12-28) | Memory limit |
+| No. | Name | What it does | Address (2026-12-29) | Memory limit |
 |---|---|---|---|---|
-| 101 | downtify | Music downloader | 192.168.88.191 | 1 GB |
-| 103 | isponsorblocktv | Skips sponsor parts and mutes ads in YouTube on the Samsung TV | 192.168.88.194 | 1 GB |
-| 104 | airconnect | Lets Apple devices play sound to Chromecast / UPnP speakers | 192.168.88.196 | 512 MB |
-| 106 | paleco-rate | [Reads the monthly PALECO price](paleco-rate/README.md) and updates Home Assistant | 192.168.88.199 | 256 MB |
+| 101 | downtify | Music downloader | 192.168.88.231 | 1 GB |
+| 103 | isponsorblocktv | Skips sponsor parts and mutes ads in YouTube on the Samsung TV | 192.168.88.232 | 1 GB |
+| 104 | airconnect | Lets Apple devices play sound to Chromecast / UPnP speakers | 192.168.88.233 | 512 MB |
+| 106 | paleco-rate | [Reads the monthly PALECO price](paleco-rate/README.md) and updates Home Assistant | 192.168.88.234 | 256 MB |
 | 107 | transient-web | [Booking website for K&E Transient Loft](https://github.com/kevmarq/transient-booking) (being set up, home network only) | 192.168.88.240 (fixed) | 2 GB |
 
 Numbers 102 (homebridge) and 105 (changedetection) are no longer on the laptop (checked 2026-12-28).

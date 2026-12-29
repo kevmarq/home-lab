@@ -1,5 +1,7 @@
 # Router upgrade guide — OpenWrt 24.10.4 to 25.12.6
 
+> **Done on 2026-12-29:** the router went from 24.10.4 to **25.12.7** in about 2½ minutes, following this method from the laptop server. See the [changelog](../changelog/2026-12-29-router-upgrade-fixed-addresses.md). Keep this page for going back (part 5) and for the next upgrade. For a new version, get the new file and checksum from the official page.
+
 Router: **TP-Link Archer AX23 v1** (`gateway`, 192.168.88.1). Print this or save it offline: there is no internet during the upgrade.
 
 > ### 💬 In plain words
@@ -56,6 +58,7 @@ Get-FileHash .\<file name>.bin -Algorithm SHA256
 - [ ] **Network → DHCP and DNS → Static Leases** still lists every device.
 - [ ] Home Assistant opens; lights, aircon and inverter respond.
 - [ ] Cameras are back on the NVR.
+- [ ] No two devices share an address. The router forgets its automatic addresses when it restarts, so only fixed ones are safe. See the [IP plan](ip-plan.md).
 - [ ] Make a new router backup.
 - [ ] Watch the Wi-Fi for a day. Other AX23 users saw Wi-Fi drops on 25.12.1.
 
