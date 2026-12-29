@@ -31,6 +31,7 @@ Simple meanings of the words used in these pages, in alphabetical order.
 | **Smart switch / smart plug** | A switch or outlet you can also control from your phone (ours are Sonoff). |
 | **Solar panels (PV)** | Panels on the roof that turn sunlight into electricity. |
 | **SSID** | The Wi-Fi name. Ours is `emilyn`. |
+| **Tailscale** | A private, locked tunnel that lets our phones reach the house from anywhere. |
 | **Tapo** | The brand of our small Wi-Fi cameras. |
 | **UPS** | A backup battery box that keeps equipment on during short power cuts. |
 | **Virtual machine (VM)** | A "computer inside a computer". The laptop server can run several. |

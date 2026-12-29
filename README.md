@@ -29,6 +29,7 @@ See the [word list (glossary)](GLOSSARY.md) for simple meanings of technical wor
 
 - [network/](network/README.md) — topology, IP plan, Wi-Fi channel plan, OpenWrt settings
 - [network/ip-plan.md](network/ip-plan.md) — static DHCP reservations
+- [network/remote-access.md](network/remote-access.md) — opening Home Assistant away from home (Tailscale), test results, what to check
 - [network/openwrt-upgrade-guide.md](network/openwrt-upgrade-guide.md) — router upgrade and recovery steps
 - [cctv/](cctv/README.md) — NVR, cameras, recording settings, known issues
 - [solar/](solar/inverter-logger.md) — SRNE inverter + Solarman LSW-5 logger settings

@@ -125,6 +125,10 @@ dmesg | grep -iE 'mt7915|timeout|restart|Link is'
 cat /tmp/dhcp.leases
 ```
 
+## Remote access
+
+Tailscale runs inside Home Assistant. Test results, decisions (no DMZ, bridge mode or ZeroTier) and what to check: [remote-access.md](remote-access.md).
+
 ## Known issues
 
 - **MT7915 Wi-Fi firmware hang** seen once (~2026-11-28): "Message timeout" → "Hardware restart was requested". All Wi-Fi clients drop briefly. Fix: update OpenWrt to the latest 24.10.x.

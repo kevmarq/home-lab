@@ -209,6 +209,16 @@ flowchart LR
 
 ---
 
+### 🔴 Problem E: "Home Assistant won't open when I'm away from home"
+
+1. Check that **mobile data** is on and still has load.
+2. Open the **Tailscale** app. If it doesn't say **Connected**, tap **Connect**.
+3. Close Home Assistant and open it again.
+4. If your phone has two SIMs, switch mobile data to **Globe**.
+5. Still not working? Note the **time** and which **SIM** you used, then tell Kevin.
+
+---
+
 ## Part 6 — Please don't touch 🚫
 
 These keep the whole house running. **Never unplug, move, or press buttons on them** unless Kevin asks you to.
