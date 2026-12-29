@@ -1,0 +1,40 @@
+  internet_data_today:
+    name: Internet data today
+    unique_id: internet_data_today
+    source: sensor.internet_data_total
+    cycle: daily
+  internet_data_this_month:
+    name: Internet data this month
+    unique_id: internet_data_this_month
+    source: sensor.internet_data_total
+    cycle: monthly
+
+# Internet traffic, sent by the router once a minute
+template:
+  - trigger:
+      - trigger: webhook
+        webhook_id: !secret router_bandwidth_webhook
+        allowed_methods: [POST]
+        local_only: true
+    sensor:
+      - name: Internet download speed
+        unique_id: internet_download_speed
+        state: "{{ trigger.json.down | float }}"
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        icon: mdi:download-network
+      - name: Internet upload speed
+        unique_id: internet_upload_speed
+        state: "{{ trigger.json.up | float }}"
+        unit_of_measurement: Mbit/s
+        device_class: data_rate
+        state_class: measurement
+        icon: mdi:upload-network
+      - name: Internet data total
+        unique_id: internet_data_total
+        state: "{{ ((trigger.json.rx | float + trigger.json.tx | float) / 1e9) | round(3) }}"
+        unit_of_measurement: GB
+        device_class: data_size
+        state_class: total_increasing
+        icon: mdi:web

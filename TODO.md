@@ -13,6 +13,8 @@
 
 - [ ] When `ap-rm1-2f` (.251) is back online: 2.4 GHz → **ch 11, 20 MHz**; 5 GHz → **149**; SSID/password same as others.
 - [x] Upgrade OpenWrt — done 2026-12-29, now 25.12.7. See [changelog](changelog/2026-12-29-router-upgrade-fixed-addresses.md).
+- [ ] Take a new router backup that includes the internet use program (LuCI → System → Backup).
+- [ ] Optional: per-device internet use. Needs flow offloading turned off and more router memory.
 - [ ] Watch the Wi-Fi for a day after the upgrade (until 2026-12-30 evening).
 - [ ] Copy the router backups from the laptop to a second safe place (they contain the Wi-Fi password: never this repo).
 - [ ] Check that the smart devices moved to their new fixed addresses (`.70`–`.77`).
