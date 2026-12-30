@@ -35,6 +35,23 @@ Since 2026-12-30, `ssh pve` on the desktop opens the laptop server as `root` wit
 
 Remove the access (run on `pve`): `pct exec 108 -- rm /home/kevin/.ssh/pve`, then delete the `desktop-claude` line in `/root/.ssh/authorized_keys`.
 
+## Portal: talk to this machine from the phone
+
+```mermaid
+flowchart LR
+    P["📱 Claude app<br/>Code → homelab"] --> D["🖥️ desktop .235<br/>Claude Code"]
+    D --> L["💻 laptop server .230"]
+```
+
+Set up with [portal-setup.sh](portal-setup.sh) on `pve`, then sign in and start it (prepared 2026-12-31, not confirmed running yet):
+
+```sh
+pct exec 108 -- runuser -l kevin -c 'claude auth login'
+pct exec 108 -- runuser -l kevin -c 'cd ~/homelab && LANG=C.UTF-8 tmux -u new -A -s portal "while :; do claude remote-control --name homelab; sleep 10; done"'
+```
+
+It does not start by itself after a restart: run the last line again.
+
 ## Install as a VM (not used)
 
 The container above is what is installed. Do not run this as well.
