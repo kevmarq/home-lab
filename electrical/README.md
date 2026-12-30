@@ -78,6 +78,31 @@ flowchart LR
 | **A (recommended)** | 3 × Tongou **TOQCB2-JWT 2P 63 A** | One device per room: on/off, metering, own trip. Tuya Wi-Fi; test local control with one first |
 | **B (Sonoff)** | 3 × 2-pole 63 A contactors (2NO, 230 V coil) + 1 × Sonoff **4CH R3** | Sonoff only drives the contactor coils. No metering |
 
+**Option A, all three rooms:**
+
+```mermaid
+flowchart TB
+    M["100 A main<br/>(house panel)"] --> L6["L6 · Koten 40 A"] & L7["L7 · Koten 40 A"] & R6["R6 · Koten 40 A"]
+    subgraph NEW["New DIN-rail box"]
+        S1["Smart breaker 63 A<br/>limit 32–40 A"]
+        S2["Smart breaker 63 A<br/>limit 32–40 A"]
+        S3["Smart breaker 63 A<br/>limit 32–40 A"]
+    end
+    L6 --> S1 --> B1["🛏️ Room box"]
+    L7 --> S2 --> B2["🛏️ Room box"]
+    R6 --> S3 --> B3["🛏️ Room box"]
+```
+
+**Option B, one room** (dashed = control signal only):
+
+```mermaid
+flowchart LR
+    P["📱 Phone /<br/>Home Assistant"] -.-> S["Sonoff 4CH R3<br/>one unit, three rooms"]
+    S -.-> C
+    K["Koten 40 A"] --> C["Contactor<br/>63 A, 2-pole"] --> B["🛏️ Room box"]
+```
+
+- **Why the Koten stays:** smart breakers clip to a DIN rail and do not fit this bolt-on panel. The Koten also protects the wires if the electronics fail, and gives a manual OFF for repairs.
 - Set the current limit to 40 A or lower, overvoltage above the normal 237 V (about 260 V), and automatic reclosing off.
 - Turn rooms back on one at a time. Never switch one on remotely while someone may be working on it: turn the Koten breaker OFF for repairs.
 
