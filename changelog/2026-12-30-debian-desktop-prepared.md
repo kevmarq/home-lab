@@ -29,10 +29,9 @@ saved. The `login` keyring was created during that first login but was not
 loaded. After `pct reboot 108` and a new login it loaded unlocked and the
 warning was gone. No setting was changed.
 
-## Permanent second address: prepared, not yet applied
+## Laptop server moving from .249 to .230: prepared, not yet applied
 
-`proxmox/second-address.sh` makes `192.168.88.230` come back after a restart.
-It shows a preview, then asks before changing anything. It adds one small
-startup service and does not edit `/etc/network/interfaces`.
-
-Undo: `systemctl disable second-address; rm /etc/systemd/system/second-address.service; systemctl daemon-reload; ip addr del 192.168.88.230/24 dev vmbr0`
+Instead of a spare second address, the laptop will use only `192.168.88.230`.
+The access point can then keep `.249`. `proxmox/change-address.sh` previews,
+asks, applies, and undoes itself after 3 minutes unless told to keep.
+Rehearsed on a practice network: keep, undo, and refuse all worked.
