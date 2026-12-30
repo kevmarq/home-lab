@@ -67,12 +67,12 @@ Seen in photos on 2026-12-30:
 
 | Device | Label | Details |
 |---|---|---|
-| FEEO FE-125 breaker, D100 | **Paleco / Grid** | ON |
+| FEEO FE-125 breaker, D100 | **Paleco / Grid** | PALECO to the transfer switch backup side (R). Keep ON |
 | FEEO FE-125 breaker, D100 | **Paleco Input** | PALECO to the inverter. ON |
 | FEEO FE-125 breaker, D100 | **Solar Output** | ON |
 | FEEO green DC breakers (2) | **Solar Panel** | Roof panels |
 | FEEO surge protectors | FSP-A40 (AC), FSP-D40 (solar) | Those readable show green windows |
-| FANHEY FHM1-125/2P transfer switch (ATS), 125 A | Left side (N) = **Solar** | Right side (R) = presumably PALECO ❓ |
+| FANHEY FHM1-125/2P transfer switch (ATS), 125 A | Left side (N) = **Solar** | Right side (R) = PALECO backup, through Paleco / Grid |
 
 **ATS lights:** *Un* = solar side has power, *Non* = house is on solar, *Ur* = other side has power, *Ron* = house is on the other side. In the photos: Un, Non and Ur lit; Ron off, so the house was on **solar**.
 
@@ -84,15 +84,16 @@ Worked out from photos on 2026-12-30. **Confirmed: the pipe route, and PALECO �
 flowchart LR
     P["⚡ PALECO<br/>meter / post"] -- "yellow" --> J["⬛ Taped joints<br/>(house panel)"]
     J -- "2 white wires<br/>orange pipe" --> G["Paleco / Grid breaker<br/>(solar box)"]
-    G --> PI["Paleco Input<br/>breaker"] --> INV["🔲 Inverter"]
+    J -- "same white wires" --> PI["Paleco Input<br/>breaker"] --> INV["🔲 Inverter"]
     INV --> SO["Solar Output<br/>breaker"] --> ATS["Transfer switch"]
-    G -. "backup path" .-> ATS
+    G -- "backup path" --> ATS
     ATS -- "2 white wires<br/>orange pipe" --> M["100 A main<br/>(house panel)"] --> H["🏠 House"]
 ```
 
 - ✅ The **orange pipe** runs from the **house panel to the solar box** (confirmed by Kevin, 2026-12-30). It drops through the **white duct** behind the inverter.
 - Thick **white wires** appear in both boxes, which fits this route.
 - ✅ The **black-taped joints** connect the PALECO wires to the wires in the orange pipe going to the solar box (confirmed by Kevin, 2026-12-30). They come **before** the Paleco / Grid breaker, so **turning that breaker OFF does not make them safe**.
+- ✅ **Paleco / Grid** and **Paleco Input** are **separate paths** ([tested 2026-12-30](../changelog/2026-12-30-paleco-grid-test.md)). Paleco / Grid feeds only the transfer switch backup side; Paleco Input feeds the inverter. Turning off one leaves the other live.
 - **Black cables** leave the top of the duct toward the outside. What they are is not known ❓
 - No breaker or switch near the PALECO meter has been found yet.
 
