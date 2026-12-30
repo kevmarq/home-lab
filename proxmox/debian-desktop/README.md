@@ -18,8 +18,10 @@ flowchart LR
 
 ## Quick install (container, lighter)
 
-Paste [quick-install.sh](quick-install.sh) into the `pve` shell. It makes **container 108** (16 GB disk) instead of a VM. Use this **or** the VM installer below, not both.
+Paste [quick-install.sh](quick-install.sh) into the `pve` shell. It makes **container 108** (4 GB memory, 24 GB disk) instead of a VM. Use this **or** the VM installer below, not both.
 Remove: `pct stop 108; pct destroy 108 --purge`
+
+It also installs the **Claude desktop app** (beta) and **Claude Code**. The app's Cowork part needs virtualization, so it is not expected to work in the container.
 
 ## Install as a VM
 
