@@ -46,12 +46,13 @@ Positions count from the top. Ask Kevin before relying on this: what each breake
 flowchart TB
     W["⚪ White cables"] --> M["100 A main breaker"]
     M --> B["Copper bars"] --> C["13 branch breakers"] --> H["🏠 House circuits"]
-    W2["⚪ Other white cables"] --- J["⬛ Two black-taped joints<br/>❓ needs inspection"]
+    W2["⚪ Other white cables"] --- J["⬛ Two black-taped joints<br/>PALECO supply<br/>❓ needs inspection"]
     J --- Y["🟡 Thick yellow cables"]
+    J -. "to the grid post" .- P["⚡ PALECO grid post"]
     CT["📟 POWCT clamp"] -. "around one cable" .-> Y
 ```
 
-The clamped yellow cable carries **PALECO** power. The other cables still need tracing.
+The clamped yellow cable carries **PALECO** power. The two black-taped joints are on the **PALECO wires going to the grid post** (confirmed by Kevin, 2026-12-30). The other cables still need tracing.
 
 ## Which side is the POWCT measuring?
 
@@ -79,6 +80,9 @@ Seen in photos on 2026-12-30:
 
 > ⚠️ **Isolate both PALECO and the inverter/battery, then test for voltage, before touching anything.** Switching off the 100 A main alone is **not enough**: its top (LINE) terminals stay live, and the yellow cables may be fed separately.
 
+> ⚡ **The taped joints are on the PALECO supply.** Treat them as live even with every breaker in the house and solar panels OFF. Power must be cut **before** the joints: at a disconnect on the PALECO side if there is one, or by PALECO.
+
+- [ ] **Before the visit:** find out where the PALECO supply can be switched off (breaker at the meter or post?).
 - [ ] **First:** open and inspect both black-taped joints. Confirm properly rated, tight connectors; replace if not.
 - [ ] Check the tightness of the main breaker terminals and the bare copper showing above them.
 - [ ] Reseat the leaning black divider between the main terminals.

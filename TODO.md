@@ -11,7 +11,7 @@
 
 ## Electrical panel
 
-- [ ] **Electrician: inspect the two black-taped joints**, then the rest of the [checklist](electrical/README.md#electrician-checklist).
+- [ ] **Electrician: inspect the two black-taped joints** (PALECO supply wires to the grid post; power must be cut on the PALECO side first), then the rest of the [checklist](electrical/README.md#electrician-checklist).
 - [x] POWCT measures the **PALECO side** — [tested 2026-12-30](changelog/2026-12-30-paleco-input-test.md).
 - [ ] Record what each breaker supplies.
 
