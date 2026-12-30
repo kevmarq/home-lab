@@ -30,3 +30,7 @@ loaded. After `pct reboot 108` and a new login it loaded unlocked and the
 warning was gone. No setting was changed.
 
 The laptop server then moved to `192.168.88.230` for good: see [address clash](2026-12-30-duplicate-address-249.md).
+
+## 23:20: desktop can manage the laptop server
+
+An SSH key lets the desktop open the laptop server as `root` (`ssh pve`). Tested: works. Next: Claude on the desktop sets up backups. Details and how to remove: [debian-desktop](../proxmox/debian-desktop/README.md).

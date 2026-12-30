@@ -27,6 +27,14 @@ It also installs the **Claude desktop app** (beta) and **Claude Code**. The app'
 
 To save memory: log out from the desktop menu, or run `pct stop 108` (and `pct start 108` to bring it back).
 
+## Access from the desktop to the laptop server
+
+Since 2026-12-30, `ssh pve` on the desktop opens the laptop server as `root` without a password, so Claude on the desktop can do server work. The key works only from 192.168.88.235.
+
+> ⚠️ Anyone who can use this desktop can control the laptop server, including Home Assistant and the booking site. Keep its password private.
+
+Remove the access (run on `pve`): `pct exec 108 -- rm /home/kevin/.ssh/pve`, then delete the `desktop-claude` line in `/root/.ssh/authorized_keys`.
+
 ## Install as a VM (not used)
 
 The container above is what is installed. Do not run this as well.
