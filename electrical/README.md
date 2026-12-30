@@ -40,6 +40,20 @@ Positions count from the top. Ask Kevin before relying on this: what each breake
 | **L6** | ❓ | Black | ON | | **R6** | 40 A ❓ | Black | ON |
 | **L7** | ❓ | Black | ON | | — | — | Empty slot | — |
 
+**2nd floor rooms:** Kevin says the three rooms are on **40 A** breakers. These are probably **L6, L7 and R6**, the three with thick black wires ❓ Confirm by switching off one at a time.
+
+### Planned: smart control for the three rooms
+
+Not bought or installed yet. Smart switches go **after** the existing breakers, in a small DIN-rail box. They do not replace them.
+
+```mermaid
+flowchart LR
+    K["Koten 40 A<br/>(house panel)"] --> B["Smaller breaker<br/>matched to switch and wire"] --> S["Sonoff smart switch"] --> R["🛏️ Room"]
+```
+
+- The Sonoff options considered are rated 20 A or 32 A, so **none may sit directly behind a 40 A breaker**.
+- First: electrician checks wire sizes, what each room uses, and whether 230 V is line-to-neutral or line-to-line.
+
 ## What feeds what
 
 ```mermaid
