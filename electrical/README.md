@@ -93,6 +93,30 @@ flowchart LR
 - Power the POWCT and coil from the Koten side, through a small fuse or breaker, so the POWCT stays online when the room is off.
 - The existing house POWCT stays where it is: it measures PALECO. The rooms need **three more**.
 
+**Option C, layout beside the house panel, all three rooms:**
+
+```mermaid
+flowchart LR
+    subgraph HP["House panel (existing)"]
+        R6["R6 · 40 A"]
+        L6["L6 · 40 A"]
+        L7["L7 · 40 A"]
+    end
+    subgraph DB["New DIN-rail box, beside it"]
+        C1["Contactor + clamp"]
+        C2["Contactor + clamp"]
+        C3["Contactor + clamp"]
+        P1["POWCT"] <-.-> C1
+        P2["POWCT"] <-.-> C2
+        P3["POWCT"] <-.-> C3
+    end
+    R6 --> C1 --> A["🛏️ Room box"]
+    L6 --> C2 --> B["🛏️ Room box"]
+    L7 --> C3 --> D["🛏️ Room box"]
+```
+
+Solid = room power through a short conduit. Dashed = on/off signal and power reading. The wires that now go from L6, L7 and R6 to the rooms are rerouted through the new box.
+
 **Option A, all three rooms:**
 
 ```mermaid
