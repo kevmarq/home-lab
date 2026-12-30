@@ -75,7 +75,7 @@ Small separate systems for single jobs. All start by themselves with the laptop.
 |---|---|---|---|---|
 | 101 | downtify | Music downloader (32 GB disk since 2026-12-29) | 192.168.88.231 | 1 GB |
 | 103 | isponsorblocktv | Skips sponsor parts and mutes ads in YouTube on the Samsung TV | 192.168.88.232 | 1 GB |
-| 104 | airconnect | Lets Apple devices play sound to Chromecast / UPnP speakers | 192.168.88.233 | 512 MB |
+| 104 | airconnect | Lets Apple devices play sound to Chromecast / UPnP speakers ([buffer settings](../changelog/2026-12-30-airconnect-dropouts.md)) | 192.168.88.233 | 512 MB |
 | 106 | paleco-rate | [Reads the monthly PALECO price](paleco-rate/README.md) and updates Home Assistant | 192.168.88.234 | 256 MB |
 | 107 | transient-web | [Booking website for K&E Transient Loft](https://github.com/kevmarq/transient-booking) (being set up, home network only) | 192.168.88.240 (fixed) | 2 GB |
 
