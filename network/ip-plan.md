@@ -52,6 +52,7 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
 | 192.168.88.84 | 3C:61:05:81:6E:F3 | parking-light | Offline 2026-12-29 |
 | 192.168.88.85 | 9C:9C:1F:89:43:50 | outside-light | Offline 2026-12-29 |
 | 192.168.88.86 | 9C:9C:1F:89:45:30 | living-room-light | Offline 2026-12-29 |
+| 192.168.88.230 | C0:18:50:5E:F4:E6 | pve (second address) | Spare way in to the laptop server while .249 is shared. Temporary until [second-address.sh](../proxmox/second-address.sh) is run. **Don't give .230 to anything else** |
 | 192.168.88.231 | BC:24:11:C4:28:9E | downtify | Container 101 |
 | 192.168.88.232 | BC:24:11:1F:FC:70 | isponsorblocktv | Container 103 |
 | 192.168.88.233 | BC:24:11:A6:41:5C | airconnect | Container 104 |

@@ -28,3 +28,11 @@ At the first login Claude warned "no system keyring", so sign-ins would not be
 saved. The `login` keyring was created during that first login but was not
 loaded. After `pct reboot 108` and a new login it loaded unlocked and the
 warning was gone. No setting was changed.
+
+## Permanent second address: prepared, not yet applied
+
+`proxmox/second-address.sh` makes `192.168.88.230` come back after a restart.
+It shows a preview, then asks before changing anything. It adds one small
+startup service and does not edit `/etc/network/interfaces`.
+
+Undo: `systemctl disable second-address; rm /etc/systemd/system/second-address.service; systemctl daemon-reload; ip addr del 192.168.88.230/24 dev vmbr0`
