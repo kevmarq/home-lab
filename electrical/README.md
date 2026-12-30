@@ -76,6 +76,26 @@ Seen in photos on 2026-12-30:
 
 **ATS lights:** *Un* = solar side has power, *Non* = house is on solar, *Ur* = other side has power, *Ron* = house is on the other side. In the photos: Un, Non and Ur lit; Ron off, so the house was on **solar**.
 
+## Likely wire route between the two boxes
+
+Worked out from photos on 2026-12-30. **❓ Not confirmed: an electrician must trace it.**
+
+```mermaid
+flowchart LR
+    P["⚡ PALECO<br/>meter / post"] -- "yellow" --> J["⬛ Taped joints<br/>(house panel)"]
+    J -- "2 white wires<br/>orange pipe" --> G["Paleco / Grid breaker<br/>(solar box)"]
+    G --> PI["Paleco Input<br/>breaker"] --> INV["🔲 Inverter"]
+    INV --> SO["Solar Output<br/>breaker"] --> ATS["Transfer switch"]
+    G -. "backup path" .-> ATS
+    ATS -- "2 white wires<br/>orange pipe" --> M["100 A main<br/>(house panel)"] --> H["🏠 House"]
+```
+
+- An **orange pipe** runs along the wall and drops through a **white duct** behind the inverter to the solar box. Its other end goes around a corner, out of the photos.
+- Thick **white wires** appear in both boxes, which fits this route.
+- If this is right, the taped joints come **before** the Paleco / Grid breaker, so **turning that breaker OFF does not make them safe**.
+- **Black cables** leave the top of the duct toward the outside. What they are is not known ❓
+- No breaker or switch near the PALECO meter has been found yet.
+
 ## Electrician checklist
 
 > ⚠️ **Isolate both PALECO and the inverter/battery, then test for voltage, before touching anything.** Switching off the 100 A main alone is **not enough**: its top (LINE) terminals stay live, and the yellow cables may be fed separately.
