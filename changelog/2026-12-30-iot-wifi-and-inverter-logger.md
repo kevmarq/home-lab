@@ -68,14 +68,14 @@ On OpenWrt 25.12 use this form, **not** `multicast_to_unicast` or `multicast_to_
 
 ## Moving devices to `emilyn-iot` (started 14:00)
 
-| Device | Status at 14:13 |
+| Device | Status at 14:23 |
 |---|---|
-| Water pump plug (.69) | ✅ moved, live readings in Home Assistant |
-| Washing machine plug (.71) | ✅ moved, readings came back after the move |
-| Freezer plug (.68) | to do. Running (62 W in eWeLink), but Home Assistant's reading is stuck since 13:36 |
-| Living room outlet (.65) | to do. Reading stuck since 13:36 |
-| Refrigerator, garage/CCTV plug, house meter, front house light, laundry | to do |
-| Internet outlet | to do, last |
+| Water pump, washing machine, freezer, living room outlet, refrigerator, garage/CCTV plug, house meter, internet outlet | ✅ on `emilyn-iot` |
+| Front house light (.61), laundry (.72) | stay on `emilyn`: still there, and some eWeLink devices have no *WiFi Settings* option |
+| Camera 7, "living room 360" (.37, Tapo C210, firmware 1.5.4) | stays on `emilyn`: no *Switch Wi-Fi* option in the Tapo app. Update 1.5.5 is available, not installed |
+| Other home cameras | not checked |
+
+**The ICT cameras in the Tapo app belong to the office. Do not change them.**
 
 After the 13:36 Wi-Fi restart, some plugs left the main router, and Home Assistant stopped getting their readings. The washing machine plug recovered once it joined `emilyn-iot`.
 
