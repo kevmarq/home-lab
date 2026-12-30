@@ -75,8 +75,23 @@ flowchart LR
 
 | Option | Parts | Notes |
 |---|---|---|
-| **A (recommended)** | 3 × Tongou **TOQCB2-JWT 2P 63 A** | One device per room: on/off, metering, own trip. Tuya Wi-Fi; test local control with one first |
+| **C (recommended)** | 3 × Sonoff **POWCT** + 3 × 2-pole **63 A contactors** (2NO, 230 V coil) | Control **and** metering. Same Sonoff app and local control as the house meter |
+| **A** | 3 × Tongou **TOQCB2-JWT 2P 63 A** | One device per room: on/off, metering, own trip. Tuya Wi-Fi; test local control with one first |
 | **B (Sonoff)** | 3 × 2-pole 63 A contactors (2NO, 230 V coil) + 1 × Sonoff **4CH R3** | Sonoff only drives the contactor coils. No metering |
+
+**Option C, one room** (solid = room power, dashed = signals):
+
+```mermaid
+flowchart LR
+    K["Koten 40 A"] --> C["Contactor<br/>63 A, 2-pole"] --> T["📟 Clamp around<br/>one wire"] --> B["🛏️ Room box"]
+    P["📱 Phone /<br/>Home Assistant"] -.-> S["Sonoff POWCT"]
+    S -. "on / off" .-> C
+    T -. "power reading" .-> S
+```
+
+- The POWCT output (NO, COM) is rated **2 A**: it drives the contactor coil only, **never the room**.
+- Power the POWCT and coil from the Koten side, through a small fuse or breaker, so the POWCT stays online when the room is off.
+- The existing house POWCT stays where it is: it measures PALECO. The rooms need **three more**.
 
 **Option A, all three rooms:**
 
