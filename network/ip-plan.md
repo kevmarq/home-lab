@@ -56,6 +56,7 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
 | 192.168.88.232 | BC:24:11:1F:FC:70 | isponsorblocktv | Container 103 |
 | 192.168.88.233 | BC:24:11:A6:41:5C | airconnect | Container 104 |
 | 192.168.88.234 | BC:24:11:C9:27:76 | paleco-rate | Container 106 |
+| 192.168.88.235 | — | desktop | Planned: Linux desktop, VM 108 on the laptop server. Address set inside the VM |
 | 192.168.88.240 | BC:24:11:12:A8:8E | transient-web | Booking site, container 107 on the laptop server. Address set in the container, not on the router. **Don't give .240 to anything else** |
 | 192.168.88.245 | 02:3F:72:7B:91:8B (VM)<br/>B8:27:EB:EF:3E:6E (old Pi) | hass-old | Home Assistant (port 8123), virtual machine on the laptop server. The old Pi shares this entry as a spare: **never run both at once** |
 | 192.168.88.246 | F8:2A:53:83:34:12 | airconmasterbedroom | Midea AC |

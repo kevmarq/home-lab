@@ -79,6 +79,8 @@ Small separate systems for single jobs. All start by themselves with the laptop.
 | 106 | paleco-rate | [Reads the monthly PALECO price](paleco-rate/README.md) and updates Home Assistant | 192.168.88.234 | 256 MB |
 | 107 | transient-web | [Booking website for K&E Transient Loft](https://github.com/kevmarq/transient-booking) (being set up, home network only) | 192.168.88.240 (fixed) | 2 GB |
 
+**Prepared, not installed yet:** VM 108 `desktop`, a light Linux computer you open from another screen. See [debian-desktop](debian-desktop/README.md).
+
 Numbers 102 (homebridge) and 105 (changedetection) are no longer on the laptop (checked 2026-12-28).
 
 History: [2026-12-28 setup](../changelog/2026-12-28-proxmox-laptop.md), [2026-12-28 booking site](../changelog/2026-12-28-transient-booking-site.md)

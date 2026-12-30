@@ -1,0 +1,39 @@
+# Linux desktop you can open remotely
+
+> ### 💬 In plain words
+> This is a **second computer that lives inside the laptop server**. You see and use its screen from your Mac or phone. It has a simple desktop and a web browser.
+
+```mermaid
+flowchart LR
+    M["💻 Mac or phone<br/>Windows App"] -- "home network" --> D["🖥️ desktop<br/>192.168.88.235<br/>VM 108"]
+    D --- L["Laptop server (pve)"]
+```
+
+| Item | Value |
+|---|---|
+| System | Debian 13, Xfce desktop, Firefox |
+| Size | 2 cores, 3 GB memory, 32 GB disk |
+| Remote access | xrdp, port 3389, home network only |
+| Login | `kevin`, password chosen during setup (never in this repo) |
+
+## Install
+
+```sh
+scp proxmox/debian-desktop/install.sh root@192.168.88.249:/root/desktop-install.sh
+ssh -t root@192.168.88.249 'bash /root/desktop-install.sh'          # preview
+ssh -t root@192.168.88.249 'bash /root/desktop-install.sh --apply'  # build
+```
+
+## Connect
+
+1. Install **Windows App** (Microsoft) on the Mac.
+2. Add a PC: `192.168.88.235`, user `kevin`. Accept the certificate warning.
+3. When finished, log out from the Xfce menu.
+
+**Never open port 3389 on the router.** Use Tailscale away from home.
+
+## Remove
+
+```sh
+qm stop 108; qm destroy 108 --purge
+```
