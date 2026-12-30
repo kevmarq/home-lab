@@ -5,14 +5,14 @@
 
 ```mermaid
 flowchart LR
-    M["💻 Mac or phone<br/>Windows App"] -- "home network" --> D["🖥️ desktop<br/>192.168.88.235<br/>VM 108"]
+    M["💻 Mac or phone<br/>Windows App"] -- "home network" --> D["🖥️ desktop<br/>192.168.88.235<br/>container 108"]
     D --- L["Laptop server (pve)"]
 ```
 
 | Item | Value |
 |---|---|
 | System | Debian 13, Xfce desktop, Firefox |
-| Size | 2 cores, 3 GB memory, 32 GB disk |
+| Size | 2 cores, up to 4 GB memory, 24 GB disk (container 108) |
 | Remote access | xrdp, port 3389, home network only |
 | Login | `kevin`, password chosen during setup (never in this repo) |
 
@@ -23,7 +23,9 @@ Remove: `pct stop 108; pct destroy 108 --purge`
 
 It also installs the **Claude desktop app** (beta) and **Claude Code**. The app's Cowork part needs virtualization, so it is not expected to work in the container.
 
-## Install as a VM
+## Install as a VM (not used)
+
+The container above is what is installed. Do not run this as well.
 
 ```sh
 scp proxmox/debian-desktop/install.sh root@192.168.88.249:/root/desktop-install.sh
@@ -33,7 +35,7 @@ ssh -t root@192.168.88.249 'bash /root/desktop-install.sh --apply'  # build
 
 ## Connect
 
-1. Install **Windows App** (Microsoft) on the Mac.
+1. Install **Windows App** (Microsoft) on the Mac or phone.
 2. Add a PC: `192.168.88.235`, user `kevin`. Accept the certificate warning.
 3. When finished, log out from the Xfce menu.
 
