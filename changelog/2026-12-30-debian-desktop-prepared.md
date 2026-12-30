@@ -18,4 +18,13 @@ because the access point was still answering at `.249`. It is lost on restart.
 ## Second run, 22:24: finished
 
 The script ran to the end (`DONE`) and the password for `kevin` was set.
-Opening the desktop from the phone has not been confirmed yet.
+
+## 22:33: working from the phone
+
+The desktop opens in Windows App on an iPhone over Tailscale, and the Claude
+app is signed in.
+
+At the first login Claude warned "no system keyring", so sign-ins would not be
+saved. The `login` keyring was created during that first login but was not
+loaded. After `pct reboot 108` and a new login it loaded unlocked and the
+warning was gone. No setting was changed.

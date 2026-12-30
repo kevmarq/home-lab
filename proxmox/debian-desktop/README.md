@@ -23,6 +23,10 @@ Remove: `pct stop 108; pct destroy 108 --purge`
 
 It also installs the **Claude desktop app** (beta) and **Claude Code**. The app's Cowork part needs virtualization, so it is not expected to work in the container.
 
+**After the first login,** if Claude warns about "no system keyring", run `pct reboot 108` on `pve`, then log in again.
+
+To save memory: log out from the desktop menu, or run `pct stop 108` (and `pct start 108` to bring it back).
+
 ## Install as a VM (not used)
 
 The container above is what is installed. Do not run this as well.
