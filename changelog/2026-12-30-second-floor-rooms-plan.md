@@ -6,4 +6,5 @@
 - Rooms are on breakers **L6, L7 and R6** (40 A each). Each room has its own small breaker box.
 - Each room has a 1 hp aircon, water heater, lights, outlets and a rice cooker.
 - Plan: clamp meters for whole rooms, and a smart switch only for the water heater. See [the plan](../electrical/README.md#planned-smart-metering-and-control-for-the-three-rooms).
+- Added: [one 63 A smart breaker per room](../electrical/README.md#switching-a-whole-room-remotely) to switch a whole room remotely.
 - First: check water heater grounding and shock protection.

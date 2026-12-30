@@ -64,6 +64,23 @@ Rough load of one room. **Estimates, check the labels:**
 | Lights and small devices | 500 | 2 |
 | **All at once** | **5,600** | **24** |
 
+#### Switching a whole room remotely
+
+Kevin wants to turn each room's whole supply on and off remotely. **One 63 A, 2-pole device per room**, in a DIN-rail box after the Koten breaker:
+
+```mermaid
+flowchart LR
+    K["Koten 40 A<br/>stays in place"] --> T["Smart breaker<br/>63 A, 2-pole"] --> B["Room breaker box"]
+```
+
+| Option | Parts | Notes |
+|---|---|---|
+| **A (recommended)** | 3 × Tongou **TOQCB2-JWT 2P 63 A** | One device per room: on/off, metering, own trip. Tuya Wi-Fi; test local control with one first |
+| **B (Sonoff)** | 3 × 2-pole 63 A contactors (2NO, 230 V coil) + 1 × Sonoff **4CH R3** | Sonoff only drives the contactor coils. No metering |
+
+- Set the current limit to 40 A or lower, overvoltage above the normal 237 V (about 260 V), and automatic reclosing off.
+- Turn rooms back on one at a time. Never switch one on remotely while someone may be working on it: turn the Koten breaker OFF for repairs.
+
 - **All three water heaters at once would be about 10,500 W**, close to the inverter's 12,000 W before anything else is on. Avoid using them together.
 - The Sonoff switches considered are 20 A or 32 A: never directly behind a 40 A breaker.
 - [ ] Water heaters: electrician confirms proper **grounding** and **30 mA shock protection**. Do this first.
