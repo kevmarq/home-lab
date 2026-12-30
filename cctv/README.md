@@ -35,7 +35,7 @@
 | 10 | Tapo C100 (cam2) | .32 | — | not connected |
 | 11 | Tapo C210 (cam7) | .37 | Wi-Fi | |
 | 12 | Tapo C100 (cam3) | .33 | — | not connected |
-| 13 | Tapo C100 (cam1) | .31 | — | not connected |
+| 13 | Tapo C100 (cam1) | .31 | Wi-Fi | connected on 2026-12-30 |
 | 14 | Tapo C100 (cam4) | .34 | Wi-Fi | |
 
 Wi-Fi camera signal (2026-12-06): cam7 −27 dBm, cam4 −30, cam8 −58, cam6 −58, **cam5 −74 (weak)**.

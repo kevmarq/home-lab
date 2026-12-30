@@ -33,7 +33,7 @@
 - [ ] Next time the Samsung TV is on: check it in Home Assistant, and that iSponsorBlockTV still skips.
 - [x] The two unnamed Tuya devices (`.73`, `.74`) are the solar batteries, "SmartLi 2" and "SmartLi" — 2026-12-29.
 - [ ] Optional: try adding the solar batteries to Home Assistant with Tuya Local, for readings only.
-- [ ] cam6 (.36) did not answer on 2026-12-29: check its power.
+- [ ] **cam6 (.36, channel 8) is not connected** (since 14:42 on 2026-12-30, also silent on 12-29): check its power and Wi-Fi.
 - [ ] Check what is on **lan1** (100 Mbps link with RX drops) and its cable.
 - [x] Increase router log size (`log_size=1024`) — done 2026-12-22.
 - [ ] Optional: firewall rule blocking the inverter logger from the internet.
@@ -65,7 +65,7 @@
 
 ## CCTV
 
-- [ ] Re-check NVR Event Information after one week for new Video loss / Record Exception.
+- [x] Re-check NVR Event Information — [done 2026-12-30](changelog/2026-12-30-cctv-event-check.md): no new Record Exception, but wired cameras dropped together at 16:37.
 - [ ] Check cam13 (Ch5) cable / PoE port.
 
 ## Solar / HA
