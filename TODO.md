@@ -15,6 +15,7 @@
 - [x] POWCT measures the **PALECO side** — [tested 2026-12-30](changelog/2026-12-30-paleco-input-test.md).
 - [ ] Record what each breaker supplies (2nd floor rooms are L6, L7, R6; still to match each to its room).
 - [ ] **2nd floor water heaters: check grounding and 30 mA shock protection.**
+- [ ] **Load calculation before adding shower heaters, induction cookers and mini refs.** See [proposed circuits](electrical/README.md#proposed-circuits-not-approved-for-the-electrician-to-check).
 - [ ] 2nd floor rooms: photo of each room box and heater label before buying smart devices. See [plan](electrical/README.md#planned-smart-metering-and-control-for-the-three-rooms).
 
 ## Network

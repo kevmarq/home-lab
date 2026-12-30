@@ -54,15 +54,35 @@ flowchart LR
     B --> O["💡 Lights, outlets,<br/>rice cooker"]
 ```
 
-Rough load of one room. **Estimates, check the labels:**
+Load of one room, with the appliances planned on 2026-12-30. **Estimates, check every label:**
 
-| Item | Watts | Amps at 230 V |
+| Appliance | Watts | Amps at 230 V |
 |---|---|---|
-| Water heater (typical shower type) | 3,500 | 15 |
-| Aircon, 1 hp, running | 900 | 4 |
+| Shower heater | 3,500 | 15 |
+| Induction cooker | 2,000 | 9 |
+| Second heater ❓ (assumed electric kettle) | 1,500 | 7 |
+| Aircon, 1 hp | 900 | 4 |
 | Rice cooker | 700 | 3 |
-| Lights and small devices | 500 | 2 |
-| **All at once** | **5,600** | **24** |
+| Lights and small devices | 300 | 1 |
+| Mini refrigerator | 100 | under 1 |
+| **Everything on** | **9,000** | **39** |
+
+- **One room can reach the limit of its 40 A breaker.** Three rooms would be 27,000 W (117 A): over the 12,000 W inverter **and** the 100 A main.
+- Not everything runs at once, but the three shower heaters alone are 10,500 W.
+
+#### Proposed circuits (not approved, for the electrician to check)
+
+```mermaid
+flowchart LR
+    K["L6, L7, R6<br/>40 A each"] --> C["Contactor + POWCT<br/>one per room"] --> R["🛏️ Aircon, induction,<br/>rice cooker, lights, outlets"]
+    H["Three spare positions<br/>L5, R4, R5 ❓"] --> E["20 A breaker with 30 mA<br/>shock protection, one per heater"] --> S["🚿 Shower heaters"]
+    F["Empty slot"] --> A["15 A, always on"] --> X["🧊 Mini refs<br/>+ control power"]
+```
+
+- With the shower heater on its own circuit, each room's 40 A breaker carries about 5,500 W (24 A).
+- The mini refs stay on when a room is switched off.
+- **Not solved by this:** total load on the inverter and main. Options: solar water heaters, or shower heaters fed directly from PALECO (after the taped joints are fixed; no hot shower in a brownout).
+- [ ] Do not add the shower heaters or induction cookers before a licensed electrical engineer or master electrician does a load calculation.
 
 #### Switching a whole room remotely
 
