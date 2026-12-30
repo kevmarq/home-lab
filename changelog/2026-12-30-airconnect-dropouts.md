@@ -24,6 +24,14 @@ In container 104, `/etc/default/airconnect`: `AIRCAST_OPTS` from empty to `-l 10
 - `1000` = milliseconds of incoming sound to hold. `2000` = milliseconds of silence sent first, so the speaker starts with a reserve.
 - **Side effect:** sound lags video. Fine for music, not for watching video.
 
+## Second problem: the speaker can go missing
+
+- The Nest Mini has its fixed address, `192.168.88.75`, and is reachable. But it did not answer the "who is there?" message sent to everyone (mDNS), while other devices did. It answered when asked directly.
+- AirConnect listed no speakers for about 90 seconds after its restart, until the Nest Mini was asked directly.
+- On 29 Dec it was missing from AirConnect from 20:16 until 04:59, when the Nest Mini restarted.
+- **Cause not known yet.** Possible: the Nest Mini itself, or how its Wi-Fi access point passes such messages.
+- **If the speaker disappears from the AirPlay list:** unplug the Nest Mini for 10 seconds and plug it back in.
+
 ## If it still drops
 
 Try a lighter sound format: `AIRCAST_OPTS="-l 1000:2000 -c mp3:320"`, then restart `aircast`.
