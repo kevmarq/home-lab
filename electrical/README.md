@@ -78,7 +78,7 @@ Seen in photos on 2026-12-30:
 
 ## Likely wire route between the two boxes
 
-Worked out from photos on 2026-12-30. **❓ Not confirmed: an electrician must trace it.**
+Worked out from photos on 2026-12-30. **The pipe route is confirmed. ❓ Which wire does what is not: an electrician must trace it.**
 
 ```mermaid
 flowchart LR
@@ -90,7 +90,7 @@ flowchart LR
     ATS -- "2 white wires<br/>orange pipe" --> M["100 A main<br/>(house panel)"] --> H["🏠 House"]
 ```
 
-- An **orange pipe** runs along the wall and drops through a **white duct** behind the inverter to the solar box. Its other end goes around a corner, out of the photos.
+- ✅ The **orange pipe** runs from the **house panel to the solar box** (confirmed by Kevin, 2026-12-30). It drops through the **white duct** behind the inverter.
 - Thick **white wires** appear in both boxes, which fits this route.
 - If this is right, the taped joints come **before** the Paleco / Grid breaker, so **turning that breaker OFF does not make them safe**.
 - **Black cables** leave the top of the duct toward the outside. What they are is not known ❓
