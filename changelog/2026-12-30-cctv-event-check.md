@@ -33,8 +33,15 @@ The recorder shows only the **latest** loss per channel, not how often it happen
 - The **IP conflict** event at 17:36:29 is most likely a **false alarm** from our address scan, which started at that same second. The scan found only one device on .6.
 - The recorder's system log did not load, so the causes above are not confirmed.
 
+## Camera 6 restart attempt (17:42)
+
+- The "garage lights / CCTV / bodega / hallway" plug was switched off for **7 seconds** (17:42:09 to 17:42:16).
+- cam6 (.36) **did not come back** in more than 3 minutes. The other five Wi-Fi cameras answered.
+- The plug used about 18 W before cam6 dropped at 14:42, just after, and again after the restart. So either cam6 is **not on this plug**, or it has power but cannot join the Wi-Fi.
+- That plug was also unreachable from 16:31 to 16:36, matching the network drop at 16:33.
+
 ## Next
 
-- Check the power and Wi-Fi of cam6 (channel 8).
+- Look at the light on cam6 (channel 8) itself, and find which outlet powers it.
 - Find out what happened at 16:33 and 16:37 (was anything unplugged?).
 - A **UPS** for the router, camera switch and recorder is still the main fix for these drops.
