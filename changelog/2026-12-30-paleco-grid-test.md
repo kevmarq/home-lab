@@ -19,3 +19,4 @@ flowchart LR
 - Checked in three places: Home Assistant, the inverter's own screen (237 V at 15:39:39) and the transfer switch lights.
 - **To cut PALECO to the equipment after these breakers, both must be OFF.** Even then, the wires on their supply side and the taped joints stay live.
 - With Paleco / Grid OFF, the house has **no automatic backup** if the inverter stops. Keep it ON in normal use.
+- **Restored at about 15:40:** Paleco / Grid, Paleco Input and Solar Output all ON; *Un*, *Non* and *Ur* lit, *Ron* off (seen in photo).
