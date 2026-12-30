@@ -10,7 +10,7 @@ flowchart LR
     P -- "emilyn" --> A["Room 3 / room 1"]
 ```
 
-**Status: broadcast fix applied 13:36, being watched until 31 Dec. `emilyn-iot` exists, but no device uses it. Upstairs Wi-Fi was not renamed.**
+**Status: broadcast fix applied 13:36, being watched until 31 Dec. Devices are being moved to `emilyn-iot`. Upstairs Wi-Fi was not renamed.**
 
 ## What happened
 
@@ -65,6 +65,21 @@ On OpenWrt 25.12 use this form, **not** `multicast_to_unicast` or `multicast_to_
 - The stick also went silent after joining the **main** router, so it seems to struggle after any reconnect. Room 3 is not the only cause.
 
 **To undo this setting:** `uci del_list wireless.<section>.hostapd_bss_options='multicast_to_unicast=1'` for each section, then `uci commit wireless && wifi reload`.
+
+## Moving devices to `emilyn-iot` (started 14:00)
+
+| Device | Status at 14:13 |
+|---|---|
+| Water pump plug (.69) | ✅ moved, live readings in Home Assistant |
+| Washing machine plug (.71) | ✅ moved, readings came back after the move |
+| Freezer plug (.68) | to do. Running (62 W in eWeLink), but Home Assistant's reading is stuck since 13:36 |
+| Living room outlet (.65) | to do. Reading stuck since 13:36 |
+| Refrigerator, garage/CCTV plug, house meter, front house light, laundry | to do |
+| Internet outlet | to do, last |
+
+After the 13:36 Wi-Fi restart, some plugs left the main router, and Home Assistant stopped getting their readings. The washing machine plug recovered once it joined `emilyn-iot`.
+
+**How:** phone on `emilyn-iot` → eWeLink → device → ⋯ → WiFi Settings → enter the password → Save. Never tap *Delete device*.
 
 ## What changed
 

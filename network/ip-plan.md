@@ -32,13 +32,13 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
 | 192.168.88.62 | 24:D7:EB:0C:19:B8 | espressif | IoT |
 | 192.168.88.63 | 08:F9:E0:74:2B:E9 | ESP742BE9 | IoT |
 | 192.168.88.64 | 08:F9:E0:74:19:42 | ESP741942 | IoT |
-| 192.168.88.65 | 7C:B9:4C:B7:9F:41 | BouffalolabBL602-b79f41 | IoT |
+| 192.168.88.65 | 7C:B9:4C:B7:9F:41 | BouffalolabBL602-b79f41 | Sonoff S40, living room outlet |
 | 192.168.88.66 | E8:DB:84:9F:39:3A | ESP9F393A | IoT |
 | 192.168.88.67 | 08:F9:E0:76:B3:22 | ESP76B322 | IoT |
 | 192.168.88.68 | 08:F9:E0:73:80:B7 | ESP7380B7 | IoT |
 | 192.168.88.69 | 08:F9:E0:76:AE:18 | water-pump-plug | Sonoff S31 |
 | 192.168.88.70 | AC:15:18:E9:06:B4 | house-meter | Sonoff POW CT |
-| 192.168.88.71 | 24:94:94:92:84:59 | sonoff-s40-b | Sonoff S40: washing machine or living room outlet (.65 is the other one) |
+| 192.168.88.71 | 24:94:94:92:84:59 | sonoff-s40-b | Sonoff S40, washing machine |
 | 192.168.88.72 | 3C:61:05:81:69:8B | laundry-rear | Sonoff BASIC R3, Laundry Rear house |
 | 192.168.88.73 | 20:F1:B2:50:6F:DC | lwip0 | Solar battery "SmartLi 2" (320 Ah, Tuya Wi-Fi) |
 | 192.168.88.74 | 30:48:7D:7E:86:96 | tuya-unnamed | Solar battery "SmartLi" (320 Ah, Tuya Wi-Fi) |
