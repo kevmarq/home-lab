@@ -59,7 +59,7 @@ The clamped yellow cable carries **PALECO** power. The two black-taped joints ar
 **The PALECO side**, confirmed by a [switch-off test on 2026-12-30](../changelog/2026-12-30-paleco-input-test.md). It shows power bought from PALECO, not what the house uses.
 
 - Its **voltage** reading follows the house supply, so it does not show a brownout.
-- Not tested: what it shows when the transfer switch moves the house off the inverter.
+- The clamp is on the PALECO wire before the solar box, so it should also see PALECO power when the transfer switch bypasses the inverter. **Not tested yet.** Idea for the bypass alert: POWCT power is high while the inverter's grid input is near zero.
 
 ## Solar panel box
 
@@ -78,7 +78,7 @@ Seen in photos on 2026-12-30:
 
 ## Likely wire route between the two boxes
 
-Worked out from photos on 2026-12-30. **The pipe route is confirmed. ❓ Which wire does what is not: an electrician must trace it.**
+Worked out from photos on 2026-12-30. **Confirmed: the pipe route, and PALECO → taped joints → solar box. ❓ The rest is not: an electrician must trace it.**
 
 ```mermaid
 flowchart LR
@@ -92,7 +92,7 @@ flowchart LR
 
 - ✅ The **orange pipe** runs from the **house panel to the solar box** (confirmed by Kevin, 2026-12-30). It drops through the **white duct** behind the inverter.
 - Thick **white wires** appear in both boxes, which fits this route.
-- If this is right, the taped joints come **before** the Paleco / Grid breaker, so **turning that breaker OFF does not make them safe**.
+- ✅ The **black-taped joints** connect the PALECO wires to the wires in the orange pipe going to the solar box (confirmed by Kevin, 2026-12-30). They come **before** the Paleco / Grid breaker, so **turning that breaker OFF does not make them safe**.
 - **Black cables** leave the top of the duct toward the outside. What they are is not known ❓
 - No breaker or switch near the PALECO meter has been found yet.
 
