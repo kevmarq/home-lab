@@ -80,4 +80,4 @@ flowchart LR
 - New page address: <https://192.168.88.230:8006>
 - Old files are kept on the laptop in `/root/ip-change`.
 - Not checked yet: a restart of the laptop.
-- [ ] Update the two reservations on the router: [router-reservations-249.sh](../network/router-reservations-249.sh)
+- [x] Reservations updated on the router at 22:43 with [router-reservations-249.sh](../network/router-reservations-249.sh): `pve` → .230, `fiberhome-box` → .249. Old list kept on the router as `/root/dhcp.before-230`.

@@ -45,7 +45,8 @@
 - [ ] Set the update source to **No-Subscription** (unless a subscription is bought), then install updates.
 - [ ] **Fix the laptop's network link** (drops when the lid moves): move it from router port lan1 to lan2, then try another cable. Retest by closing the lid.
 - [x] **Address clash on .249:** solved 2026-12-30 by moving the laptop server to **.230**. The access point keeps .249. See [changelog](changelog/2026-12-30-duplicate-address-249.md).
-- [ ] Update the two router reservations to match: run [router-reservations-249.sh](network/router-reservations-249.sh) on the router.
+- [x] Update the two router reservations to match — done 2026-12-30, 22:43.
+- [ ] After the next restart of the laptop server, check that it comes back on .230.
 - [ ] **Set up Proxmox backups:** none are scheduled.
 - [x] Reserve .249 for `pve` on the router — done 2026-12-28.
 
