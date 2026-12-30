@@ -1,0 +1,10 @@
+# 2026-12-30 — Main electrical panel recorded from photos
+
+> ### 💬 In plain words
+> We took photos of the breaker box and wrote down what is inside. **Nothing was changed.** Some wire joints should be checked by an electrician.
+
+- New page: [electrical/](../electrical/README.md) with a breaker map, safety notes and an electrician checklist.
+- Main breaker: Koten PW-100SP, 100 A. Branches: 13 Koten 2-pole bolt-on breakers.
+- The POWCT clamp goes around **one** cable only, which is correct. Whether that cable is on the PALECO or inverter side is still unknown.
+
+**To check, most important first:** two black-taped joints on the thick cables, a green wire used on breaker R1, the main terminals and their leaning divider, and the loose POWCT.

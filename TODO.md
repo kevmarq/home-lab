@@ -9,6 +9,12 @@
 - [ ] **UPS** for PoE switch + NVR + router (~600 VA). Fixes simultaneous wired-camera drops during brownouts.
 - [ ] Later: wire the Tapo cameras or add an AP near them (cam5 is at −74 dBm).
 
+## Electrical panel
+
+- [ ] **Electrician: inspect the two black-taped joints**, then the rest of the [checklist](electrical/README.md#electrician-checklist).
+- [ ] Find out which side the POWCT measures ([test in Home Assistant](electrical/README.md#which-side-is-the-powct-measuring)).
+- [ ] Record what each breaker supplies.
+
 ## Network
 
 - [ ] When `ap-rm1-2f` (.251) is back online: 2.4 GHz → **ch 11, 20 MHz**; 5 GHz → **149**; SSID/password same as others.

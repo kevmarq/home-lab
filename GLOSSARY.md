@@ -6,6 +6,7 @@ Simple meanings of the words used in these pages, in alphabetical order.
 |---|---|
 | **Access point (AP)** | A box that gives out Wi-Fi in another part of the house. Ours are in 2nd floor Room 1 and Room 3. Like a second (and third) Wi-Fi "speaker" for the same "music". |
 | **Battery (solar battery)** | A large battery that stores extra solar power for the night. |
+| **Breaker (circuit breaker)** | A safety switch that turns off part of the house if there is an electrical problem. |
 | **Brownout** | When PALECO power goes off. Our house keeps running on the battery. |
 | **CCTV** | The security camera system. |
 | **Channel (Wi-Fi channel)** | Like a lane on a road. Each Wi-Fi box uses its own lane so they don't get in each other's way. |

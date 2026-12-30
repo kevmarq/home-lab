@@ -227,6 +227,7 @@ These keep the whole house running. **Never unplug, move, or press buttons on th
 |---|---|
 | 🔲 **Inverter** and the **small black stick** plugged into it | Runs all the electricity in the house. The stick sends power readings to the phone app. |
 | 🔋 **Battery** | Stores power for the night. |
+| ⚡ **Inside of the breaker box** | Parts stay live even when the main breaker is off. Keep the cover on. See [the panel page](electrical/README.md). |
 | 📼 **CCTV recorder** and the **camera switch** | Unplugging stops all recording. |
 | 💻 **Laptop server** (lid closed) | It runs Home Assistant, which controls the smart switches and sends the alerts. It is on even though it looks off. Don't move it, unplug it, or pull its network cable. |
 | 📶 **Access points** in Room 1 and Room 3 | They give Wi-Fi to the 2nd floor. |

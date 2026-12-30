@@ -39,7 +39,7 @@
 
 | Device | Model |
 |---|---|
-| house meter | POWCT (CT clamp on the main breaker wire of the house panel) |
+| house meter | POWCT (CT clamp on one thick yellow cable in the [house panel](../electrical/README.md); PALECO or inverter side not yet confirmed) |
 | Submeter Controller / submeter-Relay-1 | SPM-Main / GD32-SM4 |
 | Refrigerator, refrigerator chest, internet outlet, water pump, Garage lights/CCTV/bodega/hallway, Stand fan | S31 (US) power-metering plugs |
 | electric fan 2 | S31 Lite |

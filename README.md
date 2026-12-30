@@ -13,6 +13,7 @@ Documentation for the home network, CCTV/NVR system, solar inverter, and Home As
 | Wi-Fi | SSID `emilyn` on router + 2 access points (2nd floor, rooms 1 and 3) |
 | CCTV | TP-Link **VIGI NVR1016H** (192.168.88.6) · 11 active cameras (6 PoE wired, 5 Tapo Wi-Fi) |
 | Solar | **SRNE HESP 12 kW** hybrid inverter · **Solarman LSW-5** Wi-Fi logger (192.168.88.250), zero-export |
+| Electrical panel | Koten 100 A main + 13 two-pole bolt-on breakers · [checks needed](electrical/README.md#electrician-checklist) |
 | Home Assistant | HA OS / Core 2026.12.3 on a virtual machine on the **laptop server** (192.168.88.245:8123) |
 | Laptop server | Acer TravelMate P214-52 running **Proxmox VE 9.3.1** (192.168.88.249:8006), lid closed |
 | Utility | PALECO (dynamic monthly rate, tracked in `input_number.paleco_residential_rate`) |
@@ -33,6 +34,7 @@ See the [word list (glossary)](GLOSSARY.md) for simple meanings of technical wor
 - [network/openwrt-upgrade-guide.md](network/openwrt-upgrade-guide.md) — router upgrade and recovery steps
 - [cctv/](cctv/README.md) — NVR, cameras, recording settings, known issues
 - [solar/](solar/inverter-logger.md) — SRNE inverter + Solarman LSW-5 logger settings
+- [electrical/](electrical/README.md) — main breaker panel: breaker map, safety, electrician checklist
 - [home-assistant/](home-assistant/README.md) — platform, integrations, devices, energy dashboard, automations
 - [proxmox/](proxmox/README.md) — laptop server: settings, care, troubleshooting
 - [changelog/](changelog/) — dated records of changes made
