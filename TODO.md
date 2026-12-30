@@ -16,6 +16,7 @@
 - [ ] Take a new router backup that includes the internet use program (LuCI → System → Backup).
 - [ ] Optional: per-device internet use. Needs flow offloading turned off and more router memory.
 - [ ] Listening test for AirConnect after the buffer change. If the Nest Mini keeps disappearing from AirPlay, check which access point it uses. See [changelog](changelog/2026-12-30-airconnect-dropouts.md).
+- [ ] Keep smart devices off the room 3 access point: move the inverter stick to `emilyn-iot`, or rename the upstairs Wi-Fi. See [changelog](changelog/2026-12-30-iot-wifi-and-inverter-logger.md).
 - [ ] Watch the Wi-Fi for a day after the upgrade (until 2026-12-30 evening).
 - [ ] Copy the router backups from the laptop to a second safe place (they contain the Wi-Fi password: never this repo).
 - [ ] Check that the smart devices moved to their new fixed addresses (`.70`–`.77`).
