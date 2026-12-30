@@ -50,6 +50,8 @@ pct exec 108 -- runuser -l kevin -c 'claude auth login'
 pct exec 108 -- runuser -l kevin -c 'cd ~/homelab && LANG=C.UTF-8 tmux -u new -A -s portal "while :; do claude remote-control --name homelab; sleep 10; done"'
 ```
 
+Shortcut that also starts the smart device check: [portal-start.sh](portal-start.sh).
+
 It does not start by itself after a restart: run the last line again.
 
 ## Install as a VM (not used)
