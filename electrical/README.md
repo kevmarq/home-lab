@@ -37,22 +37,38 @@ Positions count from the top. Ask Kevin before relying on this: what each breake
 | **L3** | ❓ | Red | ON | | **R3** | ❓ | Red | ON |
 | **L4** | ❓ | Blue | ON | | **R4** | ❓ | None seen | Looks OFF |
 | **L5** | ❓ | None seen | ON | | **R5** | ❓ | None seen | OFF |
-| **L6** | ❓ | Black | ON | | **R6** | 40 A ❓ | Black | ON |
-| **L7** | ❓ | Black | ON | | — | — | Empty slot | — |
+| **L6** | 40 A | Black, **2F room** | ON | | **R6** | 40 A | Black, **2F room** | ON |
+| **L7** | 40 A | Black, **2F room** | ON | | — | — | Empty slot | — |
 
-**2nd floor rooms:** Kevin says the three rooms are on **40 A** breakers. These are probably **L6, L7 and R6**, the three with thick black wires ❓ Confirm by switching off one at a time.
+**2nd floor rooms:** the three rooms are on **L6, L7 and R6**, 40 A each, and **each room has its own small breaker box** (confirmed by Kevin, 2026-12-30). Which breaker feeds which room is not recorded yet.
 
-### Planned: smart control for the three rooms
+### Planned: smart metering and control for the three rooms
 
-Not bought or installed yet. Smart switches go **after** the existing breakers, in a small DIN-rail box. They do not replace them.
+Not bought or installed yet. **Measure the whole room at the house panel; switch single appliances in the room's own box.**
 
 ```mermaid
 flowchart LR
-    K["Koten 40 A<br/>(house panel)"] --> B["Smaller breaker<br/>matched to switch and wire"] --> S["Sonoff smart switch"] --> R["🛏️ Room"]
+    K["40 A breaker<br/>L6, L7 or R6"] --> C["📟 Clamp meter<br/>measures only"] --> B["Room breaker box"]
+    B --> W["Breaker with<br/>shock protection"] --> S["Smart switch"] --> H["🚿 Water heater"]
+    B --> A["❄️ 1 hp aircon"]
+    B --> O["💡 Lights, outlets,<br/>rice cooker"]
 ```
 
-- The Sonoff options considered are rated 20 A or 32 A, so **none may sit directly behind a 40 A breaker**.
-- First: electrician checks wire sizes, what each room uses, and whether 230 V is line-to-neutral or line-to-line.
+Rough load of one room. **Estimates, check the labels:**
+
+| Item | Watts | Amps at 230 V |
+|---|---|---|
+| Water heater (typical shower type) | 3,500 | 15 |
+| Aircon, 1 hp, running | 900 | 4 |
+| Rice cooker | 700 | 3 |
+| Lights and small devices | 500 | 2 |
+| **All at once** | **5,600** | **24** |
+
+- **All three water heaters at once would be about 10,500 W**, close to the inverter's 12,000 W before anything else is on. Avoid using them together.
+- The Sonoff switches considered are 20 A or 32 A: never directly behind a 40 A breaker.
+- [ ] Water heaters: electrician confirms proper **grounding** and **30 mA shock protection**. Do this first.
+- [ ] Record each heater's watts, the breakers in each room box, and free space.
+- [ ] Check whether 230 V is line-to-neutral or line-to-line.
 
 ## What feeds what
 

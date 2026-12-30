@@ -13,8 +13,9 @@
 
 - [ ] **Electrician: inspect the two black-taped joints** (PALECO supply wires to the grid post; power must be cut on the PALECO side first), then the rest of the [checklist](electrical/README.md#electrician-checklist).
 - [x] POWCT measures the **PALECO side** — [tested 2026-12-30](changelog/2026-12-30-paleco-input-test.md).
-- [ ] Record what each breaker supplies (2nd floor rooms: 40 A, probably L6, L7, R6).
-- [ ] 2nd floor rooms: check wire sizes on the 40 A circuits **before** buying smart switches. See [plan](electrical/README.md#planned-smart-control-for-the-three-rooms).
+- [ ] Record what each breaker supplies (2nd floor rooms are L6, L7, R6; still to match each to its room).
+- [ ] **2nd floor water heaters: check grounding and 30 mA shock protection.**
+- [ ] 2nd floor rooms: photo of each room box and heater label before buying smart devices. See [plan](electrical/README.md#planned-smart-metering-and-control-for-the-three-rooms).
 
 ## Network
 
