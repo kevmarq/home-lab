@@ -1,7 +1,7 @@
 # 2026-12-30 — Two devices are using the laptop server's address
 
 > ### 💬 In plain words
-> The laptop server's "house number" on our network is `.249`. **Another box is using the same number.** That is why its page sometimes refuses to open. Home Assistant and the booking site have their own numbers and were not affected. Nothing has been changed yet.
+> The laptop server's "house number" on our network is `.249`. **Another box is using the same number.** That is why its page sometimes refuses to open. The other box is one of our own Wi-Fi boxes upstairs. Home Assistant and the booking site have their own numbers and were not affected. The Wi-Fi box still has to be moved to its new number.
 
 ```mermaid
 flowchart LR
@@ -37,8 +37,34 @@ The unknown box probably has .249 typed into its own settings, so the router can
 - **No backup jobs.** Package updates fail because only the paid repository is set.
 - One Python process in a container was stopped at 11:23 for using too much memory. Which container is not confirmed.
 
-## Fix (not done yet)
+## The other device: an access point of ours
 
-1. Find the Fiberhome box: look for the MAC on its label, or unplug the suspect and scan again.
-2. Change its own LAN address to a free one, for example `.248`.
-3. Reserve the new address in the router and add it to the IP plan.
+A Wi-Fi scan from the main router found the same MAC giving out our own Wi-Fi:
+
+| Wi-Fi name | Band | Channel | MAC | Signal at the main router |
+|---|---|---|---|---|
+| `emilyn` | 2.4 GHz | 11 | 84:06:FA:DD:3B:A0 | -58 dBm |
+| `emilyn` | 5 GHz | 132 | 84:06:FA:DD:3B:A8 | -71 dBm |
+| `emilyn` (room 3, .252) | 2.4 GHz | 1 | 6C:A4:D1:DE:EE:80 | -83 dBm |
+
+It is almost certainly the **2nd floor Room 1 access point**: it is the only other access point, and channel 11 is what we planned for Room 1. Our notes listed that one as offline with a different MAC (FC:3F:FC:78:0D:37). Check the label to be sure.
+
+**Do not leave it unplugged:** it gives Wi-Fi to part of the 2nd floor.
+
+## Fix
+
+- [x] `.249` is reserved for the laptop server (since 28 Dec, confirmed).
+- [x] `.248` reserved on the main router for 84:06:FA:DD:3B:A0 as `fiberhome-box`.
+- [ ] **Change the address on the access point itself** to `192.168.88.248`, mask `255.255.255.0`, its DHCP server off. The router has never given it an address, so the reservation alone does not move it. Checked at 17:31: **it still uses .249**.
+- [ ] Scan again to confirm only the laptop answers at .249.
+
+```sh
+# What was added on the router
+uci add dhcp host
+uci set dhcp.@host[-1].name='fiberhome-box'
+uci add_list dhcp.@host[-1].mac='84:06:FA:DD:3B:A0'
+uci set dhcp.@host[-1].ip='192.168.88.248'
+uci commit dhcp && service dnsmasq restart
+```
+
+**Undo:** router page → Network → DHCP → `fiberhome-box` → Delete → Save & Apply.
