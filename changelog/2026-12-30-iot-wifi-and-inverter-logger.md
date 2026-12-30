@@ -71,6 +71,7 @@ On OpenWrt 25.12 use this form, **not** `multicast_to_unicast` or `multicast_to_
 | Device | Status at 14:23 |
 |---|---|
 | Water pump, washing machine, freezer, living room outlet, refrigerator, garage/CCTV plug, house meter, internet outlet | ✅ on `emilyn-iot` |
+| Inverter logger (.250) | ✅ on `emilyn-iot` since about 14:49, moved by Kevin. Signal -60 dBm |
 | Front house light (.61), laundry (.72) | stay on `emilyn`: still there, and some eWeLink devices have no *WiFi Settings* option |
 | Camera 7, "living room 360" (.37, Tapo C210, firmware 1.5.4) | stays on `emilyn`: no *Switch Wi-Fi* option in the Tapo app. Update 1.5.5 is available, not installed |
 | Camera 1, "masters-bedroom" (.31, Tapo C100, firmware 1.3.17) | stays on `emilyn`: no *Switch Wi-Fi* option |
