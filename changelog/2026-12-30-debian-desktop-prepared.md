@@ -29,9 +29,4 @@ saved. The `login` keyring was created during that first login but was not
 loaded. After `pct reboot 108` and a new login it loaded unlocked and the
 warning was gone. No setting was changed.
 
-## Laptop server moving from .249 to .230: prepared, not yet applied
-
-Instead of a spare second address, the laptop will use only `192.168.88.230`.
-The access point can then keep `.249`. `proxmox/change-address.sh` previews,
-asks, applies, and undoes itself after 3 minutes unless told to keep.
-Rehearsed on a practice network: keep, undo, and refuse all worked.
+The laptop server then moved to `192.168.88.230` for good: see [address clash](2026-12-30-duplicate-address-249.md).

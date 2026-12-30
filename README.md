@@ -15,7 +15,7 @@ Documentation for the home network, CCTV/NVR system, solar inverter, and Home As
 | Solar | **SRNE HESP 12 kW** hybrid inverter · **Solarman LSW-5** Wi-Fi logger (192.168.88.250), zero-export |
 | Electrical panel | Koten 100 A main + 13 two-pole bolt-on breakers · [checks needed](electrical/README.md#electrician-checklist) |
 | Home Assistant | HA OS / Core 2026.12.3 on a virtual machine on the **laptop server** (192.168.88.245:8123) |
-| Laptop server | Acer TravelMate P214-52 running **Proxmox VE 9.3.1** (192.168.88.249:8006), lid closed |
+| Laptop server | Acer TravelMate P214-52 running **Proxmox VE 9.3.1** (192.168.88.230:8006), lid closed |
 | Utility | PALECO (dynamic monthly rate, tracked in `input_number.paleco_residential_rate`) |
 
 ## 👪 For everyone at home

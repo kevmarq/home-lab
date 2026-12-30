@@ -52,7 +52,7 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
 | 192.168.88.84 | 3C:61:05:81:6E:F3 | parking-light | Offline 2026-12-29 |
 | 192.168.88.85 | 9C:9C:1F:89:43:50 | outside-light | Offline 2026-12-29 |
 | 192.168.88.86 | 9C:9C:1F:89:45:30 | living-room-light | Offline 2026-12-29 |
-| 192.168.88.230 | C0:18:50:5E:F4:E6 | pve | Laptop server. **Moving here from .249** with [change-address.sh](../proxmox/change-address.sh), to end the clash with the access point. **Don't give .230 to anything else** |
+| 192.168.88.230 | C0:18:50:5E:F4:E6 | pve | Acer laptop running Proxmox VE (port 8006). Address set on the laptop itself. Moved here from .249 on 2026-12-30 ([why](../changelog/2026-12-30-duplicate-address-249.md)) |
 | 192.168.88.231 | BC:24:11:C4:28:9E | downtify | Container 101 |
 | 192.168.88.232 | BC:24:11:1F:FC:70 | isponsorblocktv | Container 103 |
 | 192.168.88.233 | BC:24:11:A6:41:5C | airconnect | Container 104 |
@@ -62,8 +62,8 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
 | 192.168.88.245 | 02:3F:72:7B:91:8B (VM)<br/>B8:27:EB:EF:3E:6E (old Pi) | hass-old | Home Assistant (port 8123), virtual machine on the laptop server. The old Pi shares this entry as a spare: **never run both at once** |
 | 192.168.88.246 | F8:2A:53:83:34:12 | airconmasterbedroom | Midea AC |
 | 192.168.88.247 | F4:28:9D:7D:21:6B | home-miniPC | |
-| 192.168.88.248 | 84:06:FA:DD:3B:A0 | fiberhome-box | Access point, almost certainly 2F room 1. Reserved 2026-12-30, **but the box itself still uses .249** until its own setting is changed |
-| 192.168.88.249 | C0:18:50:5E:F4:E6 | pve | Acer laptop running Proxmox VE (port 8006). Address set on the laptop and reserved on the router (2026-12-28). ⚠️ **Also used by the access point reserved as .248** ([2026-12-30](../changelog/2026-12-30-duplicate-address-249.md)) |
+| 192.168.88.248 | 84:06:FA:DD:3B:A0 | fiberhome-box | Old reservation, not used by the box. Moves to .249 when [router-reservations-249.sh](router-reservations-249.sh) is run |
+| 192.168.88.249 | 84:06:FA:DD:3B:A0 | fiberhome-box | Access point, almost certainly 2F room 1. Address set on the box itself. The router still reserves .249 for `pve` until the script above is run |
 | 192.168.88.250 | 74:E9:D8:E0:AE:80 | solar-inverter | Solarman LSW-5 logger (local port 8899) |
 | 192.168.88.251 | FC:3F:FC:78:0D:37 | ap-rm1-2f | Access point, 2F room 1 |
 | 192.168.88.252 | 6C:A4:D1:DE:EE:80 | ap-rm3-2f | PLDT Fiberhome HG6245D as AP, 2F room 3 |

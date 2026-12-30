@@ -9,7 +9,7 @@
 
 ```mermaid
 flowchart LR
-    R["📶 Main router<br/>192.168.88.1"] -- "cable" --> L["💻 Acer laptop<br/>lid closed, always on<br/>192.168.88.249"]
+    R["📶 Main router<br/>192.168.88.1"] -- "cable" --> L["💻 Acer laptop<br/>lid closed, always on<br/>192.168.88.230"]
     L --> V["🏡 Home Assistant<br/>virtual machine 100<br/>192.168.88.245"]
     L --> T["🛏️ Transient booking site<br/>container 107<br/>192.168.88.240"]
     K["🧑‍💻 Kevin's computer"] -. "web page, port 8006" .-> L
@@ -25,8 +25,8 @@ flowchart LR
 | BIOS | InsydeH2O V1.33 |
 | Software | Proxmox VE 9.3.1, kernel 7.0.14-30-pve |
 | Host name | `pve` (not the office server `pve-oda`) |
-| Address | 192.168.88.249 on `vmbr0`, wired to router port lan1; set on the laptop itself |
-| Web page | <https://192.168.88.249:8006> (login `root@pam`; password in the password manager) |
+| Address | 192.168.88.230 on `vmbr0`, wired to router port lan1; set on the laptop itself |
+| Web page | <https://192.168.88.230:8006> (login `root@pam`; password in the password manager) |
 | DNS | `192.168.88.1`, then `1.1.1.1` |
 | Time zone | Asia/Manila |
 | Virtual machines | 100 `homeassistant`, 4 GB memory, 32 GB disk, 192.168.88.245 |

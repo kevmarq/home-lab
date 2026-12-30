@@ -32,9 +32,9 @@ To save memory: log out from the desktop menu, or run `pct stop 108` (and `pct s
 The container above is what is installed. Do not run this as well.
 
 ```sh
-scp proxmox/debian-desktop/install.sh root@192.168.88.249:/root/desktop-install.sh
-ssh -t root@192.168.88.249 'bash /root/desktop-install.sh'          # preview
-ssh -t root@192.168.88.249 'bash /root/desktop-install.sh --apply'  # build
+scp proxmox/debian-desktop/install.sh root@192.168.88.230:/root/desktop-install.sh
+ssh -t root@192.168.88.230 'bash /root/desktop-install.sh'          # preview
+ssh -t root@192.168.88.230 'bash /root/desktop-install.sh --apply'  # build
 ```
 
 ## Connect

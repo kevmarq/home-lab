@@ -45,9 +45,9 @@ pct exec 106 -- journalctl -u paleco-rate -n 20 --no-pager -o cat # what it did
 Add the [automation](automation.yaml) to Home Assistant first if it is missing. Then, on a computer with SSH to the laptop server:
 
 ```sh
-scp -r proxmox/paleco-rate root@192.168.88.249:/root/
-ssh -t root@192.168.88.249 'cd /root/paleco-rate && bash install.sh'           # preview
-ssh -t root@192.168.88.249 'cd /root/paleco-rate && bash install.sh --apply'   # build
+scp -r proxmox/paleco-rate root@192.168.88.230:/root/
+ssh -t root@192.168.88.230 'cd /root/paleco-rate && bash install.sh'           # preview
+ssh -t root@192.168.88.230 'cd /root/paleco-rate && bash install.sh --apply'   # build
 ```
 
 It stops without changing anything if number 106 is already used.
@@ -56,8 +56,8 @@ It stops without changing anything if number 106 is already used.
 
 ```sh
 # in the home-lab folder, on a computer with SSH to the laptop server
-scp proxmox/paleco-rate/paleco_rate.py root@192.168.88.249:/tmp/
-ssh root@192.168.88.249 'pct push 106 /tmp/paleco_rate.py /usr/local/bin/paleco_rate.py --perms 755'
+scp proxmox/paleco-rate/paleco_rate.py root@192.168.88.230:/tmp/
+ssh root@192.168.88.230 'pct push 106 /tmp/paleco_rate.py /usr/local/bin/paleco_rate.py --perms 755'
 ```
 
 ## Turning it off

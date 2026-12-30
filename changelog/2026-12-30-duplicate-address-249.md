@@ -1,7 +1,7 @@
 # 2026-12-30 — Two devices are using the laptop server's address
 
 > ### 💬 In plain words
-> The laptop server's "house number" on our network is `.249`. **Another box is using the same number.** That is why its page sometimes refuses to open. The other box is one of our own Wi-Fi boxes upstairs. Home Assistant and the booking site have their own numbers and were not affected. The Wi-Fi box still has to be moved to its new number.
+> The laptop server's "house number" on our network is `.249`. **Another box is using the same number.** That is why its page sometimes refuses to open. The other box is one of our own Wi-Fi boxes upstairs. Home Assistant and the booking site have their own numbers and were not affected. **Solved at 22:42 the same day:** the laptop server now uses `.230`, and the Wi-Fi box keeps `.249`.
 
 ```mermaid
 flowchart LR
@@ -55,8 +55,7 @@ It is almost certainly the **2nd floor Room 1 access point**: it is the only oth
 
 - [x] `.249` is reserved for the laptop server (since 28 Dec, confirmed).
 - [x] `.248` reserved on the main router for 84:06:FA:DD:3B:A0 as `fiberhome-box`.
-- [ ] **Change the address on the access point itself** to `192.168.88.248`, mask `255.255.255.0`, its DHCP server off. The router has never given it an address, so the reservation alone does not move it. Checked at 17:31: **it still uses .249**.
-- [ ] Scan again to confirm only the laptop answers at .249.
+- [x] ~~Move the access point to .248~~ Not needed any more, see below.
 
 ```sh
 # What was added on the router
@@ -68,3 +67,17 @@ uci commit dhcp && service dnsmasq restart
 ```
 
 **Undo:** router page → Network → DHCP → `fiberhome-box` → Delete → Save & Apply.
+
+## Solved, 22:42: the laptop server moved to .230
+
+```mermaid
+flowchart LR
+    A[".249"] --> W["📶 Room 1 Wi-Fi box"]
+    B[".230"] --> L["💻 Laptop server"]
+```
+
+- Changed with [change-address.sh](../proxmox/change-address.sh) (`/etc/network/interfaces` and `/etc/hosts`). Router and internet checks passed.
+- New page address: <https://192.168.88.230:8006>
+- Old files are kept on the laptop in `/root/ip-change`.
+- Not checked yet: a restart of the laptop.
+- [ ] Update the two reservations on the router: [router-reservations-249.sh](../network/router-reservations-249.sh)
