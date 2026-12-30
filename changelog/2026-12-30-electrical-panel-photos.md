@@ -5,6 +5,6 @@
 
 - New page: [electrical/](../electrical/README.md) with a breaker map, safety notes and an electrician checklist.
 - Main breaker: Koten PW-100SP, 100 A. Branches: 13 Koten 2-pole bolt-on breakers.
-- The POWCT clamp goes around **one** cable only, which is correct. Whether that cable is on the PALECO or inverter side is still unknown.
+- The POWCT clamp goes around **one** cable only, which is correct. It is on the PALECO side ([tested later that day](2026-12-30-paleco-input-test.md)).
 
 **To check, most important first:** two black-taped joints on the thick cables, a green wire used on breaker R1, the main terminals and their leaning divider, and the loose POWCT.

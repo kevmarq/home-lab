@@ -12,7 +12,7 @@
 ## Electrical panel
 
 - [ ] **Electrician: inspect the two black-taped joints**, then the rest of the [checklist](electrical/README.md#electrician-checklist).
-- [ ] Find out which side the POWCT measures ([test in Home Assistant](electrical/README.md#which-side-is-the-powct-measuring)).
+- [x] POWCT measures the **PALECO side** — [tested 2026-12-30](changelog/2026-12-30-paleco-input-test.md).
 - [ ] Record what each breaker supplies.
 
 ## Network

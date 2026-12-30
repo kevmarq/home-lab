@@ -5,7 +5,7 @@
 >
 > **Keep the inside cover on. Never put your hand or any object inside.** Some parts stay live **even when the big 100 A breaker is OFF**.
 
-This page was written from photos taken on 2026-12-30. Nothing was opened, tested or measured. Items marked ❓ still need checking.
+This page was written from photos taken on 2026-12-30. Wiring was not opened or tested; the only test was the Paleco Input switch-off below. Items marked ❓ still need checking.
 
 ## Safety first
 
@@ -51,23 +51,29 @@ flowchart TB
     CT["📟 POWCT clamp"] -. "around one cable" .-> Y
 ```
 
-Not yet known: which cables carry **PALECO** power and which carry the **inverter output**.
+The clamped yellow cable carries **PALECO** power. The other cables still need tracing.
 
 ## Which side is the POWCT measuring?
 
-This can be checked in Home Assistant, **without opening the panel**. Compare the POWCT power with the inverter's grid and load readings at the same moment.
+**The PALECO side**, confirmed by a [switch-off test on 2026-12-30](../changelog/2026-12-30-paleco-input-test.md). It shows power bought from PALECO, not what the house uses.
 
-```mermaid
-flowchart TD
-    A["Use plenty of power (aircon on)<br/>while solar or battery supplies the house"] --> B{"POWCT reading?"}
-    B -- "Near zero" --> C["PALECO side<br/>✅ measures grid use"]
-    B -- "About the same as house load" --> D["Inverter output side<br/>⚠️ measures the house, not PALECO"]
-    B -- "Something else" --> X["Write down the readings<br/>and trace the cable"]
-    C --> E["Check again while the inverter uses PALECO:<br/>POWCT should roughly match grid input"]
-```
+- Its **voltage** reading follows the house supply, so it does not show a brownout.
+- Not tested: what it shows when the transfer switch moves the house off the inverter.
 
-- Inverter load: `sensor.srne_hesp_12kw_inverter_load_l3_power`
-- The Energy dashboard takes grid import from the inverter, not the POWCT, so this test does not change it.
+## Solar panel box
+
+Seen in photos on 2026-12-30:
+
+| Device | Label | Details |
+|---|---|---|
+| FEEO FE-125 breaker, D100 | **Paleco / Grid** | ON |
+| FEEO FE-125 breaker, D100 | **Paleco Input** | PALECO to the inverter. ON |
+| FEEO FE-125 breaker, D100 | **Solar Output** | ON |
+| FEEO green DC breakers (2) | **Solar Panel** | Roof panels |
+| FEEO surge protectors | FSP-A40 (AC), FSP-D40 (solar) | Those readable show green windows |
+| FANHEY FHM1-125/2P transfer switch (ATS), 125 A | Left side (N) = **Solar** | Right side (R) = presumably PALECO ❓ |
+
+**ATS lights:** *Un* = solar side has power, *Non* = house is on solar, *Ur* = other side has power, *Ron* = house is on the other side. In the photos: Un, Non and Ur lit; Ron off, so the house was on **solar**.
 
 ## Electrician checklist
 
@@ -80,6 +86,7 @@ flowchart TD
 - [ ] Trace and label the yellow and white cables ("PALECO in", "Inverter out").
 - [ ] Confirm L5, R4 and R5 are spares.
 - [ ] Record the rating and circuit of every breaker, and check each rating against its wire size.
+- [ ] Solar panel box: check bare copper and doubled-up wires at the Paleco / Grid and Paleco Input terminals, and the taped wire at Solar Output.
 - [ ] Secure the loose POWCT away from live parts.
 - [ ] Clean out dust and cover any open slot in the inside cover.
 - [ ] Ask about ground-fault protection for wet areas and outlets.
