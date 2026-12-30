@@ -16,7 +16,7 @@
 - [ ] Take a new router backup that includes the internet use program (LuCI → System → Backup).
 - [ ] Optional: per-device internet use. Needs flow offloading turned off and more router memory.
 - [ ] Listening test for AirConnect after the buffer change. If the Nest Mini keeps disappearing from AirPlay, check which access point it uses. See [changelog](changelog/2026-12-30-airconnect-dropouts.md).
-- [ ] **Main router 2.4 GHz loses broadcasts (ARP).** Fix this before moving devices or renaming the upstairs Wi-Fi. See [changelog](changelog/2026-12-30-iot-wifi-and-inverter-logger.md).
+- [ ] **Repeat the broadcast test on 31 Dec** (fix applied 30 Dec 13:36). If it fails again, go back to OpenWrt 24.10.4. See [changelog](changelog/2026-12-30-iot-wifi-and-inverter-logger.md).
 - [ ] Watch the Wi-Fi for a day after the upgrade (until 2026-12-30 evening).
 - [ ] Copy the router backups from the laptop to a second safe place (they contain the Wi-Fi password: never this repo).
 - [ ] Check that the smart devices moved to their new fixed addresses (`.70`–`.77`).

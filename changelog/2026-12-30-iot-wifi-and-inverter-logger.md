@@ -10,7 +10,7 @@ flowchart LR
     P -- "emilyn" --> A["Room 3 / room 1"]
 ```
 
-**Status: cause under review. `emilyn-iot` exists, but no device uses it. Upstairs Wi-Fi was not renamed.**
+**Status: broadcast fix applied 13:36, being watched until 31 Dec. `emilyn-iot` exists, but no device uses it. Upstairs Wi-Fi was not renamed.**
 
 ## What happened
 
@@ -41,6 +41,30 @@ Test from the laptop server, 4 pings each:
 - The freezer plug already failed at 11:51, before `emilyn-iot` was added at 13:12. Whether adding it made things worse is not known.
 
 Room 3 may still play a part. Its own log was not checked. Earlier outages in Home Assistant: 20 Dec (65 min), 21 Dec (26 min), 23 Dec (9 min), 29 Dec (8 min, router upgrade).
+
+## Fix applied (13:36): send each broadcast to every device individually
+
+Added to `default_radio0`, `default_radio1` and `iot_radio0`:
+
+```sh
+for s in default_radio0 default_radio1 iot_radio0; do
+  uci add_list wireless.$s.hostapd_bss_options='multicast_to_unicast=1'
+done
+uci commit wireless && wifi reload
+```
+
+On OpenWrt 25.12 use this form, **not** `multicast_to_unicast` or `multicast_to_unicast_all`, which have side effects there: <https://forum.openwrt.org/t/multicast-to-unicast-with-multiple-bugs-and-proposed-fixes/255362>.
+
+| Test at 13:39, 17 devices | Result |
+|---|---|
+| Found by broadcast | 15 of 17 (the five that failed at 13:22 now answer) |
+| Bedroom aircon | was still reconnecting, back at 13:40 |
+| Inverter stick | joined 13:37, went silent at 13:37:58, rejoined by itself 13:44:48 |
+
+- The Wi-Fi restart alone may have cleared the fault. Repeat the test on 31 Dec to know if the setting keeps it fixed.
+- The stick also went silent after joining the **main** router, so it seems to struggle after any reconnect. Room 3 is not the only cause.
+
+**To undo this setting:** `uci del_list wireless.<section>.hostapd_bss_options='multicast_to_unicast=1'` for each section, then `uci commit wireless && wifi reload`.
 
 ## What changed
 
