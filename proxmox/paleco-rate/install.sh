@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 CTID="${CTID:-106}"
 STORAGE="${STORAGE:-local-lvm}"
-TEMPLATE="${TEMPLATE:-$(pveam list local | awk '/debian-13-standard/{print $1}' | sort -V | tail -1)}"
+TEMPLATE="${TEMPLATE:-$(pveam list local | awk '/debian-13-standard.*_amd64/{print $1}' | sort -V | tail -1)}"
 
 [ -n "$TEMPLATE" ] || { echo "No Debian 13 template. Run: pveam update; pveam available | grep debian-13"; exit 1; }
 if pct status "$CTID" >/dev/null 2>&1 || qm status "$CTID" >/dev/null 2>&1; then

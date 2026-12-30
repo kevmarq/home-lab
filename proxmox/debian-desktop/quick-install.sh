@@ -1,6 +1,11 @@
 (
 set -ex
 ID=108; IP=192.168.88.235
+if pct config $ID | grep "arch: arm64" && pct config $ID | grep "hostname: desktop"; then
+  pct stop $ID || true
+  pct destroy $ID --purge
+  pveam remove local:vztmpl/debian-13-standard_13.6-1_arm64.tar.zst || true
+fi
 if pct status $ID; then
   pct config $ID | grep "hostname: desktop"
   pct set $ID --memory 4096
@@ -8,7 +13,7 @@ if pct status $ID; then
 else
   if ping -c1 -W1 $IP; then echo "$IP is already in use"; exit 1; fi
   pveam update
-  T=$(pveam available --section system | awk '/debian-13-standard/{print $2}' | sort -V | tail -1)
+  T=$(pveam available --section system | awk '/debian-13-standard.*_amd64/{print $2}' | sort -V | tail -1)
   pveam download local $T
   pct create $ID local:vztmpl/$T --hostname desktop --cores 2 --memory 4096 --swap 512 --rootfs local-lvm:24 --unprivileged 1 --features nesting=1 --onboot 1 --nameserver 192.168.88.1 --net0 name=eth0,bridge=vmbr0,ip=$IP/24,gw=192.168.88.1
   pct start $ID
