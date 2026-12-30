@@ -76,6 +76,29 @@ Seen in photos on 2026-12-30:
 
 **ATS lights:** *Un* = solar side has power, *Non* = house is on solar, *Ur* = other side has power, *Ron* = house is on the other side. In the photos: Un, Non and Ur lit; Ron off, so the house was on **solar**.
 
+## How the transfer switch is wired (unofficial)
+
+> ### 💬 In plain words
+> The transfer switch chooses **one** power source for the house: the inverter, or PALECO as backup. When it changes over, expect the lights to go out for a few seconds.
+
+**Not the maker's diagram.** Drawn from photos, the breaker tests and similar switches. Do not wire from it.
+
+```mermaid
+flowchart TB
+    SO["Solar Output breaker<br/>(from inverter)"] --> N["N side, top terminals<br/>in use: Un, Non lit"]
+    PG["Paleco / Grid breaker"] -.-> R["R side, top terminals<br/>standby: Ur lit"]
+    N --> L["Bottom terminals, joined<br/>one shared load output"]
+    R -.-> L
+    L --> M["100 A main, house panel"]
+```
+
+- Model: FANHEY **FHM1-125/2P C2**, PC class, 125 A.
+- One [seller](https://nhuttran.vn/ats-1-phase-2p-220v-125a-chuyen-cham-fanhey-fhm1-1252p-4508.html) lists a changeover time of about 3 to 5 seconds. The CCTV recorder and router may restart without a UPS.
+- PC-class switches have no overload or short-circuit trip. The breakers ahead of it do that job.
+- The green 6-screw terminal on top has no wires. It may carry signals such as *Un*, *Ur* and *Non*. **Treat it as live 230 V** until the maker's diagram is found.
+- [ ] Find the maker's wiring diagram (leaflet, side label, installer or seller).
+- [ ] Look at the Auto / Manual slider and record its position. Do not move it.
+
 ## Likely wire route between the two boxes
 
 Worked out from photos on 2026-12-30. **Confirmed: the pipe route, and PALECO → taped joints → solar box. ❓ The rest is not: an electrician must trace it.**
