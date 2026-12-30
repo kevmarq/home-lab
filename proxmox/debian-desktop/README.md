@@ -16,7 +16,12 @@ flowchart LR
 | Remote access | xrdp, port 3389, home network only |
 | Login | `kevin`, password chosen during setup (never in this repo) |
 
-## Install
+## Quick install (container, lighter)
+
+Paste [quick-install.sh](quick-install.sh) into the `pve` shell. It makes **container 108** (16 GB disk) instead of a VM. Use this **or** the VM installer below, not both.
+Remove: `pct stop 108; pct destroy 108 --purge`
+
+## Install as a VM
 
 ```sh
 scp proxmox/debian-desktop/install.sh root@192.168.88.249:/root/desktop-install.sh
@@ -32,7 +37,7 @@ ssh -t root@192.168.88.249 'bash /root/desktop-install.sh --apply'  # build
 
 **Never open port 3389 on the router.** Use Tailscale away from home.
 
-## Remove
+## Remove the VM
 
 ```sh
 qm stop 108; qm destroy 108 --purge
