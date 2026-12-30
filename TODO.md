@@ -44,7 +44,8 @@
 - [ ] After the next full power-off, check the BIOS date. If it says 2019, replace the CMOS battery.
 - [ ] Set the update source to **No-Subscription** (unless a subscription is bought), then install updates.
 - [ ] **Fix the laptop's network link** (drops when the lid moves): move it from router port lan1 to lan2, then try another cable. Retest by closing the lid.
-- [ ] Find out why the Windows mini PC (.247) is refused by .249 while the Mac is not — see [changelog](changelog/2026-12-28-proxmox-laptop.md).
+- [ ] **Address clash on .249:** find the Fiberhome box (84:06:FA:DD:3B:A0) and move it to another address. Probably also the cause of the Windows mini PC (.247) problem. See [changelog](changelog/2026-12-30-duplicate-address-249.md).
+- [ ] **Set up Proxmox backups:** none are scheduled.
 - [x] Reserve .249 for `pve` on the router — done 2026-12-28.
 
 ## Home Assistant move
