@@ -1,5 +1,7 @@
 # Internet use in Home Assistant
 
+> **Changed 31 Dec 2026:** the sender no longer runs on the router. The [netreport container](../../proxmox/netreport/README.md) sends the same readings. The router script and schedule below are kept for reference. Per-device use is there too.
+
 > ### 💬 In plain words
 > Home Assistant now has an **Internet** page (the 🌐 globe icon on Overview). It shows how fast the internet is being used right now, and how much data we used today and this month. If the internet feels slow, look there first: a high download number means something at home is using it.
 

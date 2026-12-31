@@ -1,0 +1,536 @@
+{
+ "uid": "netreport",
+ "title": "Internet use by device",
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "refresh": "30s",
+ "time": {
+  "from": "now-3h",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "House download now",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "rate(netreport_wan_down_bytes_total[1m])*8",
+     "legendFormat": "Download",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "min": 0,
+     "decimals": 1,
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "area"
+   }
+  },
+  {
+   "id": 2,
+   "title": "House upload now",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "rate(netreport_wan_up_bytes_total[1m])*8",
+     "legendFormat": "Upload",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "min": 0,
+     "decimals": 1,
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "area"
+   }
+  },
+  {
+   "id": 3,
+   "title": "House data in the chosen time",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "increase(netreport_wan_down_bytes_total[$__range])+increase(netreport_wan_up_bytes_total[$__range])",
+     "legendFormat": "Data",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "decbytes",
+     "min": 0,
+     "decimals": 1,
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "area"
+   }
+  },
+  {
+   "id": 4,
+   "title": "Router reading",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "netreport_up",
+     "legendFormat": "Status",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "min": 0,
+     "decimals": 0,
+     "custom": {},
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "1": {
+         "text": "OK",
+         "color": "green"
+        },
+        "0": {
+         "text": "No reading",
+         "color": "red"
+        }
+       }
+      }
+     ]
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "none"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Top devices in the chosen time",
+   "type": "bargauge",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 10,
+    "h": 12
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "topk(15, (increase(netreport_down_bytes_total[$__range])+increase(netreport_up_bytes_total[$__range])) * on(id) group_left(name) netreport_info{id=~\"$device\"})",
+     "legendFormat": "{{name}}",
+     "refId": "A",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "decbytes",
+     "min": 0,
+     "decimals": 1,
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "values": false
+    },
+    "orientation": "horizontal",
+    "displayMode": "gradient",
+    "showUnfilled": true
+   }
+  },
+  {
+   "id": 6,
+   "title": "Download speed by device",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 4,
+    "w": 14,
+    "h": 12
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "topk(12, rate(netreport_down_bytes_total[1m])*8 * on(id) group_left(name) netreport_info{id=~\"$device\"})",
+     "legendFormat": "{{name}}",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "min": 0,
+     "decimals": 1,
+     "custom": {
+      "fillOpacity": 15,
+      "lineWidth": 1,
+      "showPoints": "never"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "calcs": [
+      "max",
+      "mean"
+     ],
+     "sortBy": "Max",
+     "sortDesc": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "title": "Data per day",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 24,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "(increase(netreport_down_bytes_total[1d] offset -16h)+increase(netreport_up_bytes_total[1d] offset -16h)) * on(id) group_left(name) netreport_info{id=~\"$device\"}",
+     "legendFormat": "{{name}}",
+     "refId": "A",
+     "interval": "1d"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "decbytes",
+     "min": 0,
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "bars",
+      "fillOpacity": 80,
+      "stacking": {
+       "mode": "normal"
+      }
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "calcs": [
+      "max",
+      "mean"
+     ],
+     "sortBy": "Max",
+     "sortDesc": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "interval": "1d",
+   "description": "Midnight to midnight, Philippine time. Choose Last 7 days or Last 30 days above."
+  },
+  {
+   "id": 8,
+   "title": "Upload speed by device",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 25,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "topk(12, rate(netreport_up_bytes_total[1m])*8 * on(id) group_left(name) netreport_info{id=~\"$device\"})",
+     "legendFormat": "{{name}}",
+     "refId": "A"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "min": 0,
+     "decimals": 1,
+     "custom": {
+      "fillOpacity": 15,
+      "lineWidth": 1,
+      "showPoints": "never"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "calcs": [
+      "max",
+      "mean"
+     ],
+     "sortBy": "Max",
+     "sortDesc": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "title": "Today and this month",
+   "type": "table",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 25,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "netreport_today_bytes * on(id) group_left(name) netreport_info{id=~\"$device\"}",
+     "legendFormat": "{{name}}",
+     "refId": "A",
+     "instant": true,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "netreport_month_bytes * on(id) group_left(name) netreport_info{id=~\"$device\"}",
+     "legendFormat": "{{name}}",
+     "refId": "B",
+     "instant": true,
+     "format": "table"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "decbytes",
+     "min": 0,
+     "decimals": 1,
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "sortBy": [
+     {
+      "displayName": "Today",
+      "desc": true
+     }
+    ]
+   },
+   "transformations": [
+    {
+     "id": "joinByField",
+     "options": {
+      "byField": "name",
+      "mode": "outer"
+     }
+    },
+    {
+     "id": "filterFieldsByName",
+     "options": {
+      "include": {
+       "names": [
+        "name",
+        "Value #A",
+        "Value #B"
+       ]
+      }
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "renameByName": {
+       "name": "Device",
+       "Value #A": "Today",
+       "Value #B": "This month"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "device",
+    "label": "Device",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "netreport"
+    },
+    "query": {
+     "query": "query_result(netreport_info)",
+     "refId": "v"
+    },
+    "regex": "/id=\"(?<value>[^\"]+)\".*name=\"(?<text>[^\"]+)\"/",
+    "multi": true,
+    "includeAll": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "refresh": 2,
+    "sort": 1
+   }
+  ]
+ }
+}

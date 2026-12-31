@@ -1,0 +1,1 @@
+command="nft list chain netdev netreport cup >/dev/null 2>&1 && nft list chain netdev netreport cdown >/dev/null 2>&1 || nft -f /etc/netreport.nft; cat /sys/class/net/wan/statistics/rx_bytes /sys/class/net/wan/statistics/tx_bytes; nft list set netdev netreport down; nft list set netdev netreport up",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty

@@ -1,0 +1,298 @@
+{
+ "4e:07:bc:42:47:e9": {
+  "id": "internet_device_01",
+  "name": "iPhone"
+ },
+ "4e:4d:07:34:ff:8b": {
+  "id": "internet_device_02",
+  "name": "OPPO Reno15 F"
+ },
+ "5e:ea:70:32:a0:83": {
+  "id": "internet_device_03",
+  "name": "OPPO A3x"
+ },
+ "52:9d:2a:bb:f9:11": {
+  "id": "internet_device_04",
+  "name": "TECNO CAMON 40 Pro"
+ },
+ "ca:42:0d:ed:d6:07": {
+  "id": "internet_device_05",
+  "name": "Phone Y70"
+ },
+ "2a:d8:22:da:c7:7c": {
+  "id": "internet_device_06",
+  "name": "iPad"
+ },
+ "92:19:80:84:c2:5c": {
+  "id": "internet_device_07",
+  "name": "Tablet Y700"
+ },
+ "54:3a:d6:ed:9b:60": {
+  "id": "internet_device_08",
+  "name": "Samsung TV"
+ },
+ "f4:28:9d:7d:21:6b": {
+  "id": "internet_device_09",
+  "name": "Mini PC"
+ },
+ "70:66:55:47:78:7f": {
+  "id": "internet_device_10",
+  "name": "PC DESKTOP-GUFODDT"
+ },
+ "3e:45:6b:64:dd:14": {
+  "id": "internet_device_11",
+  "name": "Unknown .101"
+ },
+ "42:75:a6:a5:ff:13": {
+  "id": "internet_device_12",
+  "name": "Unknown .102"
+ },
+ "0a:a3:c4:66:0b:61": {
+  "id": "internet_device_13",
+  "name": "Unknown .173"
+ },
+ "f2:6b:e7:33:3d:18": {
+  "id": "internet_device_14",
+  "name": "Unknown .174"
+ },
+ "52:9e:dd:86:20:14": {
+  "id": "internet_device_15",
+  "name": "Unknown .180"
+ },
+ "ea:09:cc:39:69:b2": {
+  "id": "internet_device_16",
+  "name": "Unknown .181"
+ },
+ "9e:df:bd:ac:30:14": {
+  "id": "internet_device_17",
+  "name": "Unknown .193"
+ },
+ "4a:54:d0:26:de:49": {
+  "id": "internet_device_18",
+  "name": "Unknown .196"
+ },
+ "fe:2f:24:0e:47:75": {
+  "id": "internet_device_19",
+  "name": "Unknown .198"
+ },
+ "60:83:e7:db:dc:d0": {
+  "id": "ip_6",
+  "name": "nvr"
+ },
+ "60:a4:b7:f0:ed:c2": {
+  "id": "ip_31",
+  "name": "cam1-c100"
+ },
+ "60:a4:b7:f0:e5:75": {
+  "id": "ip_32",
+  "name": "cam2-c100"
+ },
+ "60:a4:b7:f0:ee:e2": {
+  "id": "ip_33",
+  "name": "cam3-c100"
+ },
+ "60:a4:b7:f0:ef:34": {
+  "id": "ip_34",
+  "name": "cam4-c100"
+ },
+ "f0:09:0d:7c:5c:bf": {
+  "id": "ip_35",
+  "name": "cam5-c110"
+ },
+ "f0:09:0d:7c:5c:0c": {
+  "id": "ip_36",
+  "name": "cam6-c110"
+ },
+ "f0:a7:31:6b:e6:50": {
+  "id": "ip_37",
+  "name": "cam7-c210"
+ },
+ "f0:a7:31:6b:f8:6b": {
+  "id": "ip_38",
+  "name": "cam8-c210"
+ },
+ "5c:62:8b:e3:32:44": {
+  "id": "ip_39",
+  "name": "cam9-VIGIC340-W1.0"
+ },
+ "3c:64:cf:74:d5:c9": {
+  "id": "ip_40",
+  "name": "cam10-VIGIC320I1.20"
+ },
+ "3c:64:cf:9b:cb:c8": {
+  "id": "ip_41",
+  "name": "cam11-VIGIC220I1.20"
+ },
+ "78:20:51:ad:e8:a4": {
+  "id": "ip_42",
+  "name": "cam12-EasyCamC320"
+ },
+ "78:20:51:ad:e5:62": {
+  "id": "ip_43",
+  "name": "cam13-EasyCamC320"
+ },
+ "78:20:51:ad:e9:b4": {
+  "id": "ip_44",
+  "name": "cam14-EasyCamC320"
+ },
+ "b0:e4:d5:b3:0d:41": {
+  "id": "ip_60",
+  "name": "Chromecast"
+ },
+ "9c:9c:1f:89:45:c1": {
+  "id": "ip_61",
+  "name": "ESP8945C1"
+ },
+ "24:d7:eb:0c:19:b8": {
+  "id": "ip_62",
+  "name": "espressif"
+ },
+ "08:f9:e0:74:2b:e9": {
+  "id": "ip_63",
+  "name": "ESP742BE9"
+ },
+ "08:f9:e0:74:19:42": {
+  "id": "ip_64",
+  "name": "Internet outlet plug"
+ },
+ "7c:b9:4c:b7:9f:41": {
+  "id": "ip_65",
+  "name": "Living room plug"
+ },
+ "e8:db:84:9f:39:3a": {
+  "id": "ip_66",
+  "name": "Refrigerator plug"
+ },
+ "08:f9:e0:76:b3:22": {
+  "id": "ip_67",
+  "name": "Garage plug"
+ },
+ "08:f9:e0:73:80:b7": {
+  "id": "ip_68",
+  "name": "Freezer plug"
+ },
+ "08:f9:e0:76:ae:18": {
+  "id": "ip_69",
+  "name": "water-pump-plug"
+ },
+ "ac:15:18:e9:06:b4": {
+  "id": "ip_70",
+  "name": "house-meter"
+ },
+ "24:94:94:92:84:59": {
+  "id": "ip_71",
+  "name": "sonoff-s40-b"
+ },
+ "3c:61:05:81:69:8b": {
+  "id": "ip_72",
+  "name": "laundry-rear"
+ },
+ "20:f1:b2:50:6f:dc": {
+  "id": "ip_73",
+  "name": "lwip0"
+ },
+ "30:48:7d:7e:86:96": {
+  "id": "ip_74",
+  "name": "tuya-unnamed"
+ },
+ "cc:f4:11:c1:07:81": {
+  "id": "ip_75",
+  "name": "nest-mini"
+ },
+ "d8:1f:12:de:be:0a": {
+  "id": "ip_76",
+  "name": "tuya-garage-lights"
+ },
+ "e8:db:84:9d:fa:3f": {
+  "id": "ip_80",
+  "name": "zbbridge"
+ },
+ "3c:61:05:81:69:1a": {
+  "id": "ip_81",
+  "name": "exhaust-fan"
+ },
+ "70:03:9f:76:2d:c9": {
+  "id": "ip_82",
+  "name": "switch-aircon"
+ },
+ "8c:aa:b5:66:7c:6e": {
+  "id": "ip_83",
+  "name": "electric-fan-2"
+ },
+ "3c:61:05:81:6e:f3": {
+  "id": "ip_84",
+  "name": "parking-light"
+ },
+ "9c:9c:1f:89:43:50": {
+  "id": "ip_85",
+  "name": "outside-light"
+ },
+ "9c:9c:1f:89:45:30": {
+  "id": "ip_86",
+  "name": "living-room-light"
+ },
+ "c0:18:50:5e:f4:e6": {
+  "id": "ip_230",
+  "name": "Laptop server"
+ },
+ "bc:24:11:c4:28:9e": {
+  "id": "ip_231",
+  "name": "downtify"
+ },
+ "bc:24:11:1f:fc:70": {
+  "id": "ip_232",
+  "name": "isponsorblocktv"
+ },
+ "bc:24:11:a6:41:5c": {
+  "id": "ip_233",
+  "name": "airconnect"
+ },
+ "bc:24:11:c9:27:76": {
+  "id": "ip_234",
+  "name": "paleco-rate"
+ },
+ "bc:24:11:12:a8:8e": {
+  "id": "ip_240",
+  "name": "transient-web"
+ },
+ "02:3f:72:7b:91:8b": {
+  "id": "ip_245",
+  "name": "Home Assistant"
+ },
+ "f8:2a:53:83:34:12": {
+  "id": "ip_246",
+  "name": "airconmasterbedroom"
+ },
+ "84:06:fa:dd:3b:a0": {
+  "id": "ip_249",
+  "name": "fiberhome-box"
+ },
+ "74:e9:d8:e0:ae:80": {
+  "id": "ip_250",
+  "name": "Inverter logger"
+ },
+ "fc:3f:fc:78:0d:37": {
+  "id": "ip_251",
+  "name": "ap-rm1-2f"
+ },
+ "6c:a4:d1:de:ee:80": {
+  "id": "ip_252",
+  "name": "ap-rm3-2f"
+ },
+ "00:15:5d:38:01:01": {
+  "id": "ip_253",
+  "name": "homeassistant"
+ },
+ "b8:27:eb:53:d2:f7": {
+  "id": "ip_254",
+  "name": "pi2b"
+ },
+ "bc:24:11:dc:1c:3b": {
+  "id": "ip_236",
+  "name": "netreport"
+ },
+ "bc:24:11:c2:f9:e1": {
+  "id": "ip_235",
+  "name": "desktop"
+ }
+}

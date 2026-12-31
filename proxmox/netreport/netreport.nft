@@ -1,0 +1,11 @@
+# Counts internet data per device. No blocking. Read by the netreport container.
+table netdev netreport {
+ set up { type ether_addr; size 512; flags dynamic; counter; }
+ set down { type ether_addr; size 512; flags dynamic; counter; }
+ chain cup { type filter hook ingress device "br-lan" priority -20; policy accept; }
+ chain cdown { type filter hook egress device "br-lan" priority 0; policy accept; }
+}
+flush chain netdev netreport cup
+flush chain netdev netreport cdown
+add rule netdev netreport cup ip daddr != { 192.168.88.0/24, 224.0.0.0/3 } update @up { ether saddr }
+add rule netdev netreport cdown ip saddr != 192.168.88.0/24 ip daddr != 224.0.0.0/3 update @down { ether daddr }
