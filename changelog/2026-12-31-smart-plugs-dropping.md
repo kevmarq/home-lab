@@ -65,3 +65,9 @@ uci commit wireless && wifi reload
 - So `emilyn-iot` itself is probably not the cause.
 
 **Proposed, waiting for Kevin:** remove `multicast_to_unicast=1` from all three Wi-Fi sections. Risk: the inverter logger and aircon may drop out again, as on 30 Dec before 13:36. The lasting fix would then be OpenWrt 24.10.4 (no longer supported) or a newer 25.12 release.
+
+### 11:55 — garage plug stuck again
+
+- Garage / CCTV plug (.67): off in Home Assistant 11:19:02 for about 4 minutes, then again from 11:39:58 and still off. It has left the Wi-Fi and does not answer.
+- It had been replugged at 10:48, so replugging alone lasts less than an hour. `disassoc_low_ack=0` did not prevent it.
+- The other S31 plugs and the Tuya garage light switch (.76) are online.
