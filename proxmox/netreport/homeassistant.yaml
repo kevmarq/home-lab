@@ -2,6 +2,38 @@
 # Loaded from configuration.yaml with:  homeassistant: {packages: {netreport: !include netreport.yaml}}
 rest:
   - resource: http://192.168.88.236:9105/json
+    # The check also hands over the energy readings for Grafana
+    method: POST
+    payload_template: >-
+      {% set r = [
+      ['home_power_watts', 'Solar', states('sensor.srne_hesp_12kw_inverter_pv_power')],
+      ['home_power_watts', 'House', states('sensor.srne_hesp_12kw_inverter_load_l3_power')],
+      ['home_power_watts', 'Battery', states('sensor.srne_hesp_12kw_inverter_battery_power')],
+      ['home_power_watts', 'Grid', states('sensor.house_meter_sonoff_10023a5227_power')],
+      ['home_battery_percent', '', states('sensor.srne_hesp_12kw_inverter_battery')],
+      ['home_energy_kwh_total', 'Solar', states('sensor.srne_hesp_12kw_inverter_total_production')],
+      ['home_energy_kwh_total', 'Grid', states('sensor.srne_hesp_12kw_inverter_total_energy_import')],
+      ['home_energy_kwh_total', 'House', states('sensor.srne_hesp_12kw_inverter_total_load_consumption')],
+      ['home_energy_kwh_total', 'Battery charged', states('sensor.battery_energy_charged_total')],
+      ['home_energy_kwh_total', 'Battery used', states('sensor.battery_energy_discharged_total')],
+      ['home_rate_php', '', states('input_number.paleco_residential_rate')],
+      ['home_device_watts', 'Refrigerator', states('sensor.sonoff_100147d854_power')],
+      ['home_device_kwh_total', 'Refrigerator', states('sensor.refrigerator_refrigerator_energy')],
+      ['home_device_watts', 'Chest freezer', states('sensor.sonoff_1002162836_power')],
+      ['home_device_kwh_total', 'Chest freezer', states('sensor.refrigerator_chest_chest_freezer_energy')],
+      ['home_device_watts', 'Washing machine', states('sensor.sonoff_1002176264_power')],
+      ['home_device_kwh_total', 'Washing machine', states('sensor.washing_machine_automatic_washing_machine_energy')],
+      ['home_device_watts', 'Internet outlet', states('sensor.sonoff_1002166681_power')],
+      ['home_device_kwh_total', 'Internet outlet', states('sensor.internet_outlet_internet_outlet_energy')],
+      ['home_device_watts', 'Garage lights and CCTV', states('sensor.sonoff_1002162838_power')],
+      ['home_device_kwh_total', 'Garage lights and CCTV', states('sensor.garage_lights_cctv_bodega_hallway_garage_lights_cctv_energy')],
+      ['home_device_watts', 'Living room outlet', states('sensor.sonoff_100175e4d2_power')],
+      ['home_device_kwh_total', 'Living room outlet', states('sensor.living_room_outlet_energy')],
+      ['home_device_watts', 'Water pump', states('sensor.sonoff_10021628b4_power')],
+      ['home_device_kwh_total', 'Water pump', states('sensor.sonoff_10021628b4_energy')],
+      ['home_device_watts', 'Bedroom aircon', states('sensor.bedroom_air_conditioner_realtime_power')],
+      ['home_device_kwh_total', 'Bedroom aircon', states('sensor.bedroom_air_conditioner_total_energy_consumption')],
+      ] %}{{ r | to_json }}
     scan_interval: 15
     timeout: 8
     sensor:

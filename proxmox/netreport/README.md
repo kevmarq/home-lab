@@ -16,6 +16,7 @@ flowchart LR
 
 - **Live:** Home Assistant → *Internet Access*
 - **Reports:** <http://192.168.88.236:3000> (home network). Pick dates at the top right, devices at the top left.
+- **Home energy:** <http://192.168.88.236:3000/d/homeenergy>. See [31 Dec](../../changelog/2026-12-31-energy-in-grafana.md).
 - **Sign-in:** user `admin`. Show the password on the laptop server: `pct exec 109 -- cat /root/grafana-login.txt`
 
 ## Where things are

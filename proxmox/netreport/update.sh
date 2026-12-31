@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 pct exec 109 -- sh -c 'cp -n /var/lib/netreport/state.json /root/netreport/state-before-dynamic.json; cp -n /usr/local/bin/netreport /root/netreport/netreport-before-dynamic' < /dev/null
 pct push 109 collector.py /usr/local/bin/netreport --perms 755
+for g in grafana/*.json; do pct push 109 "$g" "/var/lib/grafana/dashboards/$(basename "$g")" --perms 644; done
 pct exec 109 -- sh -c 'mkdir -p /etc/systemd/system/netreport.service.d; printf "[Service]\nAmbientCapabilities=CAP_NET_BIND_SERVICE\nCapabilityBoundingSet=CAP_NET_BIND_SERVICE\n" > /etc/systemd/system/netreport.service.d/port80.conf; systemctl daemon-reload' < /dev/null
 { tr -d '\n' < router-key-prefix.txt; echo " $(pct exec 109 -- cat /etc/netreport/key.pub < /dev/null)"; } > /root/netreport/read-line.txt
 python3 - <<'P'

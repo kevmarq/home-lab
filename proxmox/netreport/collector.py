@@ -21,6 +21,10 @@ SSH = ["ssh", "-i", f"{CONF}/key", "-o", "IdentitiesOnly=yes", "-o", "BatchMode=
 PAUSE = [a.replace(f"{CONF}/key", f"{CONF}/pause_key") for a in SSH]
 CAN_PAUSE = re.compile(r"internet_device_\d\d")   # only the switches on the Internet Access page
 wake = threading.Event()
+# Energy readings that Home Assistant hands over with each check. metric -> label name
+ENERGY = {"home_power_watts": "source", "home_energy_kwh_total": "source", "home_battery_percent": "",
+          "home_rate_php": "", "home_device_watts": "device", "home_device_kwh_total": "device"}
+energy = {"at": 0, "rows": []}
 lock = threading.Lock()
 LINE = re.compile(r"((?:[0-9a-f]{2}:){5}[0-9a-f]{2}) counter packets \d+ bytes (\d+)")
 
@@ -277,7 +281,30 @@ def metrics():
             o.append(f'netreport_{k}_bytes{{id="{i}"}} {d[t]["down"] + d[t]["up"]}')
     if state["wan"]:
         o += [f'netreport_wan_down_bytes_total {state["wan"]["rx"]}', f'netreport_wan_up_bytes_total {state["wan"]["tx"]}']
-    return "\n".join(o) + "\n"
+    return "\n".join(o + energy_metrics()) + "\n"
+
+
+def take_energy(raw):
+    rows = []
+    for row in json.loads(raw)[:100]:
+        name, label, value = row
+        if name not in ENERGY or isinstance(value, bool):
+            continue
+        try:
+            value = float(value)
+        except (TypeError, ValueError):   # "unknown" or "unavailable": leave a gap
+            continue
+        if value - value == 0:
+            rows.append((name, clean(label), value))
+    with lock:
+        energy.update(at=time.time(), rows=rows)
+
+
+def energy_metrics():
+    if time.time() - energy["at"] > 120:   # Home Assistant is silent: show a gap, not old numbers
+        return []
+    return [name + (f'{{{ENERGY[name]}="{q(label)}"}}' if ENERGY[name] else "") + f" {value}"
+            for name, label, value in energy["rows"]]
 
 
 def summary():
@@ -309,6 +336,14 @@ class H(BaseHTTPRequestHandler):
         self.reply(404)
 
     def do_POST(self):  # names and switches from Home Assistant
+        if self.client_address[0] in ALLOWED and self.path == "/json":   # check from Home Assistant, with energy readings
+            n = int(self.headers.get("Content-Length") or 0)
+            try:
+                take_energy(self.rfile.read(max(0, min(n, 20000))))
+            except (ValueError, TypeError) as e:
+                print("energy readings not understood:", type(e).__name__, flush=True)
+            with lock:
+                return self.reply(200, json.dumps(summary()).encode(), "application/json")
         if self.client_address[0] not in ALLOWED or self.path not in ("/names", "/switches"):
             return self.reply(403)
         try:

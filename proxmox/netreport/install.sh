@@ -50,7 +50,7 @@ apiVersion: 1
 providers: [{name: netreport, type: file, allowUiUpdates: true, options: {path: /var/lib/grafana/dashboards}}]
 G
 install -d -o grafana -g grafana /var/lib/grafana/dashboards
-install -o grafana -g grafana -m 644 grafana/netreport.json /var/lib/grafana/dashboards/
+install -o grafana -g grafana -m 644 grafana/*.json /var/lib/grafana/dashboards/
 if [ ! -f /root/grafana-login.txt ]; then
   umask 077; p=$(head -c 18 /dev/urandom | base64 | tr -d '/+='); printf 'user: admin\npassword: %s\n' "$p" > /root/grafana-login.txt
   mkdir -p /etc/systemd/system/grafana-server.service.d

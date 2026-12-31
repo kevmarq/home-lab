@@ -532,5 +532,13 @@
     "sort": 1
    }
   ]
- }
+ },
+ "links": [
+  {
+   "title": "Home energy",
+   "type": "link",
+   "url": "/d/homeenergy",
+   "icon": "dashboard"
+  }
+ ]
 }
