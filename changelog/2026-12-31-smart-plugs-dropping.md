@@ -1,7 +1,7 @@
 # 2026-12-31 — Smart plugs dropping off the Wi-Fi
 
 > ### 💬 In plain words
-> Three smart plugs (freezer, internet outlet, garage/CCTV) lost their Wi-Fi and did not come back by themselves. When they dropped, the house power use did not change, so what is plugged into them kept its power. Only the remote control and power readings are missing. This started after the plugs were moved to `emilyn-iot` on 30 Dec. **Nothing has been changed yet.**
+> Three smart plugs (freezer, internet outlet, garage/CCTV) lost their Wi-Fi and did not come back by themselves. When they dropped, the house power use did not change, so what is plugged into them kept its power. Only the remote control and power readings are missing. This started after the plugs were moved to `emilyn-iot` on 30 Dec. **10:51: Kevin restarted the three plugs and one router setting was changed. All are back; now we watch.**
 
 ```mermaid
 flowchart LR
@@ -29,8 +29,21 @@ flowchart LR
 - Router log for the three: `disconnected due to excessive missing ACKs`, then `deauthenticated due to inactivity`. No failed password attempts afterwards.
 - cam6 (.36) answers again, but very slowly (1.3 s).
 
-## Proposed, not applied
+## Done, 31 Dec
 
-1. `disassoc_low_ack=0` on `emilyn-iot`: the router stops removing a device that misses replies ([OpenWrt FAQ](https://openwrt.org/faq/disconnected_due_to_excessive_missing_acks)). It is a trial.
-2. Unplug and replug the three stuck plugs, then make sure each is ON.
-3. If S31s still get stuck, go back to OpenWrt 24.10.4.
+- [x] 10:48: the three stuck plugs were unplugged and plugged back in. All three came back switched on.
+- [x] 10:50: `disassoc_low_ack=0` set on `emilyn-iot` only. The router no longer removes a device just for missing replies ([OpenWrt FAQ](https://openwrt.org/faq/disconnected_due_to_excessive_missing_acks)). All 9 devices rejoined within about 30 seconds; `emilyn` was not interrupted.
+- [ ] Watch until 2 Jan. If an S31 gets stuck again, go back to OpenWrt 24.10.4.
+
+```sh
+# What was changed on the router (done through its web page)
+uci set wireless.iot_radio0.disassoc_low_ack='0'
+uci commit wireless && wifi reload
+```
+
+**Undo:**
+
+```sh
+uci delete wireless.iot_radio0.disassoc_low_ack
+uci commit wireless && wifi reload
+```
