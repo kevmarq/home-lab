@@ -17,7 +17,7 @@ flowchart LR
 
 - Works within a second or two. The status box on the page updates within 15 seconds.
 - Devices are recognised by hardware (MAC) address. **No static IP needed.** Phones must use a *Fixed* Wi-Fi address, not *Rotating*.
-- Only the 19 switches below can be paused. The container refuses anything else.
+- Only devices with a switch on the page can be paused. The container refuses anything else.
 - The block sits before the router's fast path, so a playing video stops too. It is separate from the firewall.
 - If Home Assistant or the laptop is off, paused devices **stay** paused. If the router restarts, everyone has internet until the container sends the list again (up to a minute; longer if the laptop is off).
 - Paused devices keep their Wi-Fi and home address.
@@ -35,7 +35,7 @@ flowchart LR
 ## Not covered
 
 - Mobile data, and the Globe modem's own Wi-Fi if it is on
-- A phone that changes its Wi-Fi address. "New devices need approval" is not built yet
+- A phone that changes its Wi-Fi address. New devices start with internet on (Kevin's choice)
 - Schedules and "allow 30 minutes" are not built yet
 
 ## Emergency: give everyone internet
@@ -55,30 +55,23 @@ Then in Home Assistant delete the automation *Internet pause: send switches*.
 
 Files: [netpause.nft](../../proxmox/netreport/netpause.nft), [collector.py](../../proxmox/netreport/collector.py), [key text](../../proxmox/netreport/router-pause-key-prefix.txt).
 
-## Switches
+## The device list is dynamic (31 Dec, 17:35)
 
-Names are the starting names; Kevin may rename them. The ID never changes.
+```mermaid
+flowchart TD
+    N["📱 Device joins the Wi-Fi"] --> S["Gets a free switch,<br/>internet on"]
+    S --> P["🔔 Kevin's phone is told"]
+    S --> W{"Name?"}
+    W -- "1st: chosen in Home Assistant" --> D["Shown on the page"]
+    W -- "2nd: typed on the name page" --> D
+    W -- "3rd: starting name, then the name the device sends" --> D
+    D --> H{"Not seen for<br/>7 days?"}
+    H -- "yes, not paused" --> X["Hidden until it returns"]
+```
 
-| Switch | Starting name | MAC |
-|---|---|---|
-| `input_boolean.internet_device_01` | iPhone | 4E:07:BC:42:47:E9 |
-| `input_boolean.internet_device_02` | OPPO Reno15 F | 4E:4D:07:34:FF:8B |
-| `input_boolean.internet_device_03` | OPPO A3x | 5E:EA:70:32:A0:83 |
-| `input_boolean.internet_device_04` | TECNO CAMON 40 Pro | 52:9D:2A:BB:F9:11 |
-| `input_boolean.internet_device_05` | Phone Y70 | CA:42:0D:ED:D6:07 |
-| `input_boolean.internet_device_06` | iPad | 2A:D8:22:DA:C7:7C |
-| `input_boolean.internet_device_07` | Tablet Y700 | 92:19:80:84:C2:5C |
-| `input_boolean.internet_device_08` | Samsung TV | 54:3A:D6:ED:9B:60 |
-| `input_boolean.internet_device_09` | Mini PC | F4:28:9D:7D:21:6B |
-| `input_boolean.internet_device_10` | PC DESKTOP-GUFODDT | 70:66:55:47:78:7F |
-| `input_boolean.internet_device_11` | Unknown .101 | 3E:45:6B:64:DD:14 |
-| `input_boolean.internet_device_12` | Unknown .102 | 42:75:A6:A5:FF:13 |
-| `input_boolean.internet_device_13` | Unknown .173 | 0A:A3:C4:66:0B:61 |
-| `input_boolean.internet_device_14` | Unknown .174 | F2:6B:E7:33:3D:18 |
-| `input_boolean.internet_device_15` | Unknown .180 | 52:9E:DD:86:20:14 |
-| `input_boolean.internet_device_16` | Unknown .181 | EA:09:CC:39:69:B2 |
-| `input_boolean.internet_device_17` | Unknown .193 | 9E:DF:BD:AC:30:14 |
-| `input_boolean.internet_device_18` | Unknown .196 | 4A:54:D0:26:DE:49 |
-| `input_boolean.internet_device_19` | Unknown .198 | FE:2F:24:0E:47:75 |
-
-**Undo:** Home Assistant → Settings → Dashboards → *Internet Access* → delete, then Settings → Devices & services → Helpers → delete the 19 switches.
+- **40 switches** are prepared (`switch.internet_device_01` to `40`). If all are used, the one away longest (over 60 days, not paused) is reused.
+- *Online* = used the internet in the last 10 minutes. Otherwise the last time seen.
+- Only devices that get an automatic address (.100 to .200) appear. Reserved devices never do, except the TV and mini PC.
+- **Name page:** <http://192.168.88.236>, home network only. A device can only name itself. QR code: ![QR](../../proxmox/netreport/name-your-device-qr.png)
+- A phone that changes its Wi-Fi address appears as a new device.
+- The starting list with MACs is in [devices.json](../../proxmox/netreport/devices.json). `.174` turned out to be the Mac.

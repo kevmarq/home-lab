@@ -1,4 +1,5 @@
-# Added to configuration.yaml in Home Assistant, 31 Dec 2026
+# Home Assistant package: /config/netreport.yaml
+# Loaded from configuration.yaml with:  homeassistant: {packages: {netreport: !include netreport.yaml}}
 rest:
   - resource: http://192.168.88.236:9105/json
     scan_interval: 15
@@ -8,21 +9,468 @@ rest:
         unique_id: internet_devices_active
         icon: mdi:devices
         value_template: "{{ value_json.active }}"
-        json_attributes: [ok, pause_ok, paused, devices]
+        json_attributes: [ok, pause_ok, paused, devices, slots, newest]
+
 rest_command:
+  # A name chosen in Home Assistant wins. Empty = no name chosen there.
   internet_device_names:
     url: http://192.168.88.236:9105/names
     method: POST
     content_type: application/json
     payload: >-
-      {% set ns = namespace(d={}) %}{% for s in states.input_boolean if s.object_id.startswith('internet_device_') %}{% set ns.d = dict(ns.d, **{s.object_id: s.name}) %}{% endfor %}{{ ns.d | to_json }}
+      {% set ns = namespace(d={}) %}{% for s in states.switch if s.object_id.startswith('internet_device_') and s.state in ['on', 'off'] %}{% set ns.d = dict(ns.d, **{s.object_id: (s.name if s.name != s.attributes.get('auto_name') else '')}) %}{% endfor %}{{ ns.d | to_json }}
   internet_switches:
     url: http://192.168.88.236:9105/switches
     method: POST
     content_type: application/json
     payload: >-
       {% set ns = namespace(d={}) %}{% for s in states.input_boolean if s.object_id.startswith('internet_device_') %}{% set ns.d = dict(ns.d, **{s.object_id: s.state}) %}{% endfor %}{{ ns.d | to_json }}
+
 recorder:
   exclude:
     entities:
       - sensor.internet_devices_active
+
+# 40 switches. Names and visibility come from the container; a free or long-gone one is "unavailable" and hidden.
+template:
+  - switch:
+      - unique_id: netreport_internet_device_01
+        default_entity_id: switch.internet_device_01
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_01',{}).get('name', 'Free switch 01') }}"
+        state: "{{ is_state('input_boolean.internet_device_01', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_01',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_01', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_01',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_01',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_01}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_01}}
+      - unique_id: netreport_internet_device_02
+        default_entity_id: switch.internet_device_02
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_02',{}).get('name', 'Free switch 02') }}"
+        state: "{{ is_state('input_boolean.internet_device_02', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_02',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_02', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_02',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_02',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_02}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_02}}
+      - unique_id: netreport_internet_device_03
+        default_entity_id: switch.internet_device_03
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_03',{}).get('name', 'Free switch 03') }}"
+        state: "{{ is_state('input_boolean.internet_device_03', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_03',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_03', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_03',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_03',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_03}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_03}}
+      - unique_id: netreport_internet_device_04
+        default_entity_id: switch.internet_device_04
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_04',{}).get('name', 'Free switch 04') }}"
+        state: "{{ is_state('input_boolean.internet_device_04', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_04',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_04', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_04',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_04',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_04}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_04}}
+      - unique_id: netreport_internet_device_05
+        default_entity_id: switch.internet_device_05
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_05',{}).get('name', 'Free switch 05') }}"
+        state: "{{ is_state('input_boolean.internet_device_05', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_05',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_05', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_05',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_05',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_05}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_05}}
+      - unique_id: netreport_internet_device_06
+        default_entity_id: switch.internet_device_06
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_06',{}).get('name', 'Free switch 06') }}"
+        state: "{{ is_state('input_boolean.internet_device_06', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_06',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_06', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_06',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_06',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_06}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_06}}
+      - unique_id: netreport_internet_device_07
+        default_entity_id: switch.internet_device_07
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_07',{}).get('name', 'Free switch 07') }}"
+        state: "{{ is_state('input_boolean.internet_device_07', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_07',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_07', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_07',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_07',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_07}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_07}}
+      - unique_id: netreport_internet_device_08
+        default_entity_id: switch.internet_device_08
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_08',{}).get('name', 'Free switch 08') }}"
+        state: "{{ is_state('input_boolean.internet_device_08', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_08',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_08', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_08',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_08',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_08}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_08}}
+      - unique_id: netreport_internet_device_09
+        default_entity_id: switch.internet_device_09
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_09',{}).get('name', 'Free switch 09') }}"
+        state: "{{ is_state('input_boolean.internet_device_09', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_09',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_09', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_09',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_09',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_09}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_09}}
+      - unique_id: netreport_internet_device_10
+        default_entity_id: switch.internet_device_10
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_10',{}).get('name', 'Free switch 10') }}"
+        state: "{{ is_state('input_boolean.internet_device_10', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_10',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_10', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_10',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_10',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_10}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_10}}
+      - unique_id: netreport_internet_device_11
+        default_entity_id: switch.internet_device_11
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_11',{}).get('name', 'Free switch 11') }}"
+        state: "{{ is_state('input_boolean.internet_device_11', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_11',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_11', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_11',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_11',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_11}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_11}}
+      - unique_id: netreport_internet_device_12
+        default_entity_id: switch.internet_device_12
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_12',{}).get('name', 'Free switch 12') }}"
+        state: "{{ is_state('input_boolean.internet_device_12', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_12',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_12', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_12',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_12',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_12}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_12}}
+      - unique_id: netreport_internet_device_13
+        default_entity_id: switch.internet_device_13
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_13',{}).get('name', 'Free switch 13') }}"
+        state: "{{ is_state('input_boolean.internet_device_13', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_13',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_13', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_13',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_13',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_13}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_13}}
+      - unique_id: netreport_internet_device_14
+        default_entity_id: switch.internet_device_14
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_14',{}).get('name', 'Free switch 14') }}"
+        state: "{{ is_state('input_boolean.internet_device_14', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_14',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_14', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_14',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_14',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_14}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_14}}
+      - unique_id: netreport_internet_device_15
+        default_entity_id: switch.internet_device_15
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_15',{}).get('name', 'Free switch 15') }}"
+        state: "{{ is_state('input_boolean.internet_device_15', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_15',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_15', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_15',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_15',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_15}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_15}}
+      - unique_id: netreport_internet_device_16
+        default_entity_id: switch.internet_device_16
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_16',{}).get('name', 'Free switch 16') }}"
+        state: "{{ is_state('input_boolean.internet_device_16', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_16',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_16', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_16',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_16',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_16}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_16}}
+      - unique_id: netreport_internet_device_17
+        default_entity_id: switch.internet_device_17
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_17',{}).get('name', 'Free switch 17') }}"
+        state: "{{ is_state('input_boolean.internet_device_17', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_17',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_17', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_17',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_17',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_17}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_17}}
+      - unique_id: netreport_internet_device_18
+        default_entity_id: switch.internet_device_18
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_18',{}).get('name', 'Free switch 18') }}"
+        state: "{{ is_state('input_boolean.internet_device_18', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_18',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_18', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_18',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_18',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_18}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_18}}
+      - unique_id: netreport_internet_device_19
+        default_entity_id: switch.internet_device_19
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_19',{}).get('name', 'Free switch 19') }}"
+        state: "{{ is_state('input_boolean.internet_device_19', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_19',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_19', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_19',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_19',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_19}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_19}}
+      - unique_id: netreport_internet_device_20
+        default_entity_id: switch.internet_device_20
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_20',{}).get('name', 'Free switch 20') }}"
+        state: "{{ is_state('input_boolean.internet_device_20', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_20',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_20', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_20',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_20',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_20}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_20}}
+      - unique_id: netreport_internet_device_21
+        default_entity_id: switch.internet_device_21
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_21',{}).get('name', 'Free switch 21') }}"
+        state: "{{ is_state('input_boolean.internet_device_21', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_21',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_21', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_21',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_21',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_21}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_21}}
+      - unique_id: netreport_internet_device_22
+        default_entity_id: switch.internet_device_22
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_22',{}).get('name', 'Free switch 22') }}"
+        state: "{{ is_state('input_boolean.internet_device_22', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_22',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_22', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_22',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_22',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_22}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_22}}
+      - unique_id: netreport_internet_device_23
+        default_entity_id: switch.internet_device_23
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_23',{}).get('name', 'Free switch 23') }}"
+        state: "{{ is_state('input_boolean.internet_device_23', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_23',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_23', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_23',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_23',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_23}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_23}}
+      - unique_id: netreport_internet_device_24
+        default_entity_id: switch.internet_device_24
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_24',{}).get('name', 'Free switch 24') }}"
+        state: "{{ is_state('input_boolean.internet_device_24', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_24',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_24', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_24',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_24',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_24}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_24}}
+      - unique_id: netreport_internet_device_25
+        default_entity_id: switch.internet_device_25
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_25',{}).get('name', 'Free switch 25') }}"
+        state: "{{ is_state('input_boolean.internet_device_25', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_25',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_25', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_25',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_25',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_25}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_25}}
+      - unique_id: netreport_internet_device_26
+        default_entity_id: switch.internet_device_26
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_26',{}).get('name', 'Free switch 26') }}"
+        state: "{{ is_state('input_boolean.internet_device_26', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_26',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_26', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_26',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_26',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_26}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_26}}
+      - unique_id: netreport_internet_device_27
+        default_entity_id: switch.internet_device_27
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_27',{}).get('name', 'Free switch 27') }}"
+        state: "{{ is_state('input_boolean.internet_device_27', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_27',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_27', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_27',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_27',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_27}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_27}}
+      - unique_id: netreport_internet_device_28
+        default_entity_id: switch.internet_device_28
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_28',{}).get('name', 'Free switch 28') }}"
+        state: "{{ is_state('input_boolean.internet_device_28', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_28',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_28', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_28',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_28',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_28}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_28}}
+      - unique_id: netreport_internet_device_29
+        default_entity_id: switch.internet_device_29
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_29',{}).get('name', 'Free switch 29') }}"
+        state: "{{ is_state('input_boolean.internet_device_29', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_29',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_29', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_29',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_29',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_29}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_29}}
+      - unique_id: netreport_internet_device_30
+        default_entity_id: switch.internet_device_30
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_30',{}).get('name', 'Free switch 30') }}"
+        state: "{{ is_state('input_boolean.internet_device_30', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_30',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_30', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_30',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_30',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_30}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_30}}
+      - unique_id: netreport_internet_device_31
+        default_entity_id: switch.internet_device_31
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_31',{}).get('name', 'Free switch 31') }}"
+        state: "{{ is_state('input_boolean.internet_device_31', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_31',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_31', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_31',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_31',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_31}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_31}}
+      - unique_id: netreport_internet_device_32
+        default_entity_id: switch.internet_device_32
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_32',{}).get('name', 'Free switch 32') }}"
+        state: "{{ is_state('input_boolean.internet_device_32', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_32',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_32', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_32',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_32',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_32}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_32}}
+      - unique_id: netreport_internet_device_33
+        default_entity_id: switch.internet_device_33
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_33',{}).get('name', 'Free switch 33') }}"
+        state: "{{ is_state('input_boolean.internet_device_33', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_33',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_33', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_33',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_33',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_33}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_33}}
+      - unique_id: netreport_internet_device_34
+        default_entity_id: switch.internet_device_34
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_34',{}).get('name', 'Free switch 34') }}"
+        state: "{{ is_state('input_boolean.internet_device_34', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_34',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_34', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_34',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_34',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_34}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_34}}
+      - unique_id: netreport_internet_device_35
+        default_entity_id: switch.internet_device_35
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_35',{}).get('name', 'Free switch 35') }}"
+        state: "{{ is_state('input_boolean.internet_device_35', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_35',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_35', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_35',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_35',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_35}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_35}}
+      - unique_id: netreport_internet_device_36
+        default_entity_id: switch.internet_device_36
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_36',{}).get('name', 'Free switch 36') }}"
+        state: "{{ is_state('input_boolean.internet_device_36', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_36',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_36', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_36',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_36',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_36}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_36}}
+      - unique_id: netreport_internet_device_37
+        default_entity_id: switch.internet_device_37
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_37',{}).get('name', 'Free switch 37') }}"
+        state: "{{ is_state('input_boolean.internet_device_37', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_37',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_37', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_37',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_37',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_37}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_37}}
+      - unique_id: netreport_internet_device_38
+        default_entity_id: switch.internet_device_38
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_38',{}).get('name', 'Free switch 38') }}"
+        state: "{{ is_state('input_boolean.internet_device_38', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_38',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_38', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_38',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_38',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_38}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_38}}
+      - unique_id: netreport_internet_device_39
+        default_entity_id: switch.internet_device_39
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_39',{}).get('name', 'Free switch 39') }}"
+        state: "{{ is_state('input_boolean.internet_device_39', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_39',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_39', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_39',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_39',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_39}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_39}}
+      - unique_id: netreport_internet_device_40
+        default_entity_id: switch.internet_device_40
+        name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_40',{}).get('name', 'Free switch 40') }}"
+        state: "{{ is_state('input_boolean.internet_device_40', 'on') }}"
+        availability: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_40',{}).get('visible', false) }}"
+        icon: "{{ 'mdi:web' if is_state('input_boolean.internet_device_40', 'on') else 'mdi:web-off' }}"
+        attributes:
+          status: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_40',{}).get('status', '') }}"
+          auto_name: "{{ (state_attr('sensor.internet_devices_active','slots') or {}).get('internet_device_40',{}).get('name', '') }}"
+        turn_on: {action: input_boolean.turn_on, target: {entity_id: input_boolean.internet_device_40}}
+        turn_off: {action: input_boolean.turn_off, target: {entity_id: input_boolean.internet_device_40}}

@@ -2,13 +2,18 @@
 """Reads per-device data counters from the router, for Prometheus and Home Assistant,
 and tells the router which devices are paused.
 Amounts only: it never sees which websites or apps are used."""
-import json, os, re, subprocess, threading, time, urllib.request
+import html, json, os, re, subprocess, threading, time, urllib.parse, urllib.request
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 CONF = os.environ.get("NETREPORT_CONF", "/etc/netreport")
 STATE = os.environ.get("NETREPORT_STATE", "/var/lib/netreport/state.json")
 PORT = int(os.environ.get("NETREPORT_PORT", "9105"))
+PAGE_PORT = int(os.environ.get("NETREPORT_PAGE_PORT", "80"))
+ARP = os.environ.get("NETREPORT_ARP", "/proc/net/arp")
+LEASE = 6 * 3600        # how long the router hands out an address
+SLOTS = 40              # switches prepared in Home Assistant
+ONLINE, HIDE, REUSE = 600, 7 * 86400, 60 * 86400
 EVERY = 15
 ALLOWED = {"127.0.0.1", "192.168.88.245"}
 SSH = ["ssh", "-i", f"{CONF}/key", "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
@@ -29,8 +34,16 @@ def load(path, default):
 
 
 names = load(f"{CONF}/devices.json", {})          # mac -> {"id":..., "name":...}
-state = load(STATE, {"dev": {}, "names": {}, "wan": {}})
+state = load(STATE, {"dev": {}, "wan": {}})
 state.setdefault("paused", [])
+if "slots" not in state:    # first start with the dynamic list: take over the 19 fixed switches
+    state["slots"], old = {}, state.pop("names", {})
+    for _m, _v in names.items():
+        if CAN_PAUSE.fullmatch(_v["id"]):
+            given = old.get(_v["id"], _v["name"])
+            state["slots"][_m] = {"id": _v["id"], "gen": 1, "seen": 0, "label": _v["name"], "host": "", "ha": "",
+                                  "claimed": given if given != _v["name"] else ""}
+state.setdefault("newest", None)
 live = {"pause_ok": False, "ok": False, "updated": 0, "speed": {}, "wan": (0.0, 0.0)}
 
 
@@ -46,12 +59,96 @@ def parse(text):
         if kind:
             for mac, b in LINE.findall(r):
                 out.setdefault(mac, {"up": 0, "down": 0})[kind] = int(b)
+    head, mark, tail = text.partition("\nLEASES\n")
+    leases = {}
+    for r in tail.splitlines():
+        p = r.split()
+        if len(p) >= 4 and re.fullmatch(r"([0-9a-f]{2}:){5}[0-9a-f]{2}", p[1]):
+            leases[p[1]] = (int(p[0]) - LEASE, p[2], "" if p[3] == "*" else p[3])
     if "set down {" not in text or "set up {" not in text:
         raise ValueError("counters missing on the router")
-    return wan, out
+    return wan, out, leases
 
 
-def update(wan, seen, now, gap):
+def clean(t, n=40):
+    """Names come from phones and people: keep letters, numbers and harmless signs only."""
+    return " ".join("".join(c if c.isalnum() or c in " .'’&()-+" else " " for c in str(t)).split())[:n].strip()
+
+
+def in_pool(ip):
+    m = re.fullmatch(r"192\.168\.88\.(\d+)", ip)
+    return bool(m) and 100 <= int(m.group(1)) <= 200
+
+
+def add_slot(mac, now):
+    """Gives a new device a free switch. Devices with a reserved address never get one."""
+    if mac in state["slots"]:
+        return state["slots"][mac]
+    if mac in names:
+        return None
+    used = {v["id"]: m for m, v in state["slots"].items()}
+    free = next((i for i in (f"internet_device_{n:02d}" for n in range(1, SLOTS + 1)) if i not in used), None)
+    gen = 1
+    if not free:    # all in use: take over the one away longest, if over 60 days and not paused
+        old = sorted((v["seen"], m) for m, v in state["slots"].items()
+                     if now - v["seen"] > REUSE and v["id"] not in state["paused"])
+        if not old:
+            print("no free switch for a new device", flush=True)
+            return None
+        gone = state["slots"].pop(old[0][1])
+        state["dev"].pop(old[0][1], None)
+        free, gen = gone["id"], gone["gen"] + 1
+    state["slots"][mac] = {"id": free, "gen": gen, "seen": now, "label": "", "host": "", "ha": "", "claimed": ""}
+    return state["slots"][mac]
+
+
+def see(leases, now):
+    for mac, (t, ip, host) in leases.items():
+        if not in_pool(ip) and mac not in state["slots"]:
+            continue
+        fresh = mac not in state["slots"]
+        v = add_slot(mac, now)
+        if v is None:
+            continue
+        v["seen"] = max(v["seen"], min(t, now))
+        if host:
+            v["host"] = clean(host.replace("-", " "))
+        if fresh:
+            state["newest"] = {"id": v["id"], "name": auto_name(mac, v), "at": int(now)}
+            print("new device:", v["id"], flush=True)
+
+
+def auto_name(mac, v):
+    if v["claimed"]:
+        return v["claimed"]
+    if v["label"] and not v["label"].startswith("Unknown"):
+        return v["label"]
+    if v["host"]:
+        same = sum(1 for x in state["slots"].values() if v["host"].lower() in (x["host"].lower(), x["label"].lower()))
+        return v["host"] + (" " + mac[-5:].replace(":", "") if same > 1 else "")
+    return v["label"] or "New device " + mac[-5:].replace(":", "")
+
+
+def slots(now):
+    o = {}
+    for mac, v in state["slots"].items():
+        t = datetime.fromtimestamp(v["seen"])
+        away = now - v["seen"]
+        if away < ONLINE:
+            st = "Online"
+        elif not v["seen"]:
+            st = "Not seen yet"
+        elif t.date() == datetime.fromtimestamp(now).date():
+            st = "Seen " + t.strftime("%I:%M %p").lstrip("0")
+        else:
+            st = f"Seen {t.day} {t.strftime('%b')}"
+        o[v["id"]] = {"name": auto_name(mac, v), "status": st,
+                      "visible": away < HIDE or v["id"] in state["paused"]}
+    return o
+
+
+def update(wan, seen, leases, now, gap):
+    see(leases, now.timestamp())
     day, month = now.strftime("%Y-%m-%d"), now.strftime("%Y-%m")
     speed = {}
     for mac in set(seen) | set(state["dev"]):
@@ -69,6 +166,8 @@ def update(wan, seen, now, gap):
             d["raw"][k] = raw
             for t in ("total", "today", "monthly"):
                 d[t][k] += add
+            if add and gap and k == "up" and mac in state["slots"]:
+                state["slots"][mac]["seen"] = now.timestamp()
             s[k] = add * 8 / gap / 1e6 if gap else 0.0
         speed[mac] = s
     w = state["wan"]
@@ -80,8 +179,11 @@ def update(wan, seen, now, gap):
 
 
 def ident(mac):
+    v = state["slots"].get(mac)
+    if v:
+        return v["id"] + (f"_{v['gen']}" if v["gen"] > 1 else ""), v["ha"] or auto_name(mac, v)
     n = names.get(mac, {"id": "mac_" + mac.replace(":", ""), "name": "New device " + mac[-5:]})
-    return n["id"], state["names"].get(n["id"], n["name"])
+    return n["id"], n["name"]
 
 
 def to_ha():
@@ -109,10 +211,14 @@ def save():
     os.replace(STATE + ".tmp", STATE)
 
 
+def fixed():
+    return {m for m, v in names.items() if not CAN_PAUSE.fullmatch(v["id"])}
+
+
 def push_pause():
     """Sends the complete list every time, so a restarted router is put right again."""
     with lock:
-        macs = sorted(m for m, v in names.items() if v["id"] in state["paused"] and CAN_PAUSE.fullmatch(v["id"]))
+        macs = sorted(m for m, v in state["slots"].items() if v["id"] in state["paused"] and m not in fixed())
     ok = False
     try:
         r = subprocess.run(PAUSE, input="\n".join(["v1", *macs, "end"]) + "\n", capture_output=True, text=True, timeout=12)
@@ -143,9 +249,9 @@ def loop():
             r = subprocess.run(SSH, capture_output=True, text=True, timeout=12)
             if r.returncode:
                 raise RuntimeError(r.stderr.strip()[-200:] or "router did not answer")
-            wan, seen = parse(r.stdout)
+            wan, seen, leases = parse(r.stdout)
             with lock:
-                update(wan, seen, datetime.now(), t - last if last else 0)
+                update(wan, seen, leases, datetime.now(), t - last if last else 0)
                 save()
             last = t
             to_ha()
@@ -183,7 +289,8 @@ def summary():
                     "today": round((d["today"]["down"] + d["today"]["up"]) / 1e9, 3),
                     "month": round((d["monthly"]["down"] + d["monthly"]["up"]) / 1e9, 3)})
     dev.sort(key=lambda x: (-(x["down"] + x["up"]), -x["today"]))
-    return {"ok": live["ok"], "pause_ok": live["pause_ok"], "paused": sorted(state["paused"]), "active": sum(1 for x in dev if x["down"] + x["up"] >= 0.1), "devices": dev}
+    return {"ok": live["ok"], "pause_ok": live["pause_ok"], "paused": sorted(state["paused"]),
+            "newest": state["newest"], "slots": slots(time.time()), "active": sum(1 for x in dev if x["down"] + x["up"] >= 0.1), "devices": dev}
 
 
 class H(BaseHTTPRequestHandler):
@@ -207,9 +314,8 @@ class H(BaseHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length", 0))
             new = json.loads(self.rfile.read(min(n, 20000)))
-            ids = {v["id"] for v in names.values()}
             if self.path == "/switches":   # "on" = internet, "off" = paused, anything else = no change
-                sw = {k: v for k, v in new.items() if k in ids and CAN_PAUSE.fullmatch(k) and v in ("on", "off")}
+                sw = {k: v for k, v in new.items() if CAN_PAUSE.fullmatch(k) and v in ("on", "off")}
                 with lock:
                     was = set(state["paused"])
                     now = (was - {k for k, v in sw.items() if v == "on"}) | {k for k, v in sw.items() if v == "off"}
@@ -219,12 +325,89 @@ class H(BaseHTTPRequestHandler):
                         print("paused now:", ", ".join(sorted(now)) or "nobody", flush=True)
                         wake.set()
                 return self.reply(204)
-            clean = {k: str(v)[:60] for k, v in new.items() if k in ids and v}
+            given = {k: clean(v) for k, v in new.items() if CAN_PAUSE.fullmatch(k)}
         except (ValueError, AttributeError):
             return self.reply(400)
         with lock:
-            state["names"].update(clean)
+            for v in state["slots"].values():   # empty = no name chosen in Home Assistant
+                if v["id"] in given:
+                    v["ha"] = given[v["id"]]
         self.reply(204)
+
+    def log_message(self, *a):
+        pass
+
+
+PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whose device is this?</title><style>
+body{{font:18px/1.5 system-ui,sans-serif;margin:0;background:#f3f5f7;color:#1b1f23}}main{{max-width:26rem;margin:8vh auto;padding:1.5rem;background:#fff;border-radius:16px}}
+h1{{font-size:1.5rem;margin:0 0 .5rem}}label{{display:block;font-weight:600;margin:1.2rem 0 .3rem}}input,button{{font:inherit;width:100%;box-sizing:border-box;padding:.8rem;border-radius:10px;border:1px solid #8a949e}}
+button{{margin-top:1rem;background:#0b6bcb;color:#fff;border:0;font-weight:600}}small{{color:#57606a}}
+@media(prefers-color-scheme:dark){{body{{background:#111417;color:#e8eaed}}main{{background:#1c2126}}input{{background:#111417;color:inherit}}small{{color:#a5afb9}}}}</style>
+<main><h1>{title}</h1>{body}</main></html>"""
+
+
+def mac_of(ip):
+    try:
+        with open(ARP) as f:
+            for r in f.readlines()[1:]:
+                p = r.split()
+                if p[0] == ip and p[3] != "00:00:00:00:00:00":
+                    return p[3].lower()
+    except (OSError, IndexError):
+        pass
+    return None
+
+
+class Page(BaseHTTPRequestHandler):
+    """Home page for naming the device that opens it. It can only name itself."""
+    timeout = 10
+
+    def out(self, code, title, body):
+        b = PAGE.format(title=title, body=body).encode()
+        self.send_response(code)
+        for k, v in (("Content-Type", "text/html; charset=utf-8"), ("Content-Length", str(len(b))), ("Cache-Control", "no-store"),
+                     ("X-Frame-Options", "DENY"), ("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'")):
+            self.send_header(k, v)
+        self.end_headers(); self.wfile.write(b)
+
+    def device(self):
+        ip = self.client_address[0]
+        mac = mac_of(ip)
+        with lock:
+            v = add_slot(mac, time.time()) if mac and (in_pool(ip) or mac in state["slots"]) else None
+            return mac, v, (v["ha"] or auto_name(mac, v)) if v else None
+
+    def do_GET(self):
+        if self.path.split("?")[0] != "/":
+            return self.out(404, "Not found", "<p>Open the main page instead.</p>")
+        mac, v, name = self.device()
+        if not v:
+            return self.out(200, "This device is already set up", "<p>It has a fixed name, so there is nothing to do here.</p>")
+        guess = "" if name.startswith(("New device", "Unknown")) else html.escape(name, quote=True)
+        self.out(200, "Whose device is this?", f"""<p>Now shown as <b>{html.escape(name)}</b>.</p>
+<form method="post" action="/"><label for="n">Name for this device</label><input id="n" name="n" maxlength="40" required autocomplete="off" placeholder="Ana's phone" value="{guess}">
+<button>Save</button></form><p><small>This name is shown on our home internet page, with how much data the device uses. It does not show websites or apps.</small></p>""")
+
+    def do_POST(self):
+        host = self.headers.get("Host", "")
+        if self.headers.get("Origin", "http://" + host) != "http://" + host:
+            return self.out(403, "Not allowed", "<p>Please open the page directly.</p>")
+        try:
+            n = int(self.headers.get("Content-Length", 0))
+        except ValueError:
+            n = 0
+        form = urllib.parse.parse_qs(self.rfile.read(max(0, min(n, 2000))).decode("utf-8", "replace"))
+        want = clean(form.get("n", [""])[0])
+        mac, v, _ = self.device()
+        if not v or not want:
+            return self.out(400, "Not saved", '<p>Please type a name.</p><p><a href="/">Try again</a></p>')
+        with lock:
+            v["claimed"] = want
+            shown = v["ha"] or want
+            save()
+        extra = "" if shown == want else f"<p>Kevin already named it <b>{html.escape(shown)}</b>, so that name stays.</p>"
+        self.out(200, "Thank you!", f"<p>Saved as <b>{html.escape(want)}</b>.</p>{extra}<p>You can close this page.</p>")
 
     def log_message(self, *a):
         pass
@@ -233,4 +416,5 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     threading.Thread(target=loop, daemon=True).start()
     threading.Thread(target=pause_loop, daemon=True).start()
+    threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", PAGE_PORT), Page).serve_forever, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()

@@ -26,6 +26,8 @@ ExecStart=/usr/local/bin/netreport
 Restart=always
 RestartSec=10
 NoNewPrivileges=yes
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 ProtectSystem=strict
 ReadWritePaths=/var/lib/netreport
 [Install]

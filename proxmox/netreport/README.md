@@ -22,9 +22,9 @@ flowchart LR
 
 | Where | What |
 |---|---|
-| Router | `/etc/netreport.nft` (counting) and `/etc/netpause.nft` ([pausing](../../network/internet-pause/README.md)), kept on upgrades. Two keys: one can only read the counters, one can only change the pause list. **No scripts, no schedules** |
+| Router | `/etc/netreport.nft` (counting) and `/etc/netpause.nft` ([pausing](../../network/internet-pause/README.md)), kept on upgrades. Two keys: one can only read the counters and the address list, one can only change the pause list. **No scripts, no schedules** |
 | Container 109 | `/usr/local/bin/netreport` (collector), Prometheus (history), Grafana (reports). 1 GB memory, 8 GB disk |
-| Home Assistant | [homeassistant.yaml](homeassistant.yaml), automation *Internet report: send device names* (every 5 minutes) |
+| Home Assistant | `/config/netreport.yaml` ([copy](homeassistant.yaml)) and three automations: *send device names*, *send switches*, *new device joined* |
 | Private, not in this repo | `/etc/netreport/key`, `/etc/netreport/webhook`, `/root/grafana-login.txt` in the container |
 
 ## Good to know
@@ -35,7 +35,8 @@ flowchart LR
 - If the laptop is off, internet still works. The router keeps counting, and the amounts are added to the day it comes back.
 - Devices upstairs are included. Traffic that stays at home is not.
 - A phone that changes its Wi-Fi address appears as "New device".
-- Only Home Assistant and the container itself may read the collector. Grafana needs a sign-in.
+- Only Home Assistant and the container itself may read the collector. Grafana needs a sign-in. The name page (port 80) is open to the home network and shows a device only its own name.
+- To update the collector or the Home Assistant file: copy this folder to the laptop server and run `bash update.sh`, then restart `netreport` and Home Assistant.
 
 ## Install again
 
