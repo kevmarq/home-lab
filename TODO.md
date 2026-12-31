@@ -27,6 +27,7 @@
 - [ ] Listening test for AirConnect after the buffer change. If the Nest Mini keeps disappearing from AirPlay, check which access point it uses. See [changelog](changelog/2026-12-30-airconnect-dropouts.md).
 - [ ] **Repeat the broadcast test on 31 Dec** (fix applied 30 Dec 13:36). If it fails again, go back to OpenWrt 24.10.4. See [changelog](changelog/2026-12-30-iot-wifi-and-inverter-logger.md).
 - [ ] **Watch the Sonoff S31 plugs until 2 Jan** (freezer, internet outlet, garage, refrigerator, pump). If one gets stuck again, go back to OpenWrt 24.10.4. See [changelog](changelog/2026-12-31-smart-plugs-dropping.md).
+- [ ] **Chest freezer never stops running:** check dial, lid, frost and temperature. See [changelog](changelog/2026-12-31-freezer-never-stops.md).
 - [ ] Watch the Wi-Fi for a day after the upgrade (until 2026-12-30 evening).
 - [ ] Copy the router backups from the laptop to a second safe place (they contain the Wi-Fi password: never this repo).
 - [ ] Check that the smart devices moved to their new fixed addresses (`.70`–`.77`).
