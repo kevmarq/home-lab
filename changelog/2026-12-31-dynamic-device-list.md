@@ -7,6 +7,7 @@
 - 17:35: Home Assistant restarted. Its settings are now in one file, `/config/netreport.yaml` ([copy](../proxmox/netreport/homeassistant.yaml)). Backup: `configuration.yaml.bak-20261231c`.
 - 21 spare switches and the automation *Internet report: new device joined* added.
 - Tested: 19 shown, 21 hidden; pause and resume; rename and undo; name page opens on the Mac. **Not seen yet:** a really new device joining, and its phone notification.
+- 18:10: QR code added to the bottom of the *Internet Access* page, under "Whose device is this?".
 - Details, diagram and rules: [internet-pause](../network/internet-pause/README.md).
 
 **Undo:** in Home Assistant put back `configuration.yaml.bak-20261231c` and restart. In container 109, copy `/root/netreport/netreport-before-dynamic` to `/usr/local/bin/netreport` and `/root/netreport/state-before-dynamic.json` to `/var/lib/netreport/state.json`, then `systemctl restart netreport`.
