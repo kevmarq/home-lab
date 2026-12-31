@@ -38,7 +38,8 @@ Pause, resume, damaged list, Home Assistant off, emergency off, protected camera
 
 ## Still to do
 
-- [ ] Kevin: names of the devices, and any schedules
+- [x] Names: start with the names the router shows (unnamed ones as "Unknown .173"). Kevin renames them later in Home Assistant. Switch IDs are neutral (`device_01`...) so renaming breaks nothing.
+- [ ] Kevin: any schedules (can also be added later)
 - [ ] Dashboard, switches, schedules and "allow 30 minutes" in Home Assistant
 - [ ] Private address and settings in `/etc/ha-pause.conf` (never in this repo)
 - [ ] Install after 2 Jan, with Kevin's yes, and test on one phone first
