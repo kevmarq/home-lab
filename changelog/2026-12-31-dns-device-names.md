@@ -1,13 +1,13 @@
 # 2026-12-31 — Device names in the DNS server (Technitium)
 
 > ### 💬 In plain words
-> The DNS server (the "phone book" of our network, on the small Raspberry Pi) only showed numbers like `192.168.88.68`. It now shows names for the house equipment, like `plug-freezer`. **Phones and tablets are not named there**, because that server also keeps a list of the sites each device looks up.
+> The DNS server (the "phone book" of our network, on the small Raspberry Pi) only showed numbers like `192.168.88.68`. It now shows names for the house equipment, like `plug-freezer`. For other devices it asks the router, if the device gave the router a name.
 
 ```mermaid
 flowchart LR
     T["📒 DNS server .254<br/>who is .68?"] --> L["Its own list<br/>46 house devices"]
     L --> N["plug-freezer"]
-    T -. "not set up: ask the router<br/>for phones too" .-> R["📶 Router"]
+    T -- "not in the list" --> R["📶 Router"]
 ```
 
 ## What was wrong
@@ -23,8 +23,12 @@ Technitium has its own reverse zone `88.168.192.in-addr.arpa` with a single name
 
 - The app *Query Logs (Sqlite)* is **on**: last 10,000 lookups, up to 7 days, with the device address on each line. Only its settings were read, not the log.
 
-## Open choice for Kevin
+## Router names, changed by Kevin about 20:00
 
-Let Technitium ask the router (convert the zone to a *Conditional Forwarder* to 192.168.88.1). Then every device has its name, always up to date. Suggested only together with switching the query log off, so there is no list of sites per person.
+- Kevin converted the zone to a *Conditional Forwarder* with a `FWD` record to 192.168.88.1, so Technitium asks the router for names that are not in its own list.
+- Checked 20:02, read only: sites open, house names kept, and a name known only to the router (`iphone.lan`) shows on the dashboard.
+- The query log is still on, so its lines can now be matched to device names.
 
-**Undo:** in the zone, delete the PTR records in names.zone.
+**Undo this part:** delete the `FWD` record, then *Options → Convert Zone → Primary*. Check that the names are still there; if not, import [names.zone](../network/dns/names.zone).
+
+**Undo the 46 names:** in the zone, delete the PTR records in names.zone.
