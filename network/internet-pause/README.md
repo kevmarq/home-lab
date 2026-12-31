@@ -1,49 +1,59 @@
 # Internet pause dashboard
 
 > ### 💬 In plain words
-> A page in Home Assistant with one internet switch per phone, tablet, TV or computer. Switch it off and that device has no internet, even with a VPN. It can still use things at home. Cameras, smart plugs and the inverter can never be paused by accident.
+> In Home Assistant, the *Internet Access* page has one internet switch per phone, tablet, TV and computer. Switch it off and that device has no internet, even with a VPN. It can still use things at home. Cameras, smart plugs and the inverter cannot be paused.
 >
-> **Status, 31 Dec 2026: the page exists, but the router part is NOT installed, so nothing is blocked.** Planned after 2 Jan, when we know which router version we keep.
+> **Status: working since 31 Dec 2026, 16:58.**
 
 ```mermaid
 flowchart LR
-    U["🧑 Switch in<br/>Home Assistant"] --> F["📄 List of paused devices"]
-    F -- "router looks every 15 s" --> R["📶 Router"]
+    U["🧑 Switch in<br/>Home Assistant"] --> C["📦 netreport .236"]
+    C -- "key that can only<br/>change the pause list" --> R["📶 Router"]
     R -- "paused" --> X["❌ Internet"]
     R -- "always" --> H["🏠 Things at home"]
 ```
 
-| File | Where it goes | What it does |
-|---|---|---|
-| [ha-pause](ha-pause) | router `/usr/bin/ha-pause` | reads the list and blocks |
-| [internet_pause.py](internet_pause.py) | Home Assistant `/config/` | writes the list |
-
 ## Rules
 
+- Works within a second or two. The status box on the page updates within 15 seconds.
 - Devices are recognised by hardware (MAC) address. **No static IP needed.** Phones must use a *Fixed* Wi-Fi address, not *Rotating*.
-- Devices with a reserved address are protected, except those named in `ALLOW` (TV, mini PC).
-- If Home Assistant is off, the last list stays. After a router restart nothing is paused until it answers.
-- Emergency off, on the router: `ha-pause --off`, and remove its cron line.
+- Only the 19 switches below can be paused. The container refuses anything else.
+- The block sits before the router's fast path, so a playing video stops too. It is separate from the firewall.
+- If Home Assistant or the laptop is off, paused devices **stay** paused. If the router restarts, everyone has internet until the container sends the list again (up to a minute; longer if the laptop is off).
+- Paused devices keep their Wi-Fi and home address.
 
-## Tested here
+## Tested on the real router, 31 Dec
 
-Pause, resume, damaged list, Home Assistant off, emergency off, protected camera, allowed TV: all as expected.
-**Not tested yet:** the real router, including stopping a video that is already playing (flow offloading).
+| Test | Result |
+|---|---|
+| Pause during a 99 MB download (container 109) | Download stopped at once |
+| Home Assistant while paused | Reachable |
+| Resume | Download continued and finished |
+| Switch on the page | List on the router changed |
+| Asking to pause the freezer plug and inverter (test copy) | Refused |
 
 ## Not covered
 
 - Mobile data, and the Globe modem's own Wi-Fi if it is on
-- A phone that changes its Wi-Fi address, until "new devices need approval" is added
-- Upstairs access points are covered, because their internet also goes through the router
+- A phone that changes its Wi-Fi address. "New devices need approval" is not built yet
+- Schedules and "allow 30 minutes" are not built yet
 
-## Still to do
+## Emergency: give everyone internet
 
-- [x] Names: start with the names the router shows (unnamed ones as "Unknown .173"). Kevin renames them later in Home Assistant. Switch IDs are neutral (`device_01`...) so renaming breaks nothing.
-- [ ] Kevin: any schedules (can also be added later)
-- [x] Dashboard "Internet Access" (admins only) with 19 switches, 31 Dec 16:18. **The switches block nothing yet.**
-- [ ] Schedules and "allow 30 minutes" in Home Assistant
-- [ ] Private address and settings in `/etc/ha-pause.conf` (never in this repo)
-- [ ] Install after 2 Jan, with Kevin's yes, and test on one phone first
+1. On the page: *Internet on for all*
+2. If that does not work, on the router: `nft delete table netdev netpause`. The container puts it back within a minute, so also stop it on the laptop server: `pct stop 109`
+
+## Turn it off for good
+
+```sh
+# router
+sed -i '/netreport-pause$/d' /etc/dropbear/authorized_keys; sed -i '/netpause.nft/d' /etc/sysupgrade.conf
+nft delete table netdev netpause; rm /etc/netpause.nft
+```
+
+Then in Home Assistant delete the automation *Internet pause: send switches*.
+
+Files: [netpause.nft](../../proxmox/netreport/netpause.nft), [collector.py](../../proxmox/netreport/collector.py), [key text](../../proxmox/netreport/router-pause-key-prefix.txt).
 
 ## Switches
 

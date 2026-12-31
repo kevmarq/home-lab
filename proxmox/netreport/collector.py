@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Reads per-device data counters from the router, for Prometheus and Home Assistant.
+"""Reads per-device data counters from the router, for Prometheus and Home Assistant,
+and tells the router which devices are paused.
 Amounts only: it never sees which websites or apps are used."""
 import json, os, re, subprocess, threading, time, urllib.request
 from datetime import datetime
@@ -12,6 +13,9 @@ EVERY = 15
 ALLOWED = {"127.0.0.1", "192.168.88.245"}
 SSH = ["ssh", "-i", f"{CONF}/key", "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes",
        "-o", f"UserKnownHostsFile={CONF}/known_hosts", "-o", "ConnectTimeout=6", "root@192.168.88.1", "read"]
+PAUSE = [a.replace(f"{CONF}/key", f"{CONF}/pause_key") for a in SSH]
+CAN_PAUSE = re.compile(r"internet_device_\d\d")   # only the switches on the Internet Access page
+wake = threading.Event()
 lock = threading.Lock()
 LINE = re.compile(r"((?:[0-9a-f]{2}:){5}[0-9a-f]{2}) counter packets \d+ bytes (\d+)")
 
@@ -26,7 +30,8 @@ def load(path, default):
 
 names = load(f"{CONF}/devices.json", {})          # mac -> {"id":..., "name":...}
 state = load(STATE, {"dev": {}, "names": {}, "wan": {}})
-live = {"ok": False, "updated": 0, "speed": {}, "wan": (0.0, 0.0)}
+state.setdefault("paused", [])
+live = {"pause_ok": False, "ok": False, "updated": 0, "speed": {}, "wan": (0.0, 0.0)}
 
 
 def parse(text):
@@ -104,6 +109,32 @@ def save():
     os.replace(STATE + ".tmp", STATE)
 
 
+def push_pause():
+    """Sends the complete list every time, so a restarted router is put right again."""
+    with lock:
+        macs = sorted(m for m, v in names.items() if v["id"] in state["paused"] and CAN_PAUSE.fullmatch(v["id"]))
+    ok = False
+    try:
+        r = subprocess.run(PAUSE, input="\n".join(["v1", *macs, "end"]) + "\n", capture_output=True, text=True, timeout=12)
+        ok = r.returncode == 0 and r.stdout.strip() == f"paused {len(macs)}"
+        if not ok:
+            print("pause list not accepted:", (r.stdout + r.stderr).strip()[-200:], flush=True)
+    except (OSError, subprocess.SubprocessError) as e:
+        print("pause list not sent:", type(e).__name__, flush=True)
+    with lock:
+        live["pause_ok"] = ok
+    return ok
+
+
+def pause_loop():
+    if not os.path.exists(f"{CONF}/pause_key"):
+        return
+    while True:
+        wake.clear()
+        ok = push_pause()
+        wake.wait(60 if ok else 10)
+
+
 def loop():
     last = None
     while True:
@@ -152,7 +183,7 @@ def summary():
                     "today": round((d["today"]["down"] + d["today"]["up"]) / 1e9, 3),
                     "month": round((d["monthly"]["down"] + d["monthly"]["up"]) / 1e9, 3)})
     dev.sort(key=lambda x: (-(x["down"] + x["up"]), -x["today"]))
-    return {"ok": live["ok"], "active": sum(1 for x in dev if x["down"] + x["up"] >= 0.1), "devices": dev}
+    return {"ok": live["ok"], "pause_ok": live["pause_ok"], "paused": sorted(state["paused"]), "active": sum(1 for x in dev if x["down"] + x["up"] >= 0.1), "devices": dev}
 
 
 class H(BaseHTTPRequestHandler):
@@ -170,13 +201,24 @@ class H(BaseHTTPRequestHandler):
                 return self.reply(200, json.dumps(summary()).encode(), "application/json")
         self.reply(404)
 
-    def do_POST(self):  # names chosen in Home Assistant
-        if self.client_address[0] not in ALLOWED or self.path != "/names":
+    def do_POST(self):  # names and switches from Home Assistant
+        if self.client_address[0] not in ALLOWED or self.path not in ("/names", "/switches"):
             return self.reply(403)
         try:
             n = int(self.headers.get("Content-Length", 0))
             new = json.loads(self.rfile.read(min(n, 20000)))
             ids = {v["id"] for v in names.values()}
+            if self.path == "/switches":   # "on" = internet, "off" = paused, anything else = no change
+                sw = {k: v for k, v in new.items() if k in ids and CAN_PAUSE.fullmatch(k) and v in ("on", "off")}
+                with lock:
+                    was = set(state["paused"])
+                    now = (was - {k for k, v in sw.items() if v == "on"}) | {k for k, v in sw.items() if v == "off"}
+                    state["paused"] = sorted(now)
+                    if now != was:
+                        save()
+                        print("paused now:", ", ".join(sorted(now)) or "nobody", flush=True)
+                        wake.set()
+                return self.reply(204)
             clean = {k: str(v)[:60] for k, v in new.items() if k in ids and v}
         except (ValueError, AttributeError):
             return self.reply(400)
@@ -190,4 +232,5 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     threading.Thread(target=loop, daemon=True).start()
+    threading.Thread(target=pause_loop, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()

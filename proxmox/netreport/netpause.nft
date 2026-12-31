@@ -1,0 +1,12 @@
+# Blocks the internet for paused devices, before the fast path. Things at home still work.
+# The list is filled by the netreport container. Not part of the firewall.
+table netdev netpause {
+ set macs { type ether_addr; size 64; }
+ chain pin { type filter hook ingress device "br-lan" priority -30; policy accept; }
+ chain pout { type filter hook egress device "br-lan" priority -10; policy accept; }
+}
+flush chain netdev netpause pin
+flush chain netdev netpause pout
+add rule netdev netpause pin ether saddr @macs ip daddr != { 192.168.88.0/24, 224.0.0.0/3 } counter drop
+add rule netdev netpause pin ether saddr @macs ip6 daddr != { fe80::/10, ff00::/8 } counter drop
+add rule netdev netpause pout ether daddr @macs ip saddr != 192.168.88.0/24 counter drop

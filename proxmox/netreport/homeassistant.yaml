@@ -8,7 +8,7 @@ rest:
         unique_id: internet_devices_active
         icon: mdi:devices
         value_template: "{{ value_json.active }}"
-        json_attributes: [ok, devices]
+        json_attributes: [ok, pause_ok, paused, devices]
 rest_command:
   internet_device_names:
     url: http://192.168.88.236:9105/names
@@ -16,6 +16,12 @@ rest_command:
     content_type: application/json
     payload: >-
       {% set ns = namespace(d={}) %}{% for s in states.input_boolean if s.object_id.startswith('internet_device_') %}{% set ns.d = dict(ns.d, **{s.object_id: s.name}) %}{% endfor %}{{ ns.d | to_json }}
+  internet_switches:
+    url: http://192.168.88.236:9105/switches
+    method: POST
+    content_type: application/json
+    payload: >-
+      {% set ns = namespace(d={}) %}{% for s in states.input_boolean if s.object_id.startswith('internet_device_') %}{% set ns.d = dict(ns.d, **{s.object_id: s.state}) %}{% endfor %}{{ ns.d | to_json }}
 recorder:
   exclude:
     entities:

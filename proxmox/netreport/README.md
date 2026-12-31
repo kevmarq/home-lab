@@ -22,7 +22,7 @@ flowchart LR
 
 | Where | What |
 |---|---|
-| Router | `/etc/netreport.nft` (counting rules, kept on upgrades) and one key that can only read the counters. **No scripts, no schedules** |
+| Router | `/etc/netreport.nft` (counting) and `/etc/netpause.nft` ([pausing](../../network/internet-pause/README.md)), kept on upgrades. Two keys: one can only read the counters, one can only change the pause list. **No scripts, no schedules** |
 | Container 109 | `/usr/local/bin/netreport` (collector), Prometheus (history), Grafana (reports). 1 GB memory, 8 GB disk |
 | Home Assistant | [homeassistant.yaml](homeassistant.yaml), automation *Internet report: send device names* (every 5 minutes) |
 | Private, not in this repo | `/etc/netreport/key`, `/etc/netreport/webhook`, `/root/grafana-login.txt` in the container |
