@@ -281,7 +281,18 @@ def metrics():
             o.append(f'netreport_{k}_bytes{{id="{i}"}} {d[t]["down"] + d[t]["up"]}')
     if state["wan"]:
         o += [f'netreport_wan_down_bytes_total {state["wan"]["rx"]}', f'netreport_wan_up_bytes_total {state["wan"]["tx"]}']
-    return "\n".join(o + energy_metrics()) + "\n"
+    return "\n".join(o + energy_metrics() + bill_metrics()) + "\n"
+
+
+def bill_metrics():
+    """PALECO bills, from /etc/netreport/bills.json. Add a line there for each new bill."""
+    o = []
+    for b in load(f"{CONF}/bills.json", []):
+        m = f'{{month="{q(str(b["month"]))}"}}'
+        o += [f'paleco_bill_php{m} {b["php"]}', f'paleco_bill_kwh{m} {b["kwh"]}', f'paleco_bill_rate{m} {b["php"] / b["kwh"]:.4f}']
+        if b.get("own_kwh") is not None:
+            o += [f'paleco_bill_own_kwh{m} {b["own_kwh"]}', f'paleco_bill_own_hours_percent{m} {b["own_hours_percent"]}']
+    return o
 
 
 def take_energy(raw):
@@ -296,8 +307,21 @@ def take_energy(raw):
             continue
         if value - value == 0:
             rows.append((name, clean(label), value))
+    now = time.time()
     with lock:
-        energy.update(at=time.time(), rows=rows)
+        grid = next((v for n, l, v in rows if (n, l) == ("home_power_watts", "Grid")), None)
+        if grid is not None:    # mains total: power x time (the meter's own total has false jumps)
+            m = state.get("meter")
+            if m is None:
+                m = load(f"{CONF}/meter_start.json", {"kwh": 0.0, "at": now})
+                m["watts"] = grid
+                m["first"] = True
+            gap = now - m["at"]
+            if 0 < gap <= (7200 if m.pop("first", False) else 600):   # longer: unknown, so not counted
+                m["kwh"] += max(0.0, m["watts"] + grid) / 2 * gap / 3.6e6
+            state["meter"] = {"kwh": m["kwh"], "at": now, "watts": grid}
+            rows.append(("home_energy_kwh_total", "PALECO meter", round(m["kwh"], 4)))
+        energy.update(at=now, rows=rows)
 
 
 def energy_metrics():

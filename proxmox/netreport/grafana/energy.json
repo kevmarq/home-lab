@@ -31,7 +31,8 @@
      },
      "expr": "home_power_watts{source=\"Solar\"}",
      "legendFormat": "",
-     "refId": "A"
+     "refId": "A",
+     "instant": true
     }
    ],
    "description": "",
@@ -79,7 +80,8 @@
      },
      "expr": "home_power_watts{source=\"House\"}",
      "legendFormat": "",
-     "refId": "A"
+     "refId": "A",
+     "instant": true
     }
    ],
    "description": "",
@@ -127,10 +129,11 @@
      },
      "expr": "home_power_watts{source=\"Grid\"}",
      "legendFormat": "",
-     "refId": "A"
+     "refId": "A",
+     "instant": true
     }
    ],
-   "description": "",
+   "description": "Power through the main PALECO wire.",
    "options": {
     "reduceOptions": {
      "calcs": [
@@ -175,7 +178,8 @@
      },
      "expr": "home_battery_percent",
      "legendFormat": "",
-     "refId": "A"
+     "refId": "A",
+     "instant": true
     }
    ],
    "description": "",
@@ -205,7 +209,7 @@
   },
   {
    "id": 5,
-   "title": "Grid cost, chosen time",
+   "title": "PALECO cost",
    "type": "stat",
    "datasource": {
     "type": "prometheus",
@@ -223,12 +227,13 @@
       "type": "prometheus",
       "uid": "netreport"
      },
-     "expr": "increase(home_energy_kwh_total{source=\"Grid\"}[$__range]) * scalar(home_rate_php)",
+     "expr": "sum(sum_over_time(((sum(increase(home_energy_kwh_total{source=\"PALECO meter\"}[3h]))/3) * scalar(home_rate_php))[$__range:1h]))",
      "legendFormat": "",
-     "refId": "A"
+     "refId": "A",
+     "instant": true
     }
    ],
-   "description": "Energy from PALECO times the rate set in Home Assistant now. An estimate, not the bill.",
+   "description": "Energy through the main PALECO wire, times the rate at that time. Rates come from the bills, December 2025 to November 2026. Before that the December 2025 rate is used; after that, the rate in Home Assistant. An estimate, not the bill.",
    "options": {
     "reduceOptions": {
      "calcs": [
@@ -240,7 +245,7 @@
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "currencyPHP",
+     "unit": "prefix:\u20b1",
      "decimals": 0,
      "custom": {},
      "color": {
@@ -253,7 +258,7 @@
   },
   {
    "id": 6,
-   "title": "Saved by solar, chosen time",
+   "title": "Solar saved",
    "type": "stat",
    "datasource": {
     "type": "prometheus",
@@ -271,12 +276,13 @@
       "type": "prometheus",
       "uid": "netreport"
      },
-     "expr": "clamp_min(sum(increase(home_energy_kwh_total{source=\"House\"}[$__range])) - sum(increase(home_energy_kwh_total{source=\"Grid\"}[$__range])), 0) * scalar(home_rate_php)",
+     "expr": "sum(sum_over_time(((clamp_min(sum(increase(home_energy_kwh_total{source=\"House\"}[3h])) - sum(increase(home_energy_kwh_total{source=\"Grid\"}[3h])), 0)/3) * scalar(home_rate_php))[$__range:1h]))",
      "legendFormat": "",
-     "refId": "A"
+     "refId": "A",
+     "instant": true
     }
    ],
-   "description": "House use that did not come from PALECO, times the current rate. An estimate.",
+   "description": "House use that did not come from PALECO, times the rate at that time. Since 26 August 2026. An estimate.",
    "options": {
     "reduceOptions": {
      "calcs": [
@@ -288,7 +294,7 @@
    },
    "fieldConfig": {
     "defaults": {
-     "unit": "currencyPHP",
+     "unit": "prefix:\u20b1",
      "decimals": 0,
      "custom": {},
      "color": {
@@ -654,13 +660,13 @@
       "type": "prometheus",
       "uid": "netreport"
      },
-     "expr": "increase(home_energy_kwh_total{source=~\"Solar|House|Grid\"}[1d] offset -16h)",
+     "expr": "increase(home_energy_kwh_total{source=~\"Solar|House|PALECO meter\"}[1d] offset -16h)",
      "legendFormat": "{{source}}",
      "refId": "A",
      "interval": "1d"
     }
    ],
-   "description": "Midnight to midnight, Philippine time. Choose Last 7 days or more.",
+   "description": "Midnight to midnight, Philippine time. Choose Last 7 days or more. PALECO since April 2025, solar since 26 August 2026.",
    "options": {
     "legend": {
      "displayMode": "list",
@@ -770,6 +776,69 @@
         }
        }
       ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "PALECO meter"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "red"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "House"
+      },
+      "properties": [
+       {
+        "id": "custom.drawStyle",
+        "value": "line"
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 2
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 0
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "always"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "PALECO meter"
+      },
+      "properties": [
+       {
+        "id": "custom.drawStyle",
+        "value": "line"
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 2
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 0
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "always"
+       }
+      ]
      }
     ]
    },
@@ -842,7 +911,7 @@
    },
    "gridPos": {
     "x": 0,
-    "y": 31,
+    "y": 41,
     "w": 24,
     "h": 9
    },
@@ -875,6 +944,339 @@
      "custom": {}
     },
     "overrides": []
+   }
+  },
+  {
+   "id": 13,
+   "title": "PALECO bills: billed and measured here",
+   "type": "barchart",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 31,
+    "w": 12,
+    "h": 10
+   },
+   "description": "Our readings are incomplete for June to October 2026, most of all August.",
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "paleco_bill_kwh",
+     "refId": "A",
+     "instant": true,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "paleco_bill_own_kwh",
+     "refId": "B",
+     "instant": true,
+     "format": "table"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "joinByField",
+     "options": {
+      "byField": "month",
+      "mode": "outer"
+     }
+    },
+    {
+     "id": "filterFieldsByName",
+     "options": {
+      "include": {
+       "names": [
+        "month",
+        "Value #A",
+        "Value #B"
+       ]
+      }
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "renameByName": {
+       "month": "Bill",
+       "Value #A": "PALECO bill",
+       "Value #B": "Our meter"
+      }
+     }
+    },
+    {
+     "id": "sortBy",
+     "options": {
+      "sort": [
+       {
+        "field": "Bill"
+       }
+      ]
+     }
+    }
+   ],
+   "options": {
+    "xField": "Bill",
+    "orientation": "vertical",
+    "showValue": "auto",
+    "groupWidth": 0.8,
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    },
+    "xTickLabelRotation": -45
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: kWh",
+     "decimals": 0
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "PALECO bill"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "red"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Our meter"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "blue"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "title": "PALECO bills",
+   "type": "table",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "netreport"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 31,
+    "w": 12,
+    "h": 10
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "paleco_bill_php",
+     "refId": "A",
+     "instant": true,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "paleco_bill_kwh",
+     "refId": "B",
+     "instant": true,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "paleco_bill_rate",
+     "refId": "C",
+     "instant": true,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "paleco_bill_own_kwh",
+     "refId": "D",
+     "instant": true,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "netreport"
+     },
+     "expr": "paleco_bill_own_hours_percent",
+     "refId": "E",
+     "instant": true,
+     "format": "table"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "joinByField",
+     "options": {
+      "byField": "month",
+      "mode": "outer"
+     }
+    },
+    {
+     "id": "filterFieldsByName",
+     "options": {
+      "include": {
+       "names": [
+        "month",
+        "Value #A",
+        "Value #B",
+        "Value #C",
+        "Value #D",
+        "Value #E"
+       ]
+      }
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "renameByName": {
+       "month": "Bill",
+       "Value #A": "Total",
+       "Value #B": "Billed",
+       "Value #C": "Per kWh",
+       "Value #D": "Ours",
+       "Value #E": "Our data"
+      }
+     }
+    },
+    {
+     "id": "sortBy",
+     "options": {
+      "sort": [
+       {
+        "field": "Bill"
+       }
+      ]
+     }
+    }
+   ],
+   "options": {
+    "showHeader": true,
+    "sortBy": [
+     {
+      "displayName": "Bill",
+      "desc": true
+     }
+    ]
+   },
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 0,
+     "custom": {
+      "minWidth": 60,
+      "align": "right"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Total"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "prefix:\u20b1"
+       },
+       {
+        "id": "decimals",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Billed"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "suffix: kWh"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Per kWh"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "prefix:\u20b1"
+       },
+       {
+        "id": "decimals",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Ours"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "suffix: kWh"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Our data"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "percent"
+       }
+      ]
+     }
+    ]
    }
   }
  ],

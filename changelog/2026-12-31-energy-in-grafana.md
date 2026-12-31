@@ -20,6 +20,8 @@ flowchart LR
 
 ## Next: past data and bills
 
+> **Done the same evening:** see [past data and bills](2026-12-31-energy-history-and-bills.md).
+
 Home Assistant already holds daily totals: house meter since 9 Apr 2025, inverter since 26 Aug 2026, plugs and battery since 5 Dec 2026, bedroom aircon since 22 Dec 2026. These can be loaded into Grafana together with old PALECO bills (dates, kWh, rate, total). Before that, the history limit of 400 days in container 109 must be raised.
 
 **Undo:** remove `method` and `payload_template` from `/config/netreport.yaml`, reload REST entities, and delete `/var/lib/grafana/dashboards/energy.json` in container 109.
