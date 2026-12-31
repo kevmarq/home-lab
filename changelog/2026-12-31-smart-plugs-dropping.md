@@ -47,3 +47,21 @@ uci commit wireless && wifi reload
 uci delete wireless.iot_radio0.disassoc_low_ack
 uci commit wireless && wifi reload
 ```
+
+## 11:20 — cause found: the broadcast fix of 30 Dec
+
+> ### 💬 In plain words
+> On 30 Dec we told the router to hand every "message to everyone" to each device one by one. That fixed the inverter, but it overloads the 2.4 GHz Wi-Fi and the small plugs. **The setting above (`disassoc_low_ack`) did not cure it.**
+
+| Smart devices dropping in Home Assistant (washing machine left out) | Drops |
+|---|---|
+| 20 hours **before** the fix (29 Dec 17:45 to 30 Dec 13:36) | **0** on all 8 |
+| First hour **after** it (13:40 to 14:45) | 9, seven of them the laundry switch, which was never moved to `emilyn-iot` |
+| 30 Dec 14:45 to 31 Dec 11:22 | **96** across the 8 devices |
+
+- Each Wi-Fi device receives 17 to 24 copied packets per second, even when idle. In 28 minutes each S31 got about 40,500 packets and sent about 3,600. About 1 in 9 failed.
+- The network has about 15 broadcast messages per second. More than half come from the Sonoffs announcing themselves, then the recorder (NVR).
+- 11:19: the garage plug (.67) stayed on Wi-Fi and answered pings, but had stopped announcing itself, so Home Assistant showed it as unavailable. The freezer did the same for 62 seconds.
+- So `emilyn-iot` itself is probably not the cause.
+
+**Proposed, waiting for Kevin:** remove `multicast_to_unicast=1` from all three Wi-Fi sections. Risk: the inverter logger and aircon may drop out again, as on 30 Dec before 13:36. The lasting fix would then be OpenWrt 24.10.4 (no longer supported) or a newer 25.12 release.
