@@ -34,7 +34,13 @@ The maker of a cloud is taken from the brand unless a name is listed. Server own
 
 1. **Who:** router page → *Status → Realtime Graphs → Connections*. Look for the device address going to an address outside `192.168.88.x`.
 2. **Names:** Technitium → *Logs → Query Logs*, *Client IP Address* = the device. It holds only the last few hours, and a device asks once and then stays connected, so an empty list does not mean silence.
-3. **How much:** a camera that sends hundreds of MB while nobody is watching remotely is worth a closer look.
+3. **How much:** a quiet camera here sends at most about 1 MB a day. **More than about 20 MB in a day, with nobody watching from outside and cloud recording off, is worth a closer look.** (The first version said "hundreds of MB". That is about one hour of full video and would miss short clips or sound.)
+
+### Checked at 20:55
+
+- TP-Link staff give about 300 MB for one hour of 1080p live view, about 5 MB a minute ([forum answer](https://community.tp-link.com/en/home/forum/topic/269488)).
+- Each camera sent 0 to 0.4 KB in the minute measured, the recorder 1.9 KB. Total since 16:33: 201 KB at most for one camera, 662 KB for the recorder.
+- `.32` and `.33` sent nothing at all since 16:33. The reason was not checked.
 
 ## Limits
 
