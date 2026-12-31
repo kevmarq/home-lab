@@ -44,3 +44,4 @@
 249 3600 IN PTR wifi-room-1.home.lan.
 250 3600 IN PTR inverter-logger.home.lan.
 252 3600 IN PTR wifi-room-3.home.lan.
+254 3600 IN PTR dns.home.lan.

@@ -25,7 +25,7 @@ flowchart TB
     R24 -. Wi-Fi .-> TAPO["Tapo cameras · IoT · phones"]
     R24 -. Wi-Fi .-> LOG["Inverter logger .250"]
     GW --> HA["Home Assistant .245"]
-    GW --> DNS["pi2b .254 (DNS)"]
+    GW --> DNS["dns.home.lan .254 (DNS)"]
 ```
 
 ## Router (OpenWrt)
