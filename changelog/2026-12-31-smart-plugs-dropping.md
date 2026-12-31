@@ -64,10 +64,32 @@ uci commit wireless && wifi reload
 - 11:19: the garage plug (.67) stayed on Wi-Fi and answered pings, but had stopped announcing itself, so Home Assistant showed it as unavailable. The freezer did the same for 62 seconds.
 - So `emilyn-iot` itself is probably not the cause.
 
-**Proposed, waiting for Kevin:** remove `multicast_to_unicast=1` from all three Wi-Fi sections. Risk: the inverter logger and aircon may drop out again, as on 30 Dec before 13:36. The lasting fix would then be OpenWrt 24.10.4 (no longer supported) or a newer 25.12 release.
+**Approved by Kevin and done at 12:08:** remove `multicast_to_unicast=1` from all three Wi-Fi sections. Risk: the inverter logger and aircon may drop out again, as on 30 Dec before 13:36. The lasting fix would then be OpenWrt 24.10.4 (no longer supported) or a newer 25.12 release.
 
 ### 11:55 — garage plug stuck again
 
 - Garage / CCTV plug (.67): off in Home Assistant 11:19:02 for about 4 minutes, then again from 11:39:58 and still off. It has left the Wi-Fi and does not answer.
 - It had been replugged at 10:48, so replugging alone lasts less than an hour. `disassoc_low_ack=0` did not prevent it.
 - The other S31 plugs and the Tuya garage light switch (.76) are online.
+
+## 12:08 — broadcast fix removed
+
+```sh
+# What was changed on the router (done through its web page)
+uci delete wireless.default_radio0.hostapd_bss_options
+uci delete wireless.default_radio1.hostapd_bss_options
+uci delete wireless.iot_radio0.hostapd_bss_options
+uci commit wireless && wifi reload
+```
+
+| | With the fix | Without it (12:18) |
+|---|---|---|
+| Packets sent to each smart plug | about 24 per second | under 3 per second |
+
+- All 9 `emilyn-iot` devices rejoined, **including the stuck garage plug, without a replug**. The front house light (.61) rejoined about 5 minutes later.
+- The inverter logger and aircon answered at 12:18.
+- `disassoc_low_ack=0` is still set on `emilyn-iot`.
+
+**Undo:** `uci add_list wireless.<section>.hostapd_bss_options='multicast_to_unicast=1'` for the same three sections, then commit and reload.
+
+**Watch:** the inverter logger (.250) and aircon (.246), which had trouble before the fix on 30 Dec. If they drop out again, go back to OpenWrt 24.10.4.

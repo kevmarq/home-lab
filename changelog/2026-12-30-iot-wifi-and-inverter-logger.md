@@ -1,5 +1,7 @@
 # 2026-12-30 — Inverter readings lost, and a new Wi-Fi name for smart devices
 
+> **Update 31 Dec, 12:08:** the broadcast fix described here was **removed**. It made the smart plugs drop. See [31 Dec](2026-12-31-smart-plugs-dropping.md).
+
 > ### 💬 In plain words
 > The solar numbers disappeared for 17 minutes. At first we blamed the Wi-Fi box in room 3. Later tests point to the main router: its Wi-Fi sometimes loses "announcements to everyone", so devices cannot find each other. We added a second Wi-Fi name, **emilyn-iot**, that only the main router has. Smart devices that use it cannot jump to another box. Phones stay on **emilyn**.
 
