@@ -22,3 +22,17 @@ flowchart LR
 - Sun height at noon: about 57° on 1 Jan, close to overhead in late August and mid April (worked out from latitude 9.7°).
 - **Not checked:** panel model, number, tilt, direction, dust and shade. The 12 kWp is Kevin's figure.
 - **Look closer if:** one string is more than about 15 % below the other at noon under a clear sky, or a clear noon in March or April stays under 8 kW while the battery still has room.
+
+## By month (readings start 26 Aug 2026)
+
+| Month | Days counted | Average a day | Best day | Lowest day | Best hour |
+|---|---|---|---|---|---|
+| Aug (from 27th) | 5 | 40.6 kWh | 50.0 | 36.2 | 8.4 kW |
+| Sep | 26 | 35.3 kWh | 49.1 | 18.2 | 8.9 kW |
+| Oct | 28 | 28.8 kWh | 44.9 | 14.9 | 9.0 kW |
+| Nov | 30 | 33.4 kWh | 55.9 | 15.2 | 8.7 kW |
+| Dec | 31 | 40.0 kWh | 54.6 | 12.8 | 8.2 kW |
+
+- Total 26 Aug to 31 Dec: 4,312 kWh.
+- Days with missing daytime readings are left out of the averages.
+- This is solar **used or stored**, not what the panels could give. With the battery full, the inverter holds solar back: about 2.5 daytime hours a day in Nov and Dec, 1 hour in Aug to Oct.
