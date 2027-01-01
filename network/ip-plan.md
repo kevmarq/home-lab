@@ -63,9 +63,9 @@ Source: OpenWrt `/etc/config/dhcp` host entries, 2026-12-29.
 | 192.168.88.245 | 02:3F:72:7B:91:8B (VM)<br/>B8:27:EB:EF:3E:6E (old Pi) | hass-old | Home Assistant (port 8123), virtual machine on the laptop server. The old Pi shares this entry as a spare: **never run both at once** |
 | 192.168.88.246 | F8:2A:53:83:34:12 | airconmasterbedroom | Midea AC |
 | 192.168.88.247 | F4:28:9D:7D:21:6B | home-miniPC | |
-| 192.168.88.249 | 84:06:FA:DD:3B:A0 | fiberhome-box | Access point, almost certainly 2F room 1. Address set on the box itself and reserved on the router (2026-12-30) |
+| 192.168.88.249 | 84:06:FA:DD:3B:A0 | fiberhome-box | PLDT modem used as access point, 2F room 1 (confirmed by Kevin 2027-01-01). Address set on the box itself and reserved on the router (2026-12-30) |
 | 192.168.88.250 | 74:E9:D8:E0:AE:80 | solar-inverter | Solarman LSW-5 logger (local port 8899) |
-| 192.168.88.251 | FC:3F:FC:78:0D:37 | ap-rm1-2f | Access point, 2F room 1 |
+| 192.168.88.251 | FC:3F:FC:78:0D:37 | ap-rm1-2f | Old entry for 2F room 1. The access point there now is .249 |
 | 192.168.88.252 | 6C:A4:D1:DE:EE:80 | ap-rm3-2f | PLDT Fiberhome HG6245D as AP, 2F room 3 |
 | 192.168.88.253 | 00:15:5D:38:01:01 | homeassistant | MAC prefix 00:15:5D = Hyper-V virtual machine |
 | 192.168.88.254 | B8:27:EB:53:D2:F7 | pi2b | Raspberry Pi — primary DNS handed out by DHCP |
