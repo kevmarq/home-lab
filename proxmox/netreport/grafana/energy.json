@@ -227,7 +227,7 @@
       "type": "prometheus",
       "uid": "netreport"
      },
-     "expr": "sum(sum_over_time(((sum(increase(home_energy_kwh_total{source=\"PALECO meter\"}[3h]))/3) * scalar(home_rate_php))[$__range:1h]))",
+     "expr": "sum(sum_over_time(((sum(increase(home_energy_kwh_total{source=\"PALECO meter\"}[3h]))/3) * max(last_over_time(home_rate_php[3h])))[$__range:1h]))",
      "legendFormat": "",
      "refId": "A",
      "instant": true
@@ -276,7 +276,7 @@
       "type": "prometheus",
       "uid": "netreport"
      },
-     "expr": "sum(sum_over_time(((clamp_min(sum(increase(home_energy_kwh_total{source=\"House\"}[3h])) - sum(increase(home_energy_kwh_total{source=\"Grid\"}[3h])), 0)/3) * scalar(home_rate_php))[$__range:1h]))",
+     "expr": "sum(sum_over_time(((clamp_min(sum(increase(home_energy_kwh_total{source=\"House\"}[3h])) - sum(increase(home_energy_kwh_total{source=\"Grid\"}[3h])), 0)/3) * max(last_over_time(home_rate_php[3h])))[$__range:1h]))",
      "legendFormat": "",
      "refId": "A",
      "instant": true
