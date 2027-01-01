@@ -72,7 +72,7 @@ flowchart LR
         GWR["Main router"]
     end
     subgraph L11["Lane 3 — channel 11"]
-        A1["ap-rm1-2f (room 1)<br/>when back online"]
+        A1["PLDT box .249 (room 1)"]
     end
 ```
 
@@ -84,7 +84,7 @@ flowchart LR
 |---|---|---|---|
 | Router (gateway) | **6** | 20 MHz (HE20) | WPA2-PSK (CCMP) |
 | ap-rm3-2f (.252) | **1** | 20 MHz | WPA/WPA2 mixed TKIP+AES (locked by PLDT firmware) |
-| ap-rm1-2f (.251) | **11** (planned) | 20 MHz | — set when back online |
+| PLDT box, room 1 (.249) | **11** (fixed 2027-01-01, was automatic) | 20 MHz | WPA/WPA2 mixed TKIP+AES, Band Steering on |
 
 ### 5 GHz
 
@@ -92,7 +92,7 @@ flowchart LR
 |---|---|
 | Router | 36 / 80 MHz (covers 36–48) |
 | ap-rm3-2f | 60 |
-| ap-rm1-2f | planned **149** |
+| PLDT box, room 1 (.249) | 132 / 80 MHz (seen in scans) |
 
 ### Router Wi-Fi config (`/etc/config/wireless`, relevant lines)
 
@@ -104,6 +104,7 @@ default_radio0 / default_radio1: ssid emilyn, encryption psk2+ccmp, network lan
 
 ### Rules of thumb
 
+- Phones and computers use `emilyn`. `emilyn-iot` is for smart devices only: it is 2.4 GHz, which also disturbs Bluetooth.
 - Different APs → **different** non-overlapping channels (only valid because APs are wired back to the router).
 - 2.4 GHz always **20 MHz**.
 - Neighbour networks seen in scans (all weak, −85 to −95 dBm): Converge, PLDTHOMEFIBRd26f0, Amed, BAYANI2025_2.4G.
